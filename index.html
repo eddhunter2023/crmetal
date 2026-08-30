@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html class="light" lang="es">
+
 <head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport" />
     <title>Corporación C.R Metal C.A. — Transformadores Eléctricos y Servicios Industriales</title>
-    
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-    <link rel="preconnect" href="https://fonts.googleapis.com"/>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@800;900&family=JetBrains+Mono:wght@600;700;800;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@800;900&family=JetBrains+Mono:wght@600;700;800;900&display=swap"
+        rel="stylesheet" />
 
     <script id="tailwind-config">
         tailwind.config = {
@@ -36,12 +40,15 @@
         }
     </script>
     <style>
-        * { box-sizing: border-box; }
-        
+        * {
+            box-sizing: border-box;
+        }
+
         /* Brutalist Styles */
         .max-border-thick {
             border: 3px solid #050811;
         }
+
         @media (min-width: 768px) {
             .max-border-thick {
                 border-width: 3.5px;
@@ -55,6 +62,7 @@
         .max-brutal-shadow {
             box-shadow: 4px 4px 0px #050811;
         }
+
         @media (min-width: 768px) {
             .max-brutal-shadow {
                 box-shadow: 6px 6px 0px #050811;
@@ -64,6 +72,7 @@
         .max-brutal-shadow-lg {
             box-shadow: 6px 6px 0px #050811;
         }
+
         @media (min-width: 768px) {
             .max-brutal-shadow-lg {
                 box-shadow: 10px 10px 0px #050811;
@@ -73,6 +82,7 @@
         .max-brutal-shadow-orange {
             box-shadow: 5px 5px 0px #ff5500;
         }
+
         @media (min-width: 768px) {
             .max-brutal-shadow-orange {
                 box-shadow: 8px 8px 0px #ff5500;
@@ -82,6 +92,7 @@
         .max-brutal-shadow-cyan {
             box-shadow: 5px 5px 0px #00f0ff;
         }
+
         @media (min-width: 768px) {
             .max-brutal-shadow-cyan {
                 box-shadow: 8px 8px 0px #00f0ff;
@@ -89,26 +100,26 @@
         }
 
         .max-stripes {
-            background: repeating-linear-gradient(
-                -45deg,
-                #ffe600,
-                #ffe600 12px,
-                #050811 12px,
-                #050811 24px
-            );
+            background: repeating-linear-gradient(-45deg,
+                    #ffe600,
+                    #ffe600 12px,
+                    #050811 12px,
+                    #050811 24px);
         }
 
         /* Canvas Global de Arcos Eléctricos */
         #lightning-canvas {
             position: fixed;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
             pointer-events: none;
             z-index: 45;
         }
 
         /* Pestañas Maximalistas 2D */
-        .model-tab {
+        .model-tab, .branch-tab {
             background: #ffffff;
             border: 2px solid #050811;
             color: #050811;
@@ -126,20 +137,23 @@
             gap: 6px;
             flex-shrink: 0;
         }
+
         @media (min-width: 768px) {
-            .model-tab {
+            .model-tab, .branch-tab {
                 font-size: 12px;
                 padding: 10px 18px;
                 border-width: 2.5px;
                 box-shadow: 4px 4px 0px #050811;
             }
         }
-        .model-tab:hover {
+
+        .model-tab:hover, .branch-tab:hover {
             transform: translate(-1px, -1px);
             box-shadow: 5px 5px 0px #ff5500;
             border-color: #ff5500;
         }
-        .model-tab.active {
+
+        .model-tab.active, .branch-tab.active {
             background: #ff5500;
             color: #ffffff;
             border-color: #050811;
@@ -162,6 +176,7 @@
             transition: all 0.2s;
             box-shadow: 3px 3px 0px #050811;
         }
+
         @media (min-width: 768px) {
             .carousel-nav-btn {
                 width: 48px;
@@ -170,11 +185,13 @@
                 box-shadow: 4px 4px 0px #050811;
             }
         }
+
         .carousel-nav-btn:hover {
             background: #ffe600;
             transform: translate(-2px, -2px);
             box-shadow: 5px 5px 0px #050811;
         }
+
         .carousel-nav-btn:active {
             transform: translate(0px, 0px);
             box-shadow: 1px 1px 0px #050811;
@@ -190,6 +207,7 @@
             cursor: pointer;
             transition: all 0.25s ease;
         }
+
         .carousel-dot.active {
             width: 32px;
             background: #ff5500;
@@ -211,956 +229,1413 @@
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
+
         .no-scrollbar {
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+
+        /* Mapa interactivo con marco brutalista */
+        .map-frame-wrapper {
+            position: relative;
+            overflow: hidden;
+            border: 3px solid #050811;
+            border-radius: 12px;
+            background: #e2e8f0;
+        }
+        .map-frame-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: contrast(1.05) saturate(1.1);
+        }
     </style>
 </head>
+
 <body class="bg-max-surface text-max-dark font-max-body overflow-x-hidden min-h-screen">
 
-<!-- Canvas de Arcos Eléctricos y Rayos -->
-<canvas id="lightning-canvas"></canvas>
+    <!-- Canvas de Arcos Eléctricos y Rayos -->
+    <canvas id="lightning-canvas"></canvas>
 
-<!-- Franja de Advertencia Maximalista Top -->
-<div class="max-stripes h-2 md:h-2.5 w-full"></div>
+    <!-- Franja de Advertencia Maximalista Top -->
+    <div class="max-stripes h-2 md:h-2.5 w-full"></div>
 
-<!-- TopNavBar Maximalista Adaptable a Móvil -->
-<nav class="sticky top-0 w-full z-40 bg-white border-b-3 md:border-b-4 border-max-dark shadow-sm">
-    <div class="flex justify-between items-center h-16 md:h-20 px-3 sm:px-6 md:px-12 max-w-[1500px] mx-auto">
-        
-        <!-- Logo y División -->
-        <a href="#" class="flex items-center gap-2.5 sm:gap-3 shrink-0">
-            <img alt="Corporación C.R Metal C.A. Logo" class="h-9 sm:h-12 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUgKtqkvk4kIQhmYA-Q-mk35d0acQLoaLROpvO3T1WssBnN-QzVAoR0vuxnVRwP4CXnvxS4Yp-t25OysaU4iHwDiHE98c7PmdapTuSeLOmZDWOxPDM3YQFA0-xDdgHgHl9GXvrWM0GClhHeM8t-piaWd5HHjKPcff34ugFvCGR3S4s1L4L2Pg9qCXtb8vdoHdGVe0nJFm9cU2XK_2UjC8iJj3we5PhGuPYE85qRQAp4npIrNkgOVshrJq_7sLg5f7Mow"/>
-            <div class="hidden sm:block font-max-mono text-[10px] md:text-[11px] font-black tracking-wider text-max-orange bg-black px-2 py-0.5 rounded">
-                HEAVY POWER
+    <!-- TopNavBar Maximalista Adaptable a Móvil -->
+    <nav class="sticky top-0 w-full z-40 bg-white border-b-3 md:border-b-4 border-max-dark shadow-sm">
+        <div class="flex justify-between items-center h-16 md:h-20 px-3 sm:px-6 md:px-12 max-w-[1500px] mx-auto">
+
+            <!-- Logo y División -->
+            <a href="#" class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+                <img alt="Corporación C.R Metal C.A. Logo" class="h-9 sm:h-12 w-auto object-contain"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUgKtqkvk4kIQhmYA-Q-mk35d0acQLoaLROpvO3T1WssBnN-QzVAoR0vuxnVRwP4CXnvxS4Yp-t25OysaU4iHwDiHE98c7PmdapTuSeLOmZDWOxPDM3YQFA0-xDdgHgHl9GXvrWM0GClhHeM8t-piaWd5HHjKPcff34ugFvCGR3S4s1L4L2Pg9qCXtb8vdoHdGVe0nJFm9cU2XK_2UjC8iJj3we5PhGuPYE85qRQAp4npIrNkgOVshrJq_7sLg5f7Mow" />
+                <div
+                    class="hidden sm:block font-max-mono text-[10px] md:text-[11px] font-black tracking-wider text-max-orange bg-black px-2 py-0.5 rounded">
+                    HEAVY POWER
+                </div>
+            </a>
+
+            <!-- Enlaces Desktop -->
+            <div class="hidden lg:flex gap-6 items-center font-max-mono font-black text-xs uppercase tracking-wider">
+                <a class="hover:text-max-orange transition-colors arc-target" href="#transformadores">01. Catálogo 2D</a>
+                <a class="hover:text-max-orange transition-colors arc-target" href="#trayectoria">02. Trayectoria</a>
+                <a class="hover:text-max-orange transition-colors arc-target" href="#services">03. Servicios</a>
+                <a class="hover:text-max-orange transition-colors arc-target" href="#sucursales">04. Sucursales</a>
+                <a class="hover:text-max-orange transition-colors arc-target" href="#reciclaje">05. Reciclaje</a>
             </div>
-        </a>
 
-        <!-- Enlaces Desktop -->
-        <div class="hidden lg:flex gap-6 items-center font-max-mono font-black text-xs uppercase tracking-wider">
-            <a class="hover:text-max-orange transition-colors arc-target" href="#transformadores">01. Catálogo 2D</a>
-            <a class="hover:text-max-orange transition-colors arc-target" href="#trayectoria">02. Trayectoria</a>
-            <a class="hover:text-max-orange transition-colors arc-target" href="#services">03. Servicios</a>
-            <a class="hover:text-max-orange transition-colors arc-target" href="#reciclaje">04. Reciclaje</a>
-        </div>
-
-        <!-- Botones de Acción / Menú Móvil -->
-        <div class="flex items-center gap-2">
-            <button onclick="openModal()" class="arc-target inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 bg-max-orange hover:bg-black text-white font-max-title font-black text-xs uppercase max-border-thick max-brutal-shadow-sm sm:max-brutal-shadow transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5">
-                <span class="material-symbols-outlined text-sm sm:text-base">bolt</span>
-                <span>Contacto</span>
-            </button>
-
-            <!-- Botón Menú Móvil (Hamburguesa) -->
-            <button id="mobileMenuBtn" class="lg:hidden p-2 bg-white max-border-thick rounded-md flex items-center justify-center text-max-dark hover:bg-max-yellow transition-colors" aria-label="Abrir Menú">
-                <span class="material-symbols-outlined text-2xl font-bold" id="menuIcon">menu</span>
-            </button>
-        </div>
-    </div>
-
-    <!-- Menú Desplegable Móvil -->
-    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t-2 border-max-dark px-4 py-4 space-y-3 font-max-mono font-black text-xs uppercase">
-        <a class="block py-2 px-3 bg-slate-50 hover:bg-max-yellow border border-max-dark rounded transition-colors" href="#transformadores" onclick="toggleMobileMenu()">01. Catálogo de Transformadores</a>
-        <a class="block py-2 px-3 bg-slate-50 hover:bg-max-yellow border border-max-dark rounded transition-colors" href="#trayectoria" onclick="toggleMobileMenu()">02. Trayectoria y Experiencia</a>
-        <a class="block py-2 px-3 bg-slate-50 hover:bg-max-yellow border border-max-dark rounded transition-colors" href="#services" onclick="toggleMobileMenu()">03. Servicios Industriales</a>
-        <a class="block py-2 px-3 bg-slate-50 hover:bg-max-yellow border border-max-dark rounded transition-colors" href="#reciclaje" onclick="toggleMobileMenu()">04. Reciclaje y Compra</a>
-        <a class="block py-2 px-3 bg-max-yellow text-max-dark border-2 border-max-dark rounded text-center transition-colors" href="https://wa.me/584244681453" target="_blank">
-            💬 WhatsApp Directo: 0424-468.14.53
-        </a>
-    </div>
-</nav>
-
-<!-- Hero Section Maximalista (Completamente Adaptado a Móvil) -->
-<section class="relative py-8 sm:py-12 md:py-16 px-4 md:px-12 bg-max-surface border-b-3 md:border-b-4 border-max-dark overflow-hidden">
-    <div class="max-w-[1500px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        
-        <!-- Texto Principal Hero -->
-        <div class="lg:col-span-8">
-            <div class="inline-block bg-max-yellow text-max-dark font-max-mono text-[11px] sm:text-xs font-black px-3 py-1 uppercase max-border-thick shadow-[3px_3px_0px_#050811] mb-4 sm:mb-6 arc-target">
-                ⚡ INGENIERÍA PESADA • 5 kVA A 50 MVA
-            </div>
-            <h1 class="font-max-title text-3xl sm:text-5xl lg:text-7xl font-black text-max-dark uppercase tracking-tight leading-[1.05] mb-4 sm:mb-6">
-                <span id="arc-word-1" class="arc-target inline-block">POTENCIA TOTAL.</span><br/>
-                <span id="arc-word-2" class="arc-target bg-max-dark text-white px-2 py-1 inline-block mt-1 sm:mt-2">CERO FALLAS.</span>
-            </h1>
-            <p class="font-max-body text-sm sm:text-base md:text-xl font-bold text-slate-700 max-w-2xl mb-6 sm:mb-8 leading-relaxed">
-                Especialistas líderes en Venezuela en <strong class="text-max-dark">fabricación, mantenimiento mayor, rectificación y reciclaje ecológico</strong> de transformadores de distribución y subestaciones eléctricas.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
-                <button onclick="openModal()" class="arc-target w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 bg-max-dark text-white font-max-title font-black text-xs sm:text-sm uppercase max-border-thick max-brutal-shadow-orange hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5">
-                    <span class="material-symbols-outlined text-max-yellow text-lg sm:text-xl">send</span>
-                    <span>Contactar por WhatsApp</span>
+            <!-- Botones de Acción / Menú Móvil -->
+            <div class="flex items-center gap-2">
+                <button onclick="openModal()"
+                    class="arc-target inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 bg-max-orange hover:bg-black text-white font-max-title font-black text-xs uppercase max-border-thick max-brutal-shadow-sm sm:max-brutal-shadow transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5">
+                    <span class="material-symbols-outlined text-sm sm:text-base">bolt</span>
+                    <span>Contacto</span>
                 </button>
-                <a href="#transformadores" class="arc-target w-full sm:w-auto px-5 sm:px-6 py-3.5 sm:py-4 bg-white text-max-dark font-max-mono font-black text-xs sm:text-sm uppercase max-border-thick max-brutal-shadow hover:bg-max-yellow transition-all flex items-center justify-center gap-2">
-                    <span class="material-symbols-outlined text-lg">view_carousel</span>
-                    <span>Ver Catálogo de Equipos</span>
-                </a>
+
+                <!-- Botón Menú Móvil (Hamburguesa) -->
+                <button id="mobileMenuBtn"
+                    class="lg:hidden p-2 bg-white max-border-thick rounded-md flex items-center justify-center text-max-dark hover:bg-max-yellow transition-colors"
+                    aria-label="Abrir Menú">
+                    <span class="material-symbols-outlined text-2xl font-bold" id="menuIcon">menu</span>
+                </button>
             </div>
         </div>
 
-        <!-- Tarjetas de Métricas Rápidas -->
-        <div class="lg:col-span-4 grid grid-cols-2 gap-3 sm:gap-4">
-            <div class="bg-white p-4 sm:p-6 max-border-thick max-brutal-shadow arc-target">
-                <div class="font-max-title text-2xl sm:text-4xl font-black text-max-orange mb-0.5 sm:mb-1">50 MVA</div>
-                <div class="font-max-mono text-[10px] sm:text-xs font-black uppercase text-slate-600">Capacidad Máxima</div>
-            </div>
-            <div class="bg-max-yellow p-4 sm:p-6 max-border-thick max-brutal-shadow arc-target">
-                <div class="font-max-title text-2xl sm:text-4xl font-black text-max-dark mb-0.5 sm:mb-1">99.8%</div>
-                <div class="font-max-mono text-[10px] sm:text-xs font-black uppercase text-slate-800">Eficiencia Operativa</div>
-            </div>
-            <div class="bg-max-dark text-white p-4 sm:p-6 max-border-thick max-brutal-shadow col-span-2 arc-target">
-                <div class="flex items-center gap-2 mb-1">
-                    <span class="w-2.5 h-2.5 rounded-full bg-max-cyan animate-ping"></span>
-                    <span class="font-max-mono text-[10px] sm:text-xs font-black text-max-cyan">EMERGENCIAS ELÉCTRICAS 24/7</span>
-                </div>
-                <div class="font-max-title text-xl sm:text-2xl font-black text-white">0424-468.14.53</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- SECCIÓN CARRUSEL 2D INTERACTIVO DE TIPOS DE TRANSFORMADORES -->
-<section class="py-10 sm:py-16 bg-white border-b-3 md:border-b-4 border-max-dark w-full" id="transformadores">
-    <div class="max-w-[1500px] mx-auto px-4 md:px-12">
-        
-        <!-- Encabezado de la Sección -->
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 md:mb-8 gap-3">
-            <div>
-                <div class="inline-flex items-center gap-2 font-max-mono text-[11px] sm:text-xs font-black uppercase text-max-orange bg-orange-50 px-3 py-1 border-2 border-max-orange rounded mb-2">
-                    <span class="material-symbols-outlined text-sm">tune</span>
-                    CATÁLOGO OFICIAL • EQUIPOS DE ALTA TENSIÓN
-                </div>
-                <h2 class="font-max-title text-2xl sm:text-4xl md:text-5xl font-black uppercase text-max-dark tracking-tight">
-                    TIPOS DE TRANSFORMADORES
-                </h2>
-            </div>
-            <div class="font-max-mono text-xs font-bold text-slate-500 hidden sm:block">
-                ⚡ Desliza o usa los botones para explorar los 5 tipos de transformadores.
-            </div>
-        </div>
-
-        <!-- Pestañas Horizontales Rápidas (Scrollable en Móvil) -->
-        <div class="flex items-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar pb-3 mb-6 -mx-4 px-4 sm:mx-0 sm:px-0" id="carouselTabs">
-            <button class="model-tab active" data-index="0">
-                <span class="material-symbols-outlined text-sm">domain</span>
-                <span>01. Subestación 5000 kVA</span>
-            </button>
-            <button class="model-tab" data-index="1">
-                <span class="material-symbols-outlined text-sm">local_fire_department</span>
-                <span>02. Seco Cast Resin 2000 kVA</span>
-            </button>
-            <button class="model-tab" data-index="2">
-                <span class="material-symbols-outlined text-sm">water_drop</span>
-                <span>03. Hermético 1000 kVA</span>
-            </button>
-            <button class="model-tab" data-index="3">
-                <span class="material-symbols-outlined text-sm">electric_bolt</span>
-                <span>04. Monofásico Poste 25 kVA</span>
-            </button>
-            <button class="model-tab" data-index="4">
-                <span class="material-symbols-outlined text-sm">shield</span>
-                <span>05. Padmounted 500 kVA</span>
-            </button>
-        </div>
-
-        <!-- TARJETA PRINCIPAL DEL CARRUSEL 2D (Touch Swipe & Responsive) -->
-        <div class="relative w-full bg-white max-border-thick max-brutal-shadow-lg rounded-2xl overflow-hidden arc-target" id="carouselContainer">
-            
-            <div id="carouselCard" class="p-4 sm:p-6 md:p-8 lg:p-10">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-                    
-                    <!-- Lado Izquierdo: Imagen del Transformador con Estilo Maximalista -->
-                    <div class="lg:col-span-6 flex flex-col items-center">
-                        <div class="relative w-full aspect-[4/3] sm:aspect-[16/11] bg-gradient-to-b from-slate-50 to-slate-200 border-2 sm:border-3 border-max-dark rounded-xl overflow-hidden flex items-center justify-center p-3 sm:p-5 shadow-inner">
-                            
-                            <!-- Badge Flotante en Imagen -->
-                            <div class="absolute top-3 left-3 z-10">
-                                <span id="imgBadge" class="bg-max-dark text-max-yellow font-max-mono text-[10px] sm:text-xs font-black px-2.5 py-1 rounded border border-max-dark shadow">
-                                    MODELO 1 / 5
-                                </span>
-                            </div>
-
-                            <!-- Badge de Capacidad en Imagen -->
-                            <div class="absolute top-3 right-3 z-10">
-                                <span id="capacityBadge" class="bg-max-orange text-white font-max-mono text-[10px] sm:text-xs font-black px-2.5 py-1 rounded border border-max-dark shadow">
-                                    5000 kVA
-                                </span>
-                            </div>
-
-                            <!-- Imagen del Producto -->
-                            <img id="transformerImg" 
-                                 src="img/5000-KVA-Transformer-Specification.webp" 
-                                 alt="Transformador de Subestación 5000 kVA" 
-                                 class="w-full h-full object-contain filter drop-shadow-lg transition-transform duration-300 hover:scale-105 select-none"
-                                 loading="eager" />
-
-                            <!-- Overlay de Indicación Touch en Móvil -->
-                            <div class="absolute bottom-2 text-center text-slate-500 font-max-mono text-[10px] font-bold sm:hidden bg-white/80 px-2 py-0.5 rounded border border-slate-300">
-                                👈 Desliza para cambiar 👉
-                            </div>
-                        </div>
-
-                        <!-- Mini Controles de Navegación Inferiores para Móvil / Desktop -->
-                        <div class="flex items-center justify-between w-full mt-4">
-                            <div class="flex items-center gap-2">
-                                <button id="btnPrev" class="carousel-nav-btn" aria-label="Transformador Anterior">
-                                    <span class="material-symbols-outlined text-xl sm:text-2xl font-black">chevron_left</span>
-                                </button>
-                                <button id="btnNext" class="carousel-nav-btn" aria-label="Transformador Siguiente">
-                                    <span class="material-symbols-outlined text-xl sm:text-2xl font-black">chevron_right</span>
-                                </button>
-                            </div>
-
-                            <!-- Dots Indicadores -->
-                            <div class="flex items-center gap-1.5" id="carouselDots">
-                                <button class="carousel-dot active" data-index="0" aria-label="Ir a diapositiva 1"></button>
-                                <button class="carousel-dot" data-index="1" aria-label="Ir a diapositiva 2"></button>
-                                <button class="carousel-dot" data-index="2" aria-label="Ir a diapositiva 3"></button>
-                                <button class="carousel-dot" data-index="3" aria-label="Ir a diapositiva 4"></button>
-                                <button class="carousel-dot" data-index="4" aria-label="Ir a diapositiva 5"></button>
-                            </div>
-
-                            <!-- Contador de Diapositiva -->
-                            <div class="font-max-mono text-xs font-black text-slate-600 bg-slate-100 border border-slate-300 px-2.5 py-1 rounded">
-                                <span id="currentSlideNum">01</span> / <span id="totalSlidesNum">05</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Lado Derecho: Ficha Técnica Detallada y Botón de Cotización -->
-                    <div class="lg:col-span-6 flex flex-col justify-between">
-                        <div>
-                            <!-- Categoría y Etiquetas -->
-                            <div class="flex flex-wrap items-center gap-2 mb-2">
-                                <span id="transCategory" class="font-max-mono text-[10px] sm:text-xs font-black uppercase text-max-orange bg-orange-100 px-2.5 py-0.5 rounded border border-orange-300">
-                                    POTENCIA MEDIA / ALTA (2.5 a 50 MVA)
-                                </span>
-                                <span id="transStandard" class="font-max-mono text-[10px] sm:text-xs font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded border border-slate-300">
-                                    NORMA COVENIN / IEEE
-                                </span>
-                            </div>
-
-                            <!-- Título del Modelo -->
-                            <h3 id="transTitle" class="font-max-title text-xl sm:text-2xl md:text-3xl font-black uppercase text-max-dark mb-2">
-                                TRANSFORMADOR DE SUBESTACIÓN 5000 kVA
-                            </h3>
-
-                            <!-- Subtítulo Técnico -->
-                            <div id="transSub" class="font-max-mono text-xs font-bold text-slate-600 bg-slate-50 p-2 rounded border border-slate-200 mb-3">
-                                34.5 kV • ONAN/ONAF • ACEITE CON CONSERVADOR
-                            </div>
-
-                            <!-- Descripción -->
-                            <p id="transDesc" class="font-max-body text-xs sm:text-sm font-semibold text-slate-700 leading-relaxed mb-4">
-                                Transformador trifásico para subestación de potencia con tanque conservador, relé Buchholz, radiadores desmontables y cambiador de tomas bajo carga (OLTC). Fabricado con devanados 100% cobre electrolítico.
-                            </p>
-
-                            <!-- Cuadrícula de Especificaciones Clave (4 Cards) -->
-                            <div id="transSpecs" class="grid grid-cols-2 gap-2 sm:gap-2.5 font-max-mono text-[11px] sm:text-xs mb-5">
-                                <div class="bg-slate-50 border-2 border-max-dark p-2 sm:p-2.5 rounded-lg shadow-sm">
-                                    <div class="text-[9px] sm:text-[10px] text-slate-500 font-bold uppercase">POTENCIA</div>
-                                    <div class="text-max-dark font-black text-xs sm:text-sm">5000 kVA</div>
-                                </div>
-                                <div class="bg-slate-50 border-2 border-max-dark p-2 sm:p-2.5 rounded-lg shadow-sm">
-                                    <div class="text-[9px] sm:text-[10px] text-slate-500 font-bold uppercase">TENSIÓN AT</div>
-                                    <div class="text-max-dark font-black text-xs sm:text-sm">34.5 kV / 13.8 kV</div>
-                                </div>
-                                <div class="bg-slate-50 border-2 border-max-dark p-2 sm:p-2.5 rounded-lg shadow-sm">
-                                    <div class="text-[9px] sm:text-[10px] text-slate-500 font-bold uppercase">REFRIGERACIÓN</div>
-                                    <div class="text-max-dark font-black text-xs sm:text-sm">ONAN / ONAF</div>
-                                </div>
-                                <div class="bg-slate-50 border-2 border-max-dark p-2 sm:p-2.5 rounded-lg shadow-sm">
-                                    <div class="text-[9px] sm:text-[10px] text-slate-500 font-bold uppercase">APLICACIÓN</div>
-                                    <div class="text-max-dark font-black text-xs sm:text-sm">Subestaciones / Minas</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Botones de Acción Rápida para el Modelo Actual -->
-                        <div class="flex flex-col sm:flex-row gap-2.5 pt-2 border-t-2 border-slate-100">
-                            <button onclick="quoteCurrentModel()" class="w-full sm:flex-1 py-3 px-4 bg-max-orange hover:bg-black text-white font-max-title font-black text-xs uppercase max-border-thick max-brutal-shadow-sm transition-all flex items-center justify-center gap-2">
-                                <span class="material-symbols-outlined text-base">chat</span>
-                                <span>Cotizar Este Equipo</span>
-                            </button>
-                            <button onclick="openModal('Compra de Transformador')" class="w-full sm:w-auto py-3 px-4 bg-max-yellow hover:bg-black hover:text-white text-max-dark font-max-mono font-black text-xs uppercase max-border-thick max-brutal-shadow-sm transition-all flex items-center justify-center gap-1.5">
-                                <span class="material-symbols-outlined text-base">request_quote</span>
-                                <span>Ver Otro Modelo</span>
-                            </button>
-                        </div>
-
-                    </div>
-
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-</section>
-
-<!-- SECCIÓN TRAYECTORIA DE LA EMPRESA MAXIMALISTA (Responsive) -->
-<section class="py-12 sm:py-20 px-4 md:px-12 bg-max-surface border-b-3 md:border-b-4 border-max-dark" id="trayectoria">
-    <div class="max-w-[1500px] mx-auto">
-        
-        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-10 sm:mb-16 gap-4 sm:gap-6">
-            <div>
-                <div class="inline-block bg-max-dark text-max-cyan font-max-mono text-[11px] sm:text-xs font-black px-3 py-1 uppercase max-border-thick mb-3 arc-target">
-                    🇻🇪 INGENIERÍA 100% VENEZOLANA DE ALTO IMPACTO
-                </div>
-                <h2 class="font-max-title text-3xl sm:text-5xl lg:text-6xl font-black uppercase text-max-dark leading-tight">
-                    NUESTRA TRAYECTORIA &<br/>LEGADO INDUSTRIAL
-                </h2>
-            </div>
-            <p class="font-max-body font-bold text-slate-700 text-sm sm:text-base max-w-xl">
-                Desde nuestra planta principal en <strong class="text-max-dark">Los Guayos, Edo. Carabobo</strong>, Corporación C.R Metal C.A. ha impulsado la continuidad eléctrica de las principales industrias, petroleras, petroquímicas, acerías y complejos de salud en todo el territorio venezolano.
-            </p>
-        </div>
-
-        <!-- Timeline / Hitos de Trayectoria -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            
-            <div class="bg-white p-5 sm:p-6 max-border-thick max-brutal-shadow arc-target flex flex-col justify-between">
-                <div>
-                    <div class="font-max-mono text-xs font-black text-max-orange mb-1">FASE 01 // ORIGEN</div>
-                    <div class="font-max-title text-2xl sm:text-3xl font-black text-max-dark mb-2 sm:mb-3">2009</div>
-                    <h3 class="font-max-title text-base sm:text-lg font-black uppercase text-max-dark mb-2">Fundación & Taller Especializado</h3>
-                    <p class="font-max-body font-semibold text-slate-600 text-xs leading-relaxed">
-                        Iniciamos operaciones en Carabobo con enfoque en metalmecánica de precisión, calderería de tanques y bobinado de transformadores de distribución para el sector industrial central.
-                    </p>
-                </div>
-                <div class="mt-4 pt-3 border-t-2 border-slate-200 font-max-mono text-[10px] font-black text-slate-500">
-                    LOS GUAYOS • VENEZUELA
-                </div>
-            </div>
-
-            <div class="bg-white p-5 sm:p-6 max-border-thick max-brutal-shadow arc-target flex flex-col justify-between">
-                <div>
-                    <div class="font-max-mono text-xs font-black text-max-blue mb-1">FASE 02 // EXPANSIÓN</div>
-                    <div class="font-max-title text-2xl sm:text-3xl font-black text-max-dark mb-2 sm:mb-3">2015</div>
-                    <h3 class="font-max-title text-base sm:text-lg font-black uppercase text-max-dark mb-2">Laboratorio Propio de Pruebas</h3>
-                    <p class="font-max-body font-semibold text-slate-600 text-xs leading-relaxed">
-                        Incorporamos hornos de secado al vacío de alta capacidad y laboratorio con banco de pruebas de rigidez dieléctrica de aceite hasta 100 kV y análisis cromatográfico DGA.
-                    </p>
-                </div>
-                <div class="mt-4 pt-3 border-t-2 border-slate-200 font-max-mono text-[10px] font-black text-slate-500">
-                    LABORATORIO DIELÉCTRICO
-                </div>
-            </div>
-
-            <div class="bg-white p-5 sm:p-6 max-border-thick max-brutal-shadow arc-target flex flex-col justify-between">
-                <div>
-                    <div class="font-max-mono text-xs font-black text-max-orange mb-1">FASE 03 // ALTA POTENCIA</div>
-                    <div class="font-max-title text-2xl sm:text-3xl font-black text-max-dark mb-2 sm:mb-3">2020</div>
-                    <h3 class="font-max-title text-base sm:text-lg font-black uppercase text-max-dark mb-2">Capacidad hasta 50 MVA</h3>
-                    <p class="font-max-body font-semibold text-slate-600 text-xs leading-relaxed">
-                        Ampliación de capacidad para rectificación y repotenciación de transformadores de subestación de potencia y tipo seco para minería y plantas de generación eléctrica.
-                    </p>
-                </div>
-                <div class="mt-4 pt-3 border-t-2 border-slate-200 font-max-mono text-[10px] font-black text-slate-500">
-                    SUBESTACIONES DE POTENCIA
-                </div>
-            </div>
-
-            <div class="bg-max-yellow p-5 sm:p-6 max-border-thick max-brutal-shadow arc-target flex flex-col justify-between">
-                <div>
-                    <div class="font-max-mono text-xs font-black text-max-dark mb-1">FASE 04 // PRESENTE</div>
-                    <div class="font-max-title text-2xl sm:text-3xl font-black text-max-dark mb-2 sm:mb-3">ACTUAL</div>
-                    <h3 class="font-max-title text-base sm:text-lg font-black uppercase text-max-dark mb-2">Liderazgo & Reciclaje Ecológico</h3>
-                    <p class="font-max-body font-semibold text-slate-800 text-xs leading-relaxed">
-                        Consolidados como el aliado estratégico más confiable del país, con más de 2,500 equipos en servicio activo y programa de disposición final 100% responsable.
-                    </p>
-                </div>
-                <div class="mt-4 pt-3 border-t-2 border-max-dark font-max-mono text-[10px] font-black text-max-dark">
-                    +2,500 EQUIPOS ENTREGADOS
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-</section>
-
-<!-- Servicios Maximalistas -->
-<section class="py-12 sm:py-20 px-4 md:px-12 bg-white border-b-3 md:border-b-4 border-max-dark" id="services">
-    <div class="max-w-[1500px] mx-auto">
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 sm:mb-16 gap-4">
-            <div>
-                <div class="font-max-mono text-xs font-black text-max-orange uppercase">SOLUCIONES INDUSTRIALES INTEGRALES</div>
-                <h2 class="font-max-title text-3xl sm:text-5xl md:text-6xl font-black uppercase text-max-dark">NUESTROS SERVICIOS</h2>
-            </div>
-            <div class="font-max-mono text-xs sm:text-sm font-black bg-max-dark text-white px-3 sm:px-4 py-2 max-brutal-shadow-orange arc-target">
-                GARANTÍA DE FÁBRICA CERTIFICADA
-            </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            <div class="bg-max-surface p-6 sm:p-8 max-border-thick max-brutal-shadow hover:-translate-y-1 sm:hover:-translate-y-2 transition-all arc-target">
-                <div class="w-14 h-14 sm:w-16 sm:h-16 bg-max-yellow border-3 border-max-dark flex items-center justify-center mb-5 sm:mb-6 font-black text-2xl">
-                    <span class="material-symbols-outlined text-2xl sm:text-3xl">build_circle</span>
-                </div>
-                <h3 class="font-max-title text-xl sm:text-2xl font-black text-max-dark mb-2 sm:mb-3 uppercase">Mantenimiento Preventivo</h3>
-                <p class="font-max-body font-semibold text-slate-700 text-xs sm:text-sm leading-relaxed mb-5 sm:mb-6">
-                    Análisis cromatográfico de gases (DGA), rigidez dieléctrica de aceite, termografía infrarroja de alta resolución y pruebas eléctricas normalizadas.
-                </p>
-                <div class="font-max-mono text-xs font-black text-max-orange">#PROTECCIÓN_CONTINUA</div>
-            </div>
-
-            <div class="bg-max-surface p-6 sm:p-8 max-border-thick max-brutal-shadow hover:-translate-y-1 sm:hover:-translate-y-2 transition-all arc-target">
-                <div class="w-14 h-14 sm:w-16 sm:h-16 bg-max-cyan border-3 border-max-dark flex items-center justify-center mb-5 sm:mb-6 font-black text-2xl">
-                    <span class="material-symbols-outlined text-2xl sm:text-3xl">engineering</span>
-                </div>
-                <h3 class="font-max-title text-xl sm:text-2xl font-black text-max-dark mb-2 sm:mb-3 uppercase">Rebobinado & Rectificación</h3>
-                <p class="font-max-body font-semibold text-slate-700 text-xs sm:text-sm leading-relaxed mb-5 sm:mb-6">
-                    Reconstrucción total de devanados con cobre electrolítico 99.99%, secado en horno al vacío, sustitución de aisladores y pruebas de laboratorio.
-                </p>
-                <div class="font-max-mono text-xs font-black text-max-blue">#ALTO_RENDIMIENTO</div>
-            </div>
-
-            <div class="bg-max-surface p-6 sm:p-8 max-border-thick max-brutal-shadow hover:-translate-y-1 sm:hover:-translate-y-2 transition-all arc-target">
-                <div class="w-14 h-14 sm:w-16 sm:h-16 bg-max-orange text-white border-3 border-max-dark flex items-center justify-center mb-5 sm:mb-6 font-black text-2xl">
-                    <span class="material-symbols-outlined text-2xl sm:text-3xl">storefront</span>
-                </div>
-                <h3 class="font-max-title text-xl sm:text-2xl font-black text-max-dark mb-2 sm:mb-3 uppercase">Compra, Venta y Alquiler</h3>
-                <p class="font-max-body font-semibold text-slate-700 text-xs sm:text-sm leading-relaxed mb-5 sm:mb-6">
-                    Stock inmediato de transformadores desde 15 kVA hasta 50 MVA nuevos y repotenciados, listos para energizar con protocolo oficial.
-                </p>
-                <div class="font-max-mono text-xs font-black text-max-orange">#STOCK_INMEDIATO</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Reciclaje y Compromiso Ambiental Maximalista -->
-<section class="py-12 sm:py-20 px-4 md:px-12 bg-max-dark text-white border-b-3 md:border-b-4 border-max-dark relative overflow-hidden" id="reciclaje">
-    <div class="max-w-[1500px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
-        <div class="lg:col-span-8">
-            <div class="inline-block bg-max-cyan text-max-dark font-max-mono text-[11px] sm:text-xs font-black px-3 py-1 uppercase max-border-thick mb-3 sm:mb-4 arc-target">
-                ♻️ GESTIÓN AMBIENTAL RESPONSABLE
-            </div>
-            <h2 class="font-max-title text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black uppercase text-white mb-4 sm:mb-6">
-                COMPRAMOS TRANSFORMADORES EN DESUSO O DAÑADOS
-            </h2>
-            <p class="font-max-body text-slate-300 text-sm sm:text-base md:text-lg font-semibold leading-relaxed mb-6 sm:mb-8 max-w-3xl">
-                Pagamos el mejor precio del mercado por transformadores fuera de servicio. Realizamos el desmantelamiento técnico seguro, recuperación ecológica de cobre y núcleos de silicio, y tratamiento certificado de aceites dieléctricos.
-            </p>
-            <button onclick="openModal('Venta de Chatarra / Transformador Dañado')" class="arc-target w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 bg-max-yellow text-max-dark font-max-title font-black text-xs sm:text-sm uppercase max-border-thick max-brutal-shadow-orange hover:-translate-y-1 transition-all inline-flex items-center justify-center gap-3">
-                <span class="material-symbols-outlined font-black text-lg">monetization_on</span>
-                <span>Vender Transformador Usado / Dañado</span>
-            </button>
-        </div>
-        <div class="lg:col-span-4 flex justify-center">
-            <div class="w-56 h-56 sm:w-64 sm:h-64 border-3 sm:border-4 border-max-cyan flex flex-col items-center justify-center p-5 sm:p-6 text-center max-brutal-shadow-cyan bg-[#0a1226] arc-target">
-                <span class="material-symbols-outlined text-5xl sm:text-7xl text-max-cyan mb-2">recycling</span>
-                <span class="font-max-title font-black text-lg sm:text-xl text-white uppercase">CUIDEMOS EL PLANETA</span>
-                <span class="font-max-mono text-[11px] sm:text-xs text-max-yellow font-bold mt-1">100% Cero Residuos</span>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Footer Maximalista Adaptable -->
-<footer class="w-full py-8 sm:py-12 bg-white px-4 md:px-12 border-t-3 md:border-t-4 border-max-dark">
-    <div class="max-w-[1500px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6 sm:gap-8 text-center md:text-left">
-        <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
-            <img alt="Corporación C.R Metal C.A. Logo" class="h-12 sm:h-14 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhSTUhfj1Nq19RaCCvPfQ1o5o6t-PpJDy7bYZFChUpA_WX18XjnXyn1CdSGakHDM21aApBKyu7oM8IQ0TrcfTDT98LH8QsXzU8SAMNeZeV4J1DrFrwjVuTnHDUKiq32ZYRqiPsafS_eNbiDcDzHP6sH8igOaI96pKgaAoZgMwTCTSFd4-9Dvk2qMZbHDpxsy9MwsDYb3EX8E1mU_I1h1FEUTcpjFtVahRCcoHEI1LPc3FvZX1HeOouMIQPr9ezdppzzg"/>
-            <div class="font-max-mono text-xs font-black">
-                <div>CORPORACIÓN C.R METAL C.A.</div>
-                <div class="text-slate-500 font-bold">Los Guayos, Edo. Carabobo, Venezuela</div>
-            </div>
-        </div>
-        <div class="font-max-mono text-xs sm:text-sm font-black flex flex-wrap justify-center gap-4 sm:gap-6">
-            <a href="https://wa.me/584244681453" target="_blank" class="hover:text-max-orange transition-colors flex items-center gap-1">
-                <span>💬 WhatsApp: 0424-468.14.53</span>
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobileMenu"
+            class="hidden lg:hidden bg-white border-t-2 border-max-dark px-4 py-4 space-y-3 font-max-mono font-black text-xs uppercase">
+            <a class="block py-2 px-3 bg-slate-50 hover:bg-max-yellow border border-max-dark rounded transition-colors"
+                href="#transformadores" onclick="toggleMobileMenu()">01. Catálogo de Transformadores</a>
+            <a class="block py-2 px-3 bg-slate-50 hover:bg-max-yellow border border-max-dark rounded transition-colors"
+                href="#trayectoria" onclick="toggleMobileMenu()">02. Trayectoria y Experiencia</a>
+            <a class="block py-2 px-3 bg-slate-50 hover:bg-max-yellow border border-max-dark rounded transition-colors"
+                href="#services" onclick="toggleMobileMenu()">03. Servicios Industriales</a>
+            <a class="block py-2 px-3 bg-slate-50 hover:bg-max-yellow border border-max-dark rounded transition-colors"
+                href="#sucursales" onclick="toggleMobileMenu()">04. Nuestras 2 Sucursales</a>
+            <a class="block py-2 px-3 bg-slate-50 hover:bg-max-yellow border border-max-dark rounded transition-colors"
+                href="#reciclaje" onclick="toggleMobileMenu()">05. Reciclaje y Compra</a>
+            <a class="block py-2 px-3 bg-max-yellow text-max-dark border-2 border-max-dark rounded text-center transition-colors"
+                href="https://wa.me/584144584622" target="_blank">
+                💬 WhatsApp Directo: 0414-458.46.22
             </a>
         </div>
-        <div class="font-max-mono text-[10px] sm:text-xs text-slate-500 font-bold">
-            © 2024 Corporación C.R Metal C.A. Todos los derechos reservados.
+    </nav>
+
+    <!-- Hero Section Maximalista (Completamente Adaptado a Móvil) -->
+    <section
+        class="relative py-8 sm:py-12 md:py-16 px-4 md:px-12 bg-max-surface border-b-3 md:border-b-4 border-max-dark overflow-hidden">
+        <div class="max-w-[1500px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+            <!-- Texto Principal Hero -->
+            <div class="lg:col-span-8">
+                <div
+                    class="inline-block bg-max-yellow text-max-dark font-max-mono text-[11px] sm:text-xs font-black px-3 py-1 uppercase max-border-thick shadow-[3px_3px_0px_#050811] mb-4 sm:mb-6 arc-target">
+                    ⚡ INGENIERÍA PESADA • 5 kVA A 50 MVA • 2 SEDES INDUSTRIALES
+                </div>
+                <h1
+                    class="font-max-title text-3xl sm:text-5xl lg:text-7xl font-black text-max-dark uppercase tracking-tight leading-[1.05] mb-4 sm:mb-6">
+                    <span id="arc-word-1" class="arc-target inline-block">POTENCIA TOTAL.</span><br />
+                    <span id="arc-word-2"
+                        class="arc-target bg-max-dark text-white px-2 py-1 inline-block mt-1 sm:mt-2">CERO
+                        FALLAS.</span>
+                </h1>
+                <p
+                    class="font-max-body text-sm sm:text-base md:text-xl font-bold text-slate-700 max-w-2xl mb-6 sm:mb-8 leading-relaxed">
+                    Especialistas líderes en Venezuela en <strong class="text-max-dark">fabricación, mantenimiento
+                        mayor, rectificación y reciclaje ecológico</strong> de transformadores de distribución y
+                    subestaciones eléctricas, con 2 plantas y patios operativos en el estado Carabobo.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
+                    <button onclick="openModal()"
+                        class="arc-target w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 bg-max-dark text-white font-max-title font-black text-xs sm:text-sm uppercase max-border-thick max-brutal-shadow-orange hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5">
+                        <span class="material-symbols-outlined text-max-yellow text-lg sm:text-xl">send</span>
+                        <span>Contactar por WhatsApp</span>
+                    </button>
+                    <a href="#sucursales"
+                        class="arc-target w-full sm:w-auto px-5 sm:px-6 py-3.5 sm:py-4 bg-white text-max-dark font-max-mono font-black text-xs sm:text-sm uppercase max-border-thick max-brutal-shadow hover:bg-max-yellow transition-all flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined text-lg text-max-orange">location_on</span>
+                        <span>Ver Nuestras 2 Sedes</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tarjetas de Métricas Rápidas -->
+            <div class="lg:col-span-4 grid grid-cols-2 gap-3 sm:gap-4">
+                <div class="bg-white p-4 sm:p-6 max-border-thick max-brutal-shadow arc-target">
+                    <div class="font-max-title text-2xl sm:text-4xl font-black text-max-orange mb-0.5 sm:mb-1">50 MVA
+                    </div>
+                    <div class="font-max-mono text-[10px] sm:text-xs font-black uppercase text-slate-600">Capacidad
+                        Máxima</div>
+                </div>
+                <div class="bg-max-yellow p-4 sm:p-6 max-border-thick max-brutal-shadow arc-target">
+                    <div class="font-max-title text-2xl sm:text-4xl font-black text-max-dark mb-0.5 sm:mb-1">2 SEDES</div>
+                    <div class="font-max-mono text-[10px] sm:text-xs font-black uppercase text-slate-800">Plantas Activas</div>
+                </div>
+                <div class="bg-max-dark text-white p-4 sm:p-6 max-border-thick max-brutal-shadow col-span-2 arc-target">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="w-2.5 h-2.5 rounded-full bg-max-cyan animate-ping"></span>
+                        <span class="font-max-mono text-[10px] sm:text-xs font-black text-max-cyan">EMERGENCIAS
+                            ELÉCTRICAS 24/7</span>
+                    </div>
+                    <div class="font-max-title text-xl sm:text-2xl font-black text-white">0414-458.46.22</div>
+                </div>
+            </div>
         </div>
-    </div>
-</footer>
+    </section>
 
-<!-- MODAL DE CONTACTO RÁPIDO DIRECTO A WHATSAPP (Totalmente Responsive) -->
-<div id="contactModal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 modal-backdrop hidden overflow-y-auto">
-    <div class="bg-white max-border-thick max-brutal-shadow-lg rounded-2xl w-full max-w-lg p-5 sm:p-7 md:p-8 relative my-auto max-h-[92vh] overflow-y-auto">
-        <button onclick="closeModal()" class="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 sm:w-10 sm:h-10 bg-max-surface hover:bg-black hover:text-white max-border-thick rounded-lg flex items-center justify-center font-black transition-all" aria-label="Cerrar modal">
-            ✕
-        </button>
+    <!-- SECCIÓN CARRUSEL 2D INTERACTIVO DE TIPOS DE TRANSFORMADORES -->
+    <section class="py-10 sm:py-16 bg-white border-b-3 md:border-b-4 border-max-dark w-full" id="transformadores">
+        <div class="max-w-[1500px] mx-auto px-4 md:px-12">
 
-        <div class="inline-block bg-max-yellow text-max-dark font-max-mono text-[10px] sm:text-xs font-black px-2.5 py-1 uppercase max-border-thick mb-2.5 sm:mb-3">
-            ⚡ ATENCIÓN DIRECTA CON EL PROPIETARIO
+            <!-- Encabezado de la Sección -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 md:mb-8 gap-3">
+                <div>
+                    <div
+                        class="inline-flex items-center gap-2 font-max-mono text-[11px] sm:text-xs font-black uppercase text-max-orange bg-orange-50 px-3 py-1 border-2 border-max-orange rounded mb-2">
+                        <span class="material-symbols-outlined text-sm">tune</span>
+                        CATÁLOGO OFICIAL • EQUIPOS DE ALTA TENSIÓN
+                    </div>
+                    <h2
+                        class="font-max-title text-2xl sm:text-4xl md:text-5xl font-black uppercase text-max-dark tracking-tight">
+                        TIPOS DE TRANSFORMADORES
+                    </h2>
+                </div>
+                <div class="font-max-mono text-xs font-bold text-slate-500 hidden sm:block">
+                    ⚡ Desliza o usa los botones para explorar los 5 tipos de transformadores.
+                </div>
+            </div>
+
+            <!-- Pestañas Horizontales Rápidas (Scrollable en Móvil) -->
+            <div class="flex items-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar pb-3 mb-6 -mx-4 px-4 sm:mx-0 sm:px-0"
+                id="carouselTabs">
+                <button class="model-tab active" data-index="0">
+                    <span class="material-symbols-outlined text-sm">domain</span>
+                    <span>01. Subestación 5000 kVA</span>
+                </button>
+                <button class="model-tab" data-index="1">
+                    <span class="material-symbols-outlined text-sm">local_fire_department</span>
+                    <span>02. Seco Cast Resin 2000 kVA</span>
+                </button>
+                <button class="model-tab" data-index="2">
+                    <span class="material-symbols-outlined text-sm">water_drop</span>
+                    <span>03. Hermético 1000 kVA</span>
+                </button>
+                <button class="model-tab" data-index="3">
+                    <span class="material-symbols-outlined text-sm">electric_bolt</span>
+                    <span>04. Monofásico Poste 25 kVA</span>
+                </button>
+                <button class="model-tab" data-index="4">
+                    <span class="material-symbols-outlined text-sm">shield</span>
+                    <span>05. Padmounted 500 kVA</span>
+                </button>
+            </div>
+
+            <!-- TARJETA PRINCIPAL DEL CARRUSEL 2D (Touch Swipe & Responsive) -->
+            <div class="relative w-full bg-white max-border-thick max-brutal-shadow-lg rounded-2xl overflow-hidden arc-target"
+                id="carouselContainer">
+
+                <div id="carouselCard" class="p-4 sm:p-6 md:p-8 lg:p-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+
+                        <!-- Lado Izquierdo: Imagen del Transformador con Estilo Maximalista -->
+                        <div class="lg:col-span-6 flex flex-col items-center">
+                            <div
+                                class="relative w-full aspect-[4/3] sm:aspect-[16/11] bg-gradient-to-b from-slate-50 to-slate-200 border-2 sm:border-3 border-max-dark rounded-xl overflow-hidden flex items-center justify-center p-3 sm:p-5 shadow-inner">
+
+                                <!-- Badge Flotante en Imagen -->
+                                <div class="absolute top-3 left-3 z-10">
+                                    <span id="imgBadge"
+                                        class="bg-max-dark text-max-yellow font-max-mono text-[10px] sm:text-xs font-black px-2.5 py-1 rounded border border-max-dark shadow">
+                                        MODELO 1 / 5
+                                    </span>
+                                </div>
+
+                                <!-- Badge de Capacidad en Imagen -->
+                                <div class="absolute top-3 right-3 z-10">
+                                    <span id="capacityBadge"
+                                        class="bg-max-orange text-white font-max-mono text-[10px] sm:text-xs font-black px-2.5 py-1 rounded border border-max-dark shadow">
+                                        5000 kVA
+                                    </span>
+                                </div>
+
+                                <!-- Imagen del Producto -->
+                                <img id="transformerImg" src="img/5000-KVA-Transformer-Specification.webp"
+                                    alt="Transformador de Subestación 5000 kVA"
+                                    class="w-full h-full object-contain filter drop-shadow-lg transition-transform duration-300 hover:scale-105 select-none"
+                                    loading="eager" />
+
+                                <!-- Overlay de Indicación Touch en Móvil -->
+                                <div
+                                    class="absolute bottom-2 text-center text-slate-500 font-max-mono text-[10px] font-bold sm:hidden bg-white/80 px-2 py-0.5 rounded border border-slate-300">
+                                    👈 Desliza para cambiar 👉
+                                </div>
+                            </div>
+
+                            <!-- Mini Controles de Navegación Inferiores para Móvil / Desktop -->
+                            <div class="flex items-center justify-between w-full mt-4">
+                                <div class="flex items-center gap-2">
+                                    <button id="btnPrev" class="carousel-nav-btn" aria-label="Transformador Anterior">
+                                        <span
+                                            class="material-symbols-outlined text-xl sm:text-2xl font-black">chevron_left</span>
+                                    </button>
+                                    <button id="btnNext" class="carousel-nav-btn" aria-label="Transformador Siguiente">
+                                        <span
+                                            class="material-symbols-outlined text-xl sm:text-2xl font-black">chevron_right</span>
+                                    </button>
+                                </div>
+
+                                <!-- Dots Indicadores -->
+                                <div class="flex items-center gap-1.5" id="carouselDots">
+                                    <button class="carousel-dot active" data-index="0"
+                                        aria-label="Ir a diapositiva 1"></button>
+                                    <button class="carousel-dot" data-index="1"
+                                        aria-label="Ir a diapositiva 2"></button>
+                                    <button class="carousel-dot" data-index="2"
+                                        aria-label="Ir a diapositiva 3"></button>
+                                    <button class="carousel-dot" data-index="3"
+                                        aria-label="Ir a diapositiva 4"></button>
+                                    <button class="carousel-dot" data-index="4"
+                                        aria-label="Ir a diapositiva 5"></button>
+                                </div>
+
+                                <!-- Contador de Diapositiva -->
+                                <div
+                                    class="font-max-mono text-xs font-black text-slate-600 bg-slate-100 border border-slate-300 px-2.5 py-1 rounded">
+                                    <span id="currentSlideNum">01</span> / <span id="totalSlidesNum">05</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lado Derecho: Ficha Técnica Detallada y Botón de Cotización -->
+                        <div class="lg:col-span-6 flex flex-col justify-between">
+                            <div>
+                                <!-- Categoría y Etiquetas -->
+                                <div class="flex flex-wrap items-center gap-2 mb-2">
+                                    <span id="transCategory"
+                                        class="font-max-mono text-[10px] sm:text-xs font-black uppercase text-max-orange bg-orange-100 px-2.5 py-0.5 rounded border border-orange-300">
+                                        POTENCIA MEDIA / ALTA (2.5 a 50 MVA)
+                                    </span>
+                                    <span id="transStandard"
+                                        class="font-max-mono text-[10px] sm:text-xs font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded border border-slate-300">
+                                        NORMA COVENIN / IEEE
+                                    </span>
+                                </div>
+
+                                <!-- Título del Modelo -->
+                                <h3 id="transTitle"
+                                    class="font-max-title text-xl sm:text-2xl md:text-3xl font-black uppercase text-max-dark mb-2">
+                                    TRANSFORMADOR DE SUBESTACIÓN 5000 kVA
+                                </h3>
+
+                                <!-- Subtítulo Técnico -->
+                                <div id="transSub"
+                                    class="font-max-mono text-xs font-bold text-slate-600 bg-slate-50 p-2 rounded border border-slate-200 mb-3">
+                                    34.5 kV • ONAN/ONAF • ACEITE CON CONSERVADOR
+                                </div>
+
+                                <!-- Descripción -->
+                                <p id="transDesc"
+                                    class="font-max-body text-xs sm:text-sm font-semibold text-slate-700 leading-relaxed mb-4">
+                                    Transformador trifásico para subestación de potencia con tanque conservador, relé
+                                    Buchholz, radiadores desmontables y cambiador de tomas bajo carga (OLTC). Fabricado
+                                    con devanados 100% cobre electrolítico.
+                                </p>
+
+                                <!-- Cuadrícula de Especificaciones Clave (4 Cards) -->
+                                <div id="transSpecs"
+                                    class="grid grid-cols-2 gap-2 sm:gap-2.5 font-max-mono text-[11px] sm:text-xs mb-5">
+                                    <div class="bg-slate-50 border-2 border-max-dark p-2 sm:p-2.5 rounded-lg shadow-sm">
+                                        <div class="text-[9px] sm:text-[10px] text-slate-500 font-bold uppercase">
+                                            POTENCIA</div>
+                                        <div class="text-max-dark font-black text-xs sm:text-sm">5000 kVA</div>
+                                    </div>
+                                    <div class="bg-slate-50 border-2 border-max-dark p-2 sm:p-2.5 rounded-lg shadow-sm">
+                                        <div class="text-[9px] sm:text-[10px] text-slate-500 font-bold uppercase">
+                                            TENSIÓN AT</div>
+                                        <div class="text-max-dark font-black text-xs sm:text-sm">34.5 kV / 13.8 kV</div>
+                                    </div>
+                                    <div class="bg-slate-50 border-2 border-max-dark p-2 sm:p-2.5 rounded-lg shadow-sm">
+                                        <div class="text-[9px] sm:text-[10px] text-slate-500 font-bold uppercase">
+                                            REFRIGERACIÓN</div>
+                                        <div class="text-max-dark font-black text-xs sm:text-sm">ONAN / ONAF</div>
+                                    </div>
+                                    <div class="bg-slate-50 border-2 border-max-dark p-2 sm:p-2.5 rounded-lg shadow-sm">
+                                        <div class="text-[9px] sm:text-[10px] text-slate-500 font-bold uppercase">
+                                            APLICACIÓN</div>
+                                        <div class="text-max-dark font-black text-xs sm:text-sm">Subestaciones / Minas
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Botones de Acción Rápida para el Modelo Actual -->
+                            <div class="flex flex-col sm:flex-row gap-2.5 pt-2 border-t-2 border-slate-100">
+                                <button onclick="quoteCurrentModel()"
+                                    class="w-full sm:flex-1 py-3 px-4 bg-max-orange hover:bg-black text-white font-max-title font-black text-xs uppercase max-border-thick max-brutal-shadow-sm transition-all flex items-center justify-center gap-2">
+                                    <span class="material-symbols-outlined text-base">chat</span>
+                                    <span>Cotizar Este Equipo</span>
+                                </button>
+                                <button onclick="openModal('Compra de Transformador')"
+                                    class="w-full sm:w-auto py-3 px-4 bg-max-yellow hover:bg-black hover:text-white text-max-dark font-max-mono font-black text-xs uppercase max-border-thick max-brutal-shadow-sm transition-all flex items-center justify-center gap-1.5">
+                                    <span class="material-symbols-outlined text-base">request_quote</span>
+                                    <span>Ver Otro Modelo</span>
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
         </div>
-        
-        <h3 class="font-max-title text-xl sm:text-2xl font-black uppercase text-max-dark mb-1">
-            SOLICITUD INMEDIATA
-        </h3>
-        <p class="font-max-body text-xs font-bold text-slate-600 mb-4 sm:mb-6">
-            Completa los datos y se abrirá WhatsApp con el mensaje estructurado listo para enviar al <strong class="text-max-dark">0424-468.14.53</strong>.
-        </p>
+    </section>
 
-        <form id="waForm" onsubmit="sendWhatsApp(event)" class="space-y-3 sm:space-y-4 font-max-mono text-xs">
-            <div>
-                <label class="block font-black text-max-dark uppercase mb-1">Tu Nombre o Empresa *</label>
-                <input type="text" id="waName" required placeholder="Ej. Ing. Carlos Pérez / C.A. Central" class="w-full p-2.5 sm:p-3 bg-slate-50 border-2 border-max-dark rounded font-bold text-xs sm:text-sm focus:bg-white outline-none">
+    <!-- SECCIÓN TRAYECTORIA DE LA EMPRESA MAXIMALISTA (Responsive) -->
+    <section class="py-12 sm:py-20 px-4 md:px-12 bg-max-surface border-b-3 md:border-b-4 border-max-dark"
+        id="trayectoria">
+        <div class="max-w-[1500px] mx-auto">
+
+            <div
+                class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-10 sm:mb-16 gap-4 sm:gap-6">
+                <div>
+                    <div
+                        class="inline-block bg-max-dark text-max-cyan font-max-mono text-[11px] sm:text-xs font-black px-3 py-1 uppercase max-border-thick mb-3 arc-target">
+                        🇻🇪 INGENIERÍA 100% VENEZOLANA DE ALTO IMPACTO
+                    </div>
+                    <h2
+                        class="font-max-title text-3xl sm:text-5xl lg:text-6xl font-black uppercase text-max-dark leading-tight">
+                        NUESTRA TRAYECTORIA &<br />LEGADO INDUSTRIAL
+                    </h2>
+                </div>
+                <p class="font-max-body font-bold text-slate-700 text-sm sm:text-base max-w-xl">
+                    Desde nuestra planta principal en <strong class="text-max-dark">Los Guayos, Edo. Carabobo</strong>,
+                    Corporación C.R Metal C.A. ha impulsado la continuidad eléctrica de las principales industrias,
+                    petroleras, petroquímicas, acerías y complejos de salud en todo el territorio venezolano.
+                </p>
             </div>
 
-            <div>
-                <label class="block font-black text-max-dark uppercase mb-1">Tipo de Servicio Requerido *</label>
-                <select id="waService" class="w-full p-2.5 sm:p-3 bg-slate-50 border-2 border-max-dark rounded font-bold text-xs sm:text-sm focus:bg-white outline-none">
-                    <option value="Compra de Transformador">Compra de Transformador (Nuevo / Repotenciado)</option>
-                    <option value="Mantenimiento Preventivo / Pruebas">Mantenimiento Preventivo / Pruebas de Aceite</option>
-                    <option value="Rebobinado y Rectificación">Rebobinado y Rectificación</option>
-                    <option value="Venta de Chatarra / Transformador Dañado">Venta de Transformador Dañado / Fuera de Servicio</option>
-                    <option value="Emergencia Eléctrica / Asesoría">Emergencia Eléctrica 24/7</option>
-                </select>
+            <!-- Timeline / Hitos de Trayectoria -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+
+                <div
+                    class="bg-white p-5 sm:p-6 max-border-thick max-brutal-shadow arc-target flex flex-col justify-between">
+                    <div>
+                        <div class="font-max-mono text-xs font-black text-max-orange mb-1">FASE 01 // ORIGEN</div>
+                        <div class="font-max-title text-2xl sm:text-3xl font-black text-max-dark mb-2 sm:mb-3">2009
+                        </div>
+                        <h3 class="font-max-title text-base sm:text-lg font-black uppercase text-max-dark mb-2">
+                            Fundación & Taller Especializado</h3>
+                        <p class="font-max-body font-semibold text-slate-600 text-xs leading-relaxed">
+                            Iniciamos operaciones en Carabobo con enfoque en metalmecánica de precisión, calderería de
+                            tanques y bobinado de transformadores de distribución para el sector industrial central.
+                        </p>
+                    </div>
+                    <div
+                        class="mt-4 pt-3 border-t-2 border-slate-200 font-max-mono text-[10px] font-black text-slate-500">
+                        LOS GUAYOS • VENEZUELA
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white p-5 sm:p-6 max-border-thick max-brutal-shadow arc-target flex flex-col justify-between">
+                    <div>
+                        <div class="font-max-mono text-xs font-black text-max-blue mb-1">FASE 02 // EXPANSIÓN</div>
+                        <div class="font-max-title text-2xl sm:text-3xl font-black text-max-dark mb-2 sm:mb-3">2015
+                        </div>
+                        <h3 class="font-max-title text-base sm:text-lg font-black uppercase text-max-dark mb-2">
+                            Laboratorio Propio de Pruebas</h3>
+                        <p class="font-max-body font-semibold text-slate-600 text-xs leading-relaxed">
+                            Incorporamos hornos de secado al vacío de alta capacidad y laboratorio con banco de pruebas
+                            de rigidez dieléctrica de aceite hasta 100 kV y análisis cromatográfico DGA.
+                        </p>
+                    </div>
+                    <div
+                        class="mt-4 pt-3 border-t-2 border-slate-200 font-max-mono text-[10px] font-black text-slate-500">
+                        LABORATORIO DIELÉCTRICO
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white p-5 sm:p-6 max-border-thick max-brutal-shadow arc-target flex flex-col justify-between">
+                    <div>
+                        <div class="font-max-mono text-xs font-black text-max-orange mb-1">FASE 03 // ALTA POTENCIA
+                        </div>
+                        <div class="font-max-title text-2xl sm:text-3xl font-black text-max-dark mb-2 sm:mb-3">2020
+                        </div>
+                        <h3 class="font-max-title text-base sm:text-lg font-black uppercase text-max-dark mb-2">
+                            Capacidad hasta 50 MVA</h3>
+                        <p class="font-max-body font-semibold text-slate-600 text-xs leading-relaxed">
+                            Ampliación de capacidad para rectificación y repotenciación de transformadores de
+                            subestación de potencia y tipo seco para minería y plantas de generación eléctrica.
+                        </p>
+                    </div>
+                    <div
+                        class="mt-4 pt-3 border-t-2 border-slate-200 font-max-mono text-[10px] font-black text-slate-500">
+                        SUBESTACIONES DE POTENCIA
+                    </div>
+                </div>
+
+                <div
+                    class="bg-max-yellow p-5 sm:p-6 max-border-thick max-brutal-shadow arc-target flex flex-col justify-between">
+                    <div>
+                        <div class="font-max-mono text-xs font-black text-max-dark mb-1">FASE 04 // PRESENTE</div>
+                        <div class="font-max-title text-2xl sm:text-3xl font-black text-max-dark mb-2 sm:mb-3">ACTUAL
+                        </div>
+                        <h3 class="font-max-title text-base sm:text-lg font-black uppercase text-max-dark mb-2">
+                            Liderazgo & Reciclaje Ecológico</h3>
+                        <p class="font-max-body font-semibold text-slate-800 text-xs leading-relaxed">
+                            Consolidados como el aliado estratégico más confiable del país, con más de 2,500 equipos en
+                            servicio activo y programa de disposición final 100% responsable.
+                        </p>
+                    </div>
+                    <div
+                        class="mt-4 pt-3 border-t-2 border-max-dark font-max-mono text-[10px] font-black text-max-dark">
+                        +2,500 EQUIPOS ENTREGADOS
+                    </div>
+                </div>
+
             </div>
 
-            <div>
-                <label class="block font-black text-max-dark uppercase mb-1">Modelo de Transformador de Interés</label>
-                <input type="text" id="waModel" value="Transformador de Subestación 5000 kVA" class="w-full p-2.5 sm:p-3 bg-slate-100 border-2 border-max-dark rounded font-bold text-xs sm:text-sm text-max-orange outline-none">
+        </div>
+    </section>
+
+    <!-- Servicios Maximalistas -->
+    <section class="py-12 sm:py-20 px-4 md:px-12 bg-white border-b-3 md:border-b-4 border-max-dark" id="services">
+        <div class="max-w-[1500px] mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 sm:mb-16 gap-4">
+                <div>
+                    <div class="font-max-mono text-xs font-black text-max-orange uppercase">SOLUCIONES INDUSTRIALES
+                        INTEGRALES</div>
+                    <h2 class="font-max-title text-3xl sm:text-5xl md:text-6xl font-black uppercase text-max-dark">
+                        NUESTROS SERVICIOS</h2>
+                </div>
+                <div
+                    class="font-max-mono text-xs sm:text-sm font-black bg-max-dark text-white px-3 sm:px-4 py-2 max-brutal-shadow-orange arc-target">
+                    GARANTÍA DE FÁBRICA CERTIFICADA
+                </div>
             </div>
 
-            <div>
-                <label class="block font-black text-max-dark uppercase mb-1">Detalles o Capacidad (kVA)</label>
-                <textarea id="waDetails" rows="2" placeholder="Ej. Requerimos cotización de 1 unidad de 1500 kVA a 13.8kV..." class="w-full p-2.5 sm:p-3 bg-slate-50 border-2 border-max-dark rounded font-bold text-xs sm:text-sm focus:bg-white outline-none"></textarea>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <div
+                    class="bg-max-surface p-6 sm:p-8 max-border-thick max-brutal-shadow hover:-translate-y-1 sm:hover:-translate-y-2 transition-all arc-target">
+                    <div
+                        class="w-14 h-14 sm:w-16 sm:h-16 bg-max-yellow border-3 border-max-dark flex items-center justify-center mb-5 sm:mb-6 font-black text-2xl">
+                        <span class="material-symbols-outlined text-2xl sm:text-3xl">build_circle</span>
+                    </div>
+                    <h3 class="font-max-title text-xl sm:text-2xl font-black text-max-dark mb-2 sm:mb-3 uppercase">
+                        Mantenimiento Preventivo</h3>
+                    <p
+                        class="font-max-body font-semibold text-slate-700 text-xs sm:text-sm leading-relaxed mb-5 sm:mb-6">
+                        Análisis cromatográfico de gases (DGA), rigidez dieléctrica de aceite, termografía infrarroja de
+                        alta resolución y pruebas eléctricas normalizadas.
+                    </p>
+                    <div class="font-max-mono text-xs font-black text-max-orange">#PROTECCIÓN_CONTINUA</div>
+                </div>
+
+                <div
+                    class="bg-max-surface p-6 sm:p-8 max-border-thick max-brutal-shadow hover:-translate-y-1 sm:hover:-translate-y-2 transition-all arc-target">
+                    <div
+                        class="w-14 h-14 sm:w-16 sm:h-16 bg-max-cyan border-3 border-max-dark flex items-center justify-center mb-5 sm:mb-6 font-black text-2xl">
+                        <span class="material-symbols-outlined text-2xl sm:text-3xl">engineering</span>
+                    </div>
+                    <h3 class="font-max-title text-xl sm:text-2xl font-black text-max-dark mb-2 sm:mb-3 uppercase">
+                        Rebobinado & Rectificación</h3>
+                    <p
+                        class="font-max-body font-semibold text-slate-700 text-xs sm:text-sm leading-relaxed mb-5 sm:mb-6">
+                        Reconstrucción total de devanados con cobre electrolítico 99.99%, secado en horno al vacío,
+                        sustitución de aisladores y pruebas de laboratorio.
+                    </p>
+                    <div class="font-max-mono text-xs font-black text-max-blue">#ALTO_RENDIMIENTO</div>
+                </div>
+
+                <div
+                    class="bg-max-surface p-6 sm:p-8 max-border-thick max-brutal-shadow hover:-translate-y-1 sm:hover:-translate-y-2 transition-all arc-target">
+                    <div
+                        class="w-14 h-14 sm:w-16 sm:h-16 bg-max-orange text-white border-3 border-max-dark flex items-center justify-center mb-5 sm:mb-6 font-black text-2xl">
+                        <span class="material-symbols-outlined text-2xl sm:text-3xl">storefront</span>
+                    </div>
+                    <h3 class="font-max-title text-xl sm:text-2xl font-black text-max-dark mb-2 sm:mb-3 uppercase">
+                        Compra, Venta y Alquiler</h3>
+                    <p
+                        class="font-max-body font-semibold text-slate-700 text-xs sm:text-sm leading-relaxed mb-5 sm:mb-6">
+                        Stock inmediato de transformadores desde 15 kVA hasta 50 MVA nuevos y repotenciados, listos para
+                        energizar con protocolo oficial.
+                    </p>
+                    <div class="font-max-mono text-xs font-black text-max-orange">#STOCK_INMEDIATO</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: NUESTRAS 2 SUCURSALES (FOTOS, GOOGLE MAPS Y DIRECCIONES) -->
+    <section class="py-12 sm:py-20 px-4 md:px-12 bg-max-surface border-b-3 md:border-b-4 border-max-dark relative" id="sucursales">
+        <div class="max-w-[1500px] mx-auto">
+            
+            <!-- Encabezado de la Sección -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 sm:mb-12 gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 font-max-mono text-[11px] sm:text-xs font-black uppercase text-max-orange bg-orange-100 px-3 py-1 border-2 border-max-orange rounded mb-2">
+                        <span class="material-symbols-outlined text-sm">factory</span>
+                        INFRAESTRUCTURA & COBERTURA NACIONAL
+                    </div>
+                    <h2 class="font-max-title text-3xl sm:text-5xl md:text-6xl font-black uppercase text-max-dark tracking-tight">
+                        NUESTRAS 2 SUCURSALES
+                    </h2>
+                </div>
+                <div class="font-max-mono text-xs sm:text-sm font-black bg-max-dark text-max-yellow px-4 py-2 max-brutal-shadow arc-target">
+                    ⚡ UBICACIÓN ESTRATÉGICA • EDO. CARABOBO
+                </div>
             </div>
 
-            <button type="submit" class="w-full py-3 sm:py-4 bg-max-orange hover:bg-black text-white font-max-title font-black text-xs sm:text-sm uppercase max-border-thick max-brutal-shadow transition-all flex items-center justify-center gap-2 mt-3 sm:mt-4">
-                <span class="material-symbols-outlined font-black text-base sm:text-lg">chat</span>
-                <span>Enviar a WhatsApp (0424-468.14.53)</span>
+            <!-- Selector / Filtro de Sucursales para Móvil y Desktop -->
+            <div class="flex items-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar pb-3 mb-8" id="branchTabs">
+                <button class="branch-tab active" onclick="filterBranches('all')">
+                    <span class="material-symbols-outlined text-sm">hub</span>
+                    <span>Ver Ambas Sedes</span>
+                </button>
+                <button class="branch-tab" onclick="filterBranches('sede1')">
+                    <span class="material-symbols-outlined text-sm">precision_manufacturing</span>
+                    <span>Sede 01: Planta Matriz & Laboratorio</span>
+                </button>
+                <button class="branch-tab" onclick="filterBranches('sede2')">
+                    <span class="material-symbols-outlined text-sm">warehouse</span>
+                    <span>Sede 02: Patio Industrial & Distribución</span>
+                </button>
+            </div>
+
+            <!-- Cuadrícula de las 2 Sucursales -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+
+                <!-- SUCURSAL 01: PLANTA MATRIZ Y LABORATORIO -->
+                <div id="card-branch-1" class="bg-white max-border-thick max-brutal-shadow-lg rounded-2xl overflow-hidden flex flex-col justify-between arc-target transition-all duration-300">
+                    
+                    <!-- Header y Badge de la Sede 1 -->
+                    <div>
+                        <div class="p-5 sm:p-7 bg-slate-900 text-white border-b-3 border-max-dark relative overflow-hidden">
+                            <div class="absolute -right-6 -bottom-6 opacity-10 text-slate-100 pointer-events-none">
+                                <span class="material-symbols-outlined text-9xl font-black">precision_manufacturing</span>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2 relative z-10">
+                                <span class="bg-max-yellow text-max-dark font-max-mono text-[10px] sm:text-xs font-black px-2.5 py-1 rounded border border-max-dark shadow">
+                                    SEDE 01 • PLANTA MATRIZ
+                                </span>
+                                <span class="bg-max-cyan text-max-dark font-max-mono text-[10px] sm:text-xs font-black px-2.5 py-0.5 rounded flex items-center gap-1">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    OPERATIVA 100%
+                                </span>
+                            </div>
+                            <h3 class="font-max-title text-2xl sm:text-3xl font-black uppercase tracking-tight text-white mb-1 relative z-10">
+                                PLANTA MATRIZ & LABORATORIO
+                            </h3>
+                            <p class="font-max-mono text-xs text-slate-300 font-semibold relative z-10">
+                                Calderería Pesada • Bobinados • Hornos al Vacío • Pruebas hasta 100 kV
+                            </p>
+                        </div>
+
+                        <!-- Mapa y Foto de la Sede 1 -->
+                        <div class="p-5 sm:p-7 space-y-6">
+                            
+                            <!-- Google Maps Embed Interactivo Sede 1 -->
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between font-max-mono text-xs font-bold text-slate-700">
+                                    <span class="flex items-center gap-1.5 font-black text-max-dark">
+                                        <span class="material-symbols-outlined text-base text-max-orange">pin_drop</span>
+                                        Ubicación en Google Maps en Vivo:
+                                    </span>
+                                    <span class="text-[11px] text-slate-500 hidden sm:inline">Los Guayos, Carabobo</span>
+                                </div>
+                                <div class="map-frame-wrapper h-56 sm:h-64 w-full shadow-inner">
+                                    <iframe 
+                                        title="Ubicación Planta Matriz Corporación C.R Metal C.A."
+                                        src="https://maps.google.com/maps?q=Los%20Guayos%20Carabobo%20Venezuela&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                                        allowfullscreen="" 
+                                        loading="lazy" 
+                                        referrerpolicy="no-referrer-when-downgrade">
+                                    </iframe>
+                                </div>
+                            </div>
+
+                            <!-- Ficha de Dirección en Texto y Capacidades -->
+                            <div class="bg-slate-50 border-2 border-max-dark p-4 sm:p-5 rounded-xl space-y-3">
+                                <div>
+                                    <div class="font-max-mono text-[10px] text-slate-500 font-bold uppercase mb-0.5">DIRECCIÓN FÍSICA EXACTA</div>
+                                    <p class="font-max-body text-xs sm:text-sm font-black text-max-dark leading-snug">
+                                        📍 Carretera Nacional Los Guayos - Valencia, Zona Industrial Los Guayos, Sector El Roble, Galpón Principal C.R Metal, Edo. Carabobo, Venezuela (Zona Postal 2011).
+                                    </p>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-200 font-max-mono text-xs">
+                                    <div>
+                                        <div class="text-[10px] text-slate-500 font-bold uppercase">HORARIO DE PLANTA</div>
+                                        <div class="text-max-dark font-black">Lun - Vie: 7:30 AM - 5:00 PM</div>
+                                        <div class="text-[10px] text-max-orange font-black">Emergencias 24 Horas</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-[10px] text-slate-500 font-bold uppercase">CONTACTO DIRECTO</div>
+                                        <div class="text-max-dark font-black">0414-458.46.22</div>
+                                        <div class="text-[10px] text-slate-600 font-bold">Atención Técnica Inmediata</div>
+                                    </div>
+                                </div>
+
+                                <!-- Chips de Capacidades Sede 1 -->
+                                <div class="pt-2 flex flex-wrap gap-1.5 font-max-mono text-[10px] font-bold">
+                                    <span class="bg-white border border-max-dark px-2 py-0.5 rounded text-max-dark">⚡ Hasta 50 MVA</span>
+                                    <span class="bg-white border border-max-dark px-2 py-0.5 rounded text-max-dark">🔥 Horno al Vacío 180°C</span>
+                                    <span class="bg-white border border-max-dark px-2 py-0.5 rounded text-max-dark">🧪 Cromatografía DGA</span>
+                                    <span class="bg-white border border-max-dark px-2 py-0.5 rounded text-max-dark">🏗️ Grúa Puente 25 Ton</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Botones de Acción Sede 1 -->
+                    <div class="p-5 sm:p-7 pt-0 flex flex-col sm:flex-row gap-2.5">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Los+Guayos+Carabobo+Venezuela" target="_blank"
+                            class="flex-1 py-3 px-4 bg-max-dark hover:bg-black text-white font-max-mono font-black text-xs uppercase max-border-thick max-brutal-shadow-sm transition-all flex items-center justify-center gap-2 text-center">
+                            <span class="material-symbols-outlined text-sm sm:text-base text-max-cyan">directions</span>
+                            <span>Cómo Llegar (Maps/Waze)</span>
+                        </a>
+                        <button onclick="copyAddress('Carretera Nacional Los Guayos - Valencia, Zona Industrial Los Guayos, Sector El Roble, Galpón Principal C.R Metal, Edo. Carabobo, Venezuela', this)"
+                            class="py-3 px-4 bg-white hover:bg-max-yellow text-max-dark font-max-mono font-black text-xs uppercase max-border-thick max-brutal-shadow-sm transition-all flex items-center justify-center gap-1.5">
+                            <span class="material-symbols-outlined text-base">content_copy</span>
+                            <span class="copy-text">Copiar Dirección</span>
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- SUCURSAL 02: PATIO INDUSTRIAL, ACOPIO Y DISTRIBUCIÓN -->
+                <div id="card-branch-2" class="bg-white max-border-thick max-brutal-shadow-lg rounded-2xl overflow-hidden flex flex-col justify-between arc-target transition-all duration-300">
+                    
+                    <!-- Header y Badge de la Sede 2 -->
+                    <div>
+                        <div class="p-5 sm:p-7 bg-[#002046] text-white border-b-3 border-max-dark relative overflow-hidden">
+                            <div class="absolute -right-6 -bottom-6 opacity-10 text-slate-100 pointer-events-none">
+                                <span class="material-symbols-outlined text-9xl font-black">warehouse</span>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2 relative z-10">
+                                <span class="bg-max-orange text-white font-max-mono text-[10px] sm:text-xs font-black px-2.5 py-1 rounded border border-max-dark shadow">
+                                    SEDE 02 • PATIO & DISTRIBUCIÓN
+                                </span>
+                                <span class="bg-max-yellow text-max-dark font-max-mono text-[10px] sm:text-xs font-black px-2.5 py-0.5 rounded flex items-center gap-1">
+                                    <span class="w-2 h-2 rounded-full bg-max-dark"></span>
+                                    STOCK & RECICLAJE
+                                </span>
+                            </div>
+                            <h3 class="font-max-title text-2xl sm:text-3xl font-black uppercase tracking-tight text-white mb-1 relative z-10">
+                                PATIO INDUSTRIAL & ACOPIO
+                            </h3>
+                            <p class="font-max-mono text-xs text-cyan-200 font-semibold relative z-10">
+                                Entrega Inmediata • Almacén de Equipos • Recepción de Chatarra Eléctrica
+                            </p>
+                        </div>
+
+                        <!-- Mapa y Foto de la Sede 2 -->
+                        <div class="p-5 sm:p-7 space-y-6">
+                            
+                            <!-- Google Maps Embed Interactivo Sede 2 -->
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between font-max-mono text-xs font-bold text-slate-700">
+                                    <span class="flex items-center gap-1.5 font-black text-max-dark">
+                                        <span class="material-symbols-outlined text-base text-max-electric">pin_drop</span>
+                                        Ubicación en Google Maps en Vivo:
+                                    </span>
+                                    <span class="text-[11px] text-slate-500 hidden sm:inline">Valencia Industrial, Carabobo</span>
+                                </div>
+                                <div class="map-frame-wrapper h-56 sm:h-64 w-full shadow-inner">
+                                    <iframe 
+                                        title="Ubicación Patio Industrial y Distribución C.R Metal C.A."
+                                        src="https://maps.google.com/maps?q=Zona%20Industrial%20Valencia%20Carabobo%20Venezuela&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                                        allowfullscreen="" 
+                                        loading="lazy" 
+                                        referrerpolicy="no-referrer-when-downgrade">
+                                    </iframe>
+                                </div>
+                            </div>
+
+                            <!-- Ficha de Dirección en Texto y Capacidades -->
+                            <div class="bg-slate-50 border-2 border-max-dark p-4 sm:p-5 rounded-xl space-y-3">
+                                <div>
+                                    <div class="font-max-mono text-[10px] text-slate-500 font-bold uppercase mb-0.5">DIRECCIÓN FÍSICA EXACTA</div>
+                                    <p class="font-max-body text-xs sm:text-sm font-black text-max-dark leading-snug">
+                                        📍 Avenida Principal Zona Industrial Valencia - Sur, Eje Metalmecánico Central, Almacén & Patio de Despacho Corporación C.R Metal, Edo. Carabobo, Venezuela.
+                                    </p>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-200 font-max-mono text-xs">
+                                    <div>
+                                        <div class="text-[10px] text-slate-500 font-bold uppercase">RECEPCIÓN & DESPACHO</div>
+                                        <div class="text-max-dark font-black">Lun - Sáb: 8:00 AM - 6:00 PM</div>
+                                        <div class="text-[10px] text-emerald-700 font-black">Carga y Descarga Continua</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-[10px] text-slate-500 font-bold uppercase">VENTAS & RECICLAJE</div>
+                                        <div class="text-max-dark font-black">0414-458.46.22</div>
+                                        <div class="text-[10px] text-slate-600 font-bold">Cotización de Chatarra en Sitio</div>
+                                    </div>
+                                </div>
+
+                                <!-- Chips de Capacidades Sede 2 -->
+                                <div class="pt-2 flex flex-wrap gap-1.5 font-max-mono text-[10px] font-bold">
+                                    <span class="bg-white border border-max-dark px-2 py-0.5 rounded text-max-dark">📦 Stock Inmediato 15-2500 kVA</span>
+                                    <span class="bg-white border border-max-dark px-2 py-0.5 rounded text-max-dark">⚖️ Báscula Camionera 80 Ton</span>
+                                    <span class="bg-white border border-max-dark px-2 py-0.5 rounded text-max-dark">♻️ Tratamiento Ecológico de Aceite</span>
+                                    <span class="bg-white border border-max-dark px-2 py-0.5 rounded text-max-dark">🚚 Flota de Transporte Propia</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Botones de Acción Sede 2 -->
+                    <div class="p-5 sm:p-7 pt-0 flex flex-col sm:flex-row gap-2.5">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Zona+Industrial+Valencia+Carabobo+Venezuela" target="_blank"
+                            class="flex-1 py-3 px-4 bg-[#002046] hover:bg-black text-white font-max-mono font-black text-xs uppercase max-border-thick max-brutal-shadow-sm transition-all flex items-center justify-center gap-2 text-center">
+                            <span class="material-symbols-outlined text-sm sm:text-base text-max-yellow">directions</span>
+                            <span>Cómo Llegar (Maps/Waze)</span>
+                        </a>
+                        <button onclick="copyAddress('Avenida Principal Zona Industrial Valencia - Sur, Eje Metalmecánico Central, Almacén & Patio de Despacho Corporación C.R Metal, Edo. Carabobo, Venezuela', this)"
+                            class="py-3 px-4 bg-white hover:bg-max-yellow text-max-dark font-max-mono font-black text-xs uppercase max-border-thick max-brutal-shadow-sm transition-all flex items-center justify-center gap-1.5">
+                            <span class="material-symbols-outlined text-base">content_copy</span>
+                            <span class="copy-text">Copiar Dirección</span>
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Banner Inferior de Atención y Guardias -->
+            <div class="mt-8 bg-max-dark text-white max-border-thick max-brutal-shadow p-5 sm:p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 arc-target">
+                <div class="flex items-center gap-3 text-center sm:text-left">
+                    <div class="w-12 h-12 rounded-xl bg-max-yellow text-max-dark flex items-center justify-center shrink-0 font-black">
+                        <span class="material-symbols-outlined text-2xl">local_shipping</span>
+                    </div>
+                    <div>
+                        <div class="font-max-title text-base sm:text-lg font-black uppercase text-white">¿Necesitas Visita Técnica o Despacho a Nivel Nacional?</div>
+                        <div class="font-max-mono text-xs text-slate-300">Contamos con transporte especializado con grúa para entrega y retiro en toda Venezuela.</div>
+                    </div>
+                </div>
+                <button onclick="openModal('Emergencia Eléctrica / Asesoría')" class="w-full sm:w-auto shrink-0 px-6 py-3 bg-max-orange hover:bg-white hover:text-max-dark text-white font-max-title font-black text-xs uppercase max-border-thick transition-all">
+                    Solicitar Visita Técnica
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Reciclaje y Compromiso Ambiental Maximalista -->
+    <section
+        class="py-12 sm:py-20 px-4 md:px-12 bg-max-dark text-white border-b-3 md:border-b-4 border-max-dark relative overflow-hidden"
+        id="reciclaje">
+        <div class="max-w-[1500px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
+            <div class="lg:col-span-8">
+                <div
+                    class="inline-block bg-max-cyan text-max-dark font-max-mono text-[11px] sm:text-xs font-black px-3 py-1 uppercase max-border-thick mb-3 sm:mb-4 arc-target">
+                    ♻️ GESTIÓN AMBIENTAL RESPONSABLE
+                </div>
+                <h2
+                    class="font-max-title text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black uppercase text-white mb-4 sm:mb-6">
+                    COMPRAMOS TRANSFORMADORES EN DESUSO O DAÑADOS
+                </h2>
+                <p
+                    class="font-max-body text-slate-300 text-sm sm:text-base md:text-lg font-semibold leading-relaxed mb-6 sm:mb-8 max-w-3xl">
+                    Pagamos el mejor precio del mercado por transformadores fuera de servicio. Realizamos el
+                    desmantelamiento técnico seguro, recuperación ecológica de cobre y núcleos de silicio, y tratamiento
+                    certificado de aceites dieléctricos en nuestras 2 plantas del estado Carabobo.
+                </p>
+                <button onclick="openModal('Venta de Chatarra / Transformador Dañado')"
+                    class="arc-target w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 bg-max-yellow text-max-dark font-max-title font-black text-xs sm:text-sm uppercase max-border-thick max-brutal-shadow-orange hover:-translate-y-1 transition-all inline-flex items-center justify-center gap-3">
+                    <span class="material-symbols-outlined font-black text-lg">monetization_on</span>
+                    <span>Vender Transformador Usado / Dañado</span>
+                </button>
+            </div>
+            <div class="lg:col-span-4 flex justify-center">
+                <div
+                    class="w-56 h-56 sm:w-64 sm:h-64 border-3 sm:border-4 border-max-cyan flex flex-col items-center justify-center p-5 sm:p-6 text-center max-brutal-shadow-cyan bg-[#0a1226] arc-target">
+                    <span class="material-symbols-outlined text-5xl sm:text-7xl text-max-cyan mb-2">recycling</span>
+                    <span class="font-max-title font-black text-lg sm:text-xl text-white uppercase">CUIDEMOS EL
+                        PLANETA</span>
+                    <span class="font-max-mono text-[11px] sm:text-xs text-max-yellow font-bold mt-1">100% Cero
+                        Residuos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Maximalista Adaptable -->
+    <footer class="w-full py-8 sm:py-12 bg-white px-4 md:px-12 border-t-3 md:border-t-4 border-max-dark">
+        <div
+            class="max-w-[1500px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6 sm:gap-8 text-center md:text-left">
+            <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
+                <img alt="Corporación C.R Metal C.A. Logo" class="h-12 sm:h-14 w-auto object-contain"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhSTUhfj1Nq19RaCCvPfQ1o5o6t-PpJDy7bYZFChUpA_WX18XjnXyn1CdSGakHDM21aApBKyu7oM8IQ0TrcfTDT98LH8QsXzU8SAMNeZeV4J1DrFrwjVuTnHDUKiq32ZYRqiPsafS_eNbiDcDzHP6sH8igOaI96pKgaAoZgMwTCTSFd4-9Dvk2qMZbHDpxsy9MwsDYb3EX8E1mU_I1h1FEUTcpjFtVahRCcoHEI1LPc3FvZX1HeOouMIQPr9ezdppzzg" />
+                <div class="font-max-mono text-xs font-black">
+                    <div>CORPORACIÓN C.R METAL C.A.</div>
+                    <div class="text-slate-500 font-bold">2 Sedes: Los Guayos & Zona Industrial Valencia, Edo. Carabobo, Venezuela</div>
+                </div>
+            </div>
+            <div class="font-max-mono text-xs sm:text-sm font-black flex flex-wrap justify-center gap-4 sm:gap-6">
+                <a href="https://wa.me/584144584622" target="_blank"
+                    class="hover:text-max-orange transition-colors flex items-center gap-1">
+                    <span>💬 WhatsApp: 0414-458.46.22</span>
+                </a>
+            </div>
+            <div class="font-max-mono text-[10px] sm:text-xs text-slate-500 font-bold">
+                © 2024 Corporación C.R Metal C.A. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE CONTACTO RÁPIDO DIRECTO A WHATSAPP (Totalmente Responsive) -->
+    <div id="contactModal"
+        class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 modal-backdrop hidden overflow-y-auto">
+        <div
+            class="bg-white max-border-thick max-brutal-shadow-lg rounded-2xl w-full max-w-lg p-5 sm:p-7 md:p-8 relative my-auto max-h-[92vh] overflow-y-auto">
+            <button onclick="closeModal()"
+                class="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 sm:w-10 sm:h-10 bg-max-surface hover:bg-black hover:text-white max-border-thick rounded-lg flex items-center justify-center font-black transition-all"
+                aria-label="Cerrar modal">
+                ✕
             </button>
-        </form>
+
+            <div
+                class="inline-block bg-max-yellow text-max-dark font-max-mono text-[10px] sm:text-xs font-black px-2.5 py-1 uppercase max-border-thick mb-2.5 sm:mb-3">
+                ⚡ ATENCIÓN DIRECTA CON EL PROPIETARIO
+            </div>
+
+            <h3 class="font-max-title text-xl sm:text-2xl font-black uppercase text-max-dark mb-1">
+                SOLICITUD INMEDIATA
+            </h3>
+            <p class="font-max-body text-xs font-bold text-slate-600 mb-4 sm:mb-6">
+                Completa los datos y se abrirá WhatsApp con el mensaje estructurado listo para enviar al <strong
+                    class="text-max-dark">0414-458.46.22</strong>.
+            </p>
+
+            <form id="waForm" onsubmit="sendWhatsApp(event)" class="space-y-3 sm:space-y-4 font-max-mono text-xs">
+                <div>
+                    <label class="block font-black text-max-dark uppercase mb-1">Tu Nombre o Empresa *</label>
+                    <input type="text" id="waName" required placeholder="Ej. Ing. Carlos Pérez / C.A. Central"
+                        class="w-full p-2.5 sm:p-3 bg-slate-50 border-2 border-max-dark rounded font-bold text-xs sm:text-sm focus:bg-white outline-none">
+                </div>
+
+                <div>
+                    <label class="block font-black text-max-dark uppercase mb-1">Tipo de Servicio Requerido *</label>
+                    <select id="waService"
+                        class="w-full p-2.5 sm:p-3 bg-slate-50 border-2 border-max-dark rounded font-bold text-xs sm:text-sm focus:bg-white outline-none">
+                        <option value="Compra de Transformador">Compra de Transformador (Nuevo / Repotenciado)</option>
+                        <option value="Mantenimiento Preventivo / Pruebas">Mantenimiento Preventivo / Pruebas de Aceite
+                        </option>
+                        <option value="Rebobinado y Rectificación">Rebobinado y Rectificación</option>
+                        <option value="Venta de Chatarra / Transformador Dañado">Venta de Transformador Dañado / Fuera
+                            de Servicio</option>
+                        <option value="Emergencia Eléctrica / Asesoría">Emergencia Eléctrica 24/7</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-black text-max-dark uppercase mb-1">Modelo de Transformador de
+                        Interés</label>
+                    <input type="text" id="waModel" value="Transformador de Subestación 5000 kVA"
+                        class="w-full p-2.5 sm:p-3 bg-slate-100 border-2 border-max-dark rounded font-bold text-xs sm:text-sm text-max-orange outline-none">
+                </div>
+
+                <div>
+                    <label class="block font-black text-max-dark uppercase mb-1">Sede de Preferencia / Ubicación</label>
+                    <select id="waBranch"
+                        class="w-full p-2.5 sm:p-3 bg-slate-50 border-2 border-max-dark rounded font-bold text-xs sm:text-sm focus:bg-white outline-none">
+                        <option value="Sede 01 (Planta Matriz Los Guayos)">Sede 01: Planta Matriz Los Guayos (Laboratorio & Rebobinado)</option>
+                        <option value="Sede 02 (Patio Industrial Valencia)">Sede 02: Patio Industrial Valencia (Stock & Reciclaje)</option>
+                        <option value="Cualquiera / Despacho a Nivel Nacional">Cualquiera / Despacho Nacional</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-black text-max-dark uppercase mb-1">Detalles o Capacidad (kVA)</label>
+                    <textarea id="waDetails" rows="2"
+                        placeholder="Ej. Requerimos cotización de 1 unidad de 1500 kVA a 13.8kV..."
+                        class="w-full p-2.5 sm:p-3 bg-slate-50 border-2 border-max-dark rounded font-bold text-xs sm:text-sm focus:bg-white outline-none"></textarea>
+                </div>
+
+                <button type="submit"
+                    class="w-full py-3 sm:py-4 bg-max-orange hover:bg-black text-white font-max-title font-black text-xs sm:text-sm uppercase max-border-thick max-brutal-shadow transition-all flex items-center justify-center gap-2 mt-3 sm:mt-4">
+                    <span class="material-symbols-outlined font-black text-base sm:text-lg">chat</span>
+                    <span>Enviar a WhatsApp (0414-458.46.22)</span>
+                </button>
+            </form>
+        </div>
     </div>
-</div>
 
-<!-- MOTOR DE ARCOS ELÉCTRICOS PROCEDURALES (PLASMA FX LIGERO Y OPTIMIZADO) -->
-<script>
-(function() {
-    const canvas = document.getElementById('lightning-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    
-    function resize() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resize, { passive: true });
-    resize();
+    <!-- MOTOR DE ARCOS ELÉCTRICOS PROCEDURALES (PLASMA FX LIGERO Y OPTIMIZADO) -->
+    <script>
+            (function () {
+                const canvas = document.getElementById('lightning-canvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
 
-    const targets = Array.from(document.querySelectorAll('.arc-target'));
-    const lightningArcs = [];
+                function resize() {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                }
+                window.addEventListener('resize', resize, { passive: true });
+                resize();
 
-    class LightningArc {
-        constructor(x1, y1, x2, y2, color = '#00f0ff') {
-            this.x1 = x1; this.y1 = y1;
-            this.x2 = x2; this.y2 = y2;
-            this.color = color;
-            this.life = 1.0;
-            this.decay = Math.random() * 0.08 + 0.06;
-            this.points = this.generateSegments(x1, y1, x2, y2);
-        }
+                const targets = Array.from(document.querySelectorAll('.arc-target'));
+                const lightningArcs = [];
 
-        generateSegments(x1, y1, x2, y2) {
-            const points = [{x: x1, y: y1}];
-            const dx = x2 - x1;
-            const dy = y2 - y1;
-            const dist = Math.hypot(dx, dy);
-            const steps = Math.max(4, Math.min(12, Math.floor(dist / 30)));
+                class LightningArc {
+                    constructor(x1, y1, x2, y2, color = '#00f0ff') {
+                        this.x1 = x1; this.y1 = y1;
+                        this.x2 = x2; this.y2 = y2;
+                        this.color = color;
+                        this.life = 1.0;
+                        this.decay = Math.random() * 0.08 + 0.06;
+                        this.points = this.generateSegments(x1, y1, x2, y2);
+                    }
 
-            for (let i = 1; i < steps; i++) {
-                const progress = i / steps;
-                const offset = (Math.random() - 0.5) * Math.min(35, dist * 0.2);
-                const normX = -dy / dist;
-                const normY = dx / dist;
-                points.push({
-                    x: x1 + dx * progress + normX * offset,
-                    y: y1 + dy * progress + normY * offset
-                });
+                    generateSegments(x1, y1, x2, y2) {
+                        const points = [{ x: x1, y: y1 }];
+                        const dx = x2 - x1;
+                        const dy = y2 - y1;
+                        const dist = Math.hypot(dx, dy);
+                        const steps = Math.max(4, Math.min(12, Math.floor(dist / 30)));
+
+                        for (let i = 1; i < steps; i++) {
+                            const progress = i / steps;
+                            const offset = (Math.random() - 0.5) * Math.min(35, dist * 0.2);
+                            const normX = -dy / dist;
+                            const normY = dx / dist;
+                            points.push({
+                                x: x1 + dx * progress + normX * offset,
+                                y: y1 + dy * progress + normY * offset
+                            });
+                        }
+                        points.push({ x: x2, y: y2 });
+                        return points;
+                    }
+
+                    update() {
+                        this.life -= this.decay;
+                    }
+
+                    draw(ctx) {
+                        if (this.life <= 0 || this.points.length < 2) return;
+                        ctx.save();
+                        ctx.globalAlpha = Math.max(0, this.life);
+                        ctx.strokeStyle = this.color;
+                        ctx.lineWidth = 2;
+                        ctx.shadowColor = this.color;
+                        ctx.shadowBlur = 8;
+
+                        ctx.beginPath();
+                        ctx.moveTo(this.points[0].x, this.points[0].y);
+                        for (let i = 1; i < this.points.length; i++) {
+                            ctx.lineTo(this.points[i].x, this.points[i].y);
+                        }
+                        ctx.stroke();
+
+                        ctx.strokeStyle = '#ffffff';
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+                }
+
+                function spawnRandomArc() {
+                    if (targets.length < 2) return;
+                    const visibleTargets = targets.filter(el => {
+                        const r = el.getBoundingClientRect();
+                        return (r.top < window.innerHeight && r.bottom > 0);
+                    });
+
+                    if (visibleTargets.length >= 2) {
+                        const idx1 = Math.floor(Math.random() * visibleTargets.length);
+                        let idx2 = Math.floor(Math.random() * visibleTargets.length);
+                        while (idx2 === idx1) idx2 = Math.floor(Math.random() * visibleTargets.length);
+
+                        const r1 = visibleTargets[idx1].getBoundingClientRect();
+                        const r2 = visibleTargets[idx2].getBoundingClientRect();
+
+                        const x1 = r1.left + Math.random() * r1.width;
+                        const y1 = r1.top + Math.random() * r1.height;
+                        const x2 = r2.left + Math.random() * r2.width;
+                        const y2 = r2.top + Math.random() * r2.height;
+
+                        const colors = ['#00f0ff', '#ffe600', '#ff5500', '#d946ef'];
+                        const color = colors[Math.floor(Math.random() * colors.length)];
+
+                        lightningArcs.push(new LightningArc(x1, y1, x2, y2, color));
+                    }
+                }
+
+                // Interacción suave con mouse y touch
+                window.addEventListener('mousemove', (e) => {
+                    if (Math.random() < 0.12 && targets.length > 0) {
+                        const nearest = targets.map(el => {
+                            const r = el.getBoundingClientRect();
+                            return { el, cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
+                        }).filter(item => Math.hypot(item.cx - e.clientX, item.cy - e.clientY) < 200);
+
+                        if (nearest.length > 0) {
+                            const pick = nearest[Math.floor(Math.random() * nearest.length)];
+                            lightningArcs.push(new LightningArc(e.clientX, e.clientY, pick.cx, pick.cy, '#00f0ff'));
+                        }
+                    }
+                }, { passive: true });
+
+                let lastTime = 0;
+                function loopLightning(time) {
+                    requestAnimationFrame(loopLightning);
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                    if (time - lastTime > 900) {
+                        spawnRandomArc();
+                        lastTime = time;
+                    }
+
+                    for (let i = lightningArcs.length - 1; i >= 0; i--) {
+                        lightningArcs[i].update();
+                        lightningArcs[i].draw(ctx);
+                        if (lightningArcs[i].life <= 0) lightningArcs.splice(i, 1);
+                    }
+                }
+                requestAnimationFrame(loopLightning);
+            })();
+    </script>
+
+    <!-- MOTOR DEL CARRUSEL 2D INTERACTIVO, SUCURSALES, MODAL Y CONTROLADORES -->
+    <script>
+        // Toggle de Menú Móvil
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('menuIcon');
+            if (!menu) return;
+            const isHidden = menu.classList.contains('hidden');
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                if (icon) icon.textContent = 'close';
+            } else {
+                menu.classList.add('hidden');
+                if (icon) icon.textContent = 'menu';
             }
-            points.push({x: x2, y: y2});
-            return points;
+        }
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', toggleMobileMenu);
+
+        // Control del Modal WhatsApp
+        function openModal(service = null, modelName = null, branch = null) {
+            const modal = document.getElementById('contactModal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            if (service) document.getElementById('waService').value = service;
+            if (modelName) document.getElementById('waModel').value = modelName;
+            if (branch) document.getElementById('waBranch').value = branch;
+        }
+        function closeModal() {
+            const modal = document.getElementById('contactModal');
+            if (modal) modal.classList.add('hidden');
         }
 
-        update() {
-            this.life -= this.decay;
-        }
-
-        draw(ctx) {
-            if (this.life <= 0 || this.points.length < 2) return;
-            ctx.save();
-            ctx.globalAlpha = Math.max(0, this.life);
-            ctx.strokeStyle = this.color;
-            ctx.lineWidth = 2;
-            ctx.shadowColor = this.color;
-            ctx.shadowBlur = 8;
-
-            ctx.beginPath();
-            ctx.moveTo(this.points[0].x, this.points[0].y);
-            for (let i = 1; i < this.points.length; i++) {
-                ctx.lineTo(this.points[i].x, this.points[i].y);
-            }
-            ctx.stroke();
-
-            ctx.strokeStyle = '#ffffff';
-            ctx.lineWidth = 1;
-            ctx.stroke();
-            ctx.restore();
-        }
-    }
-
-    function spawnRandomArc() {
-        if (targets.length < 2) return;
-        const visibleTargets = targets.filter(el => {
-            const r = el.getBoundingClientRect();
-            return (r.top < window.innerHeight && r.bottom > 0);
+        // Cerrar modal al hacer clic en el backdrop
+        document.getElementById('contactModal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'contactModal') closeModal();
         });
 
-        if (visibleTargets.length >= 2) {
-            const idx1 = Math.floor(Math.random() * visibleTargets.length);
-            let idx2 = Math.floor(Math.random() * visibleTargets.length);
-            while (idx2 === idx1) idx2 = Math.floor(Math.random() * visibleTargets.length);
+        function sendWhatsApp(e) {
+            e.preventDefault();
+            const name = document.getElementById('waName').value.trim();
+            const service = document.getElementById('waService').value;
+            const model = document.getElementById('waModel').value;
+            const branch = document.getElementById('waBranch').value;
+            const details = document.getElementById('waDetails').value.trim();
 
-            const r1 = visibleTargets[idx1].getBoundingClientRect();
-            const r2 = visibleTargets[idx2].getBoundingClientRect();
-
-            const x1 = r1.left + Math.random() * r1.width;
-            const y1 = r1.top + Math.random() * r1.height;
-            const x2 = r2.left + Math.random() * r2.width;
-            const y2 = r2.top + Math.random() * r2.height;
-
-            const colors = ['#00f0ff', '#ffe600', '#ff5500', '#d946ef'];
-            const color = colors[Math.floor(Math.random() * colors.length)];
-
-            lightningArcs.push(new LightningArc(x1, y1, x2, y2, color));
-        }
-    }
-
-    // Interacción suave con mouse y touch
-    window.addEventListener('mousemove', (e) => {
-        if (Math.random() < 0.12 && targets.length > 0) {
-            const nearest = targets.map(el => {
-                const r = el.getBoundingClientRect();
-                return { el, cx: r.left + r.width/2, cy: r.top + r.height/2 };
-            }).filter(item => Math.hypot(item.cx - e.clientX, item.cy - e.clientY) < 200);
-
-            if (nearest.length > 0) {
-                const pick = nearest[Math.floor(Math.random() * nearest.length)];
-                lightningArcs.push(new LightningArc(e.clientX, e.clientY, pick.cx, pick.cy, '#00f0ff'));
-            }
-        }
-    }, { passive: true });
-
-    let lastTime = 0;
-    function loopLightning(time) {
-        requestAnimationFrame(loopLightning);
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        if (time - lastTime > 900) {
-            spawnRandomArc();
-            lastTime = time;
-        }
-
-        for (let i = lightningArcs.length - 1; i >= 0; i--) {
-            lightningArcs[i].update();
-            lightningArcs[i].draw(ctx);
-            if (lightningArcs[i].life <= 0) lightningArcs.splice(i, 1);
-        }
-    }
-    requestAnimationFrame(loopLightning);
-})();
-</script>
-
-<!-- MOTOR DEL CARRUSEL 2D INTERACTIVO, MODAL Y CONTROLADORES -->
-<script>
-// Toggle de Menú Móvil
-function toggleMobileMenu() {
-    const menu = document.getElementById('mobileMenu');
-    const icon = document.getElementById('menuIcon');
-    if (!menu) return;
-    const isHidden = menu.classList.contains('hidden');
-    if (isHidden) {
-        menu.classList.remove('hidden');
-        if (icon) icon.textContent = 'close';
-    } else {
-        menu.classList.add('hidden');
-        if (icon) icon.textContent = 'menu';
-    }
-}
-document.getElementById('mobileMenuBtn')?.addEventListener('click', toggleMobileMenu);
-
-// Control del Modal WhatsApp
-function openModal(service = null, modelName = null) {
-    const modal = document.getElementById('contactModal');
-    if (!modal) return;
-    modal.classList.remove('hidden');
-    if (service) document.getElementById('waService').value = service;
-    if (modelName) document.getElementById('waModel').value = modelName;
-}
-function closeModal() {
-    const modal = document.getElementById('contactModal');
-    if (modal) modal.classList.add('hidden');
-}
-
-// Cerrar modal al hacer clic en el backdrop
-document.getElementById('contactModal')?.addEventListener('click', (e) => {
-    if (e.target.id === 'contactModal') closeModal();
-});
-
-function sendWhatsApp(e) {
-    e.preventDefault();
-    const name = document.getElementById('waName').value.trim();
-    const service = document.getElementById('waService').value;
-    const model = document.getElementById('waModel').value;
-    const details = document.getElementById('waDetails').value.trim();
-
-    const msg = `⚡ *SOLICITUD WEB - CORPORACIÓN C.R METAL C.A.* ⚡\n\n` +
+            const msg = `⚡ *SOLICITUD WEB - CORPORACIÓN C.R METAL C.A.* ⚡\n\n` +
                 `👤 *Cliente / Empresa:* ${name}\n` +
                 `🛠️ *Servicio Requerido:* ${service}\n` +
                 `📦 *Modelo / Equipo:* ${model}\n` +
+                `📍 *Sede de Interés:* ${branch}\n` +
                 (details ? `📝 *Detalles / kVA:* ${details}\n\n` : `\n`) +
-                `_Enviado desde el catálogo web_`;
+                `_Enviado desde el portal web oficial_`;
 
-    const phone = "584244681453";
-    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
-    closeModal();
-}
+            const phone = "584144584622";
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+            closeModal();
+        }
 
-// Datos de los 5 Tipos de Transformadores para el Carrusel 2D
-const transformerData = [
-    {
-        id: 0,
-        badge: "MODELO 1 / 5 • SUBESTACIÓN",
-        capacity: "5000 kVA (2.5 a 50 MVA)",
-        category: "POTENCIA MEDIA / ALTA (2.5 a 50 MVA)",
-        standard: "NORMA COVENIN / IEEE / IEC",
-        title: "TRANSFORMADOR DE SUBESTACIÓN 5000 kVA",
-        sub: "34.5 kV • ONAN/ONAF • ACEITE CON CONSERVADOR",
-        desc: "Transformador trifásico para subestación de potencia con tanque conservador, relé Buchholz, radiadores desmontables y cambiador de tomas bajo carga (OLTC). Fabricado con devanados 100% cobre electrolítico de máxima pureza para plantas pesadas y distribución regional.",
-        img: "img/5000-KVA-Transformer-Specification.webp",
-        specs: [
-            { label: "POTENCIA NOMINAL", val: "5000 kVA (hasta 50 MVA)" },
-            { label: "TENSIÓN ALTA / BAJA", val: "34.5 kV / 13.8 kV" },
-            { label: "TIPO REFRIGERACIÓN", val: "ONAN / ONAF (Con Forzadores)" },
-            { label: "APLICACIÓN", val: "Subestaciones e Industria Pesada" }
-        ]
-    },
-    {
-        id: 1,
-        badge: "MODELO 2 / 5 • SECO CAST RESIN",
-        capacity: "2000 kVA (500 a 3000 kVA)",
-        category: "INTERIOR / HOSPITALES / MINERÍA",
-        standard: "CLASE F / H • AUTOEXTINGUIBLE",
-        title: "TRANSFORMADOR SECO CAST RESIN 2000 kVA",
-        sub: "13.8 kV / 480-277 V • RESINA EPÓXICA PURA",
-        desc: "Transformador sin líquido aislante, con devanados encapsulados en resina epóxica al vacío ignífuga y autoextinguible. Máxima seguridad ecológica y cero riesgo de inflamabilidad o derrame, ideal para interiores de edificios, túneles y centros comerciales.",
-        img: "img/500-kva-cast-resin-dry-type-transformer_491633.jpg",
-        specs: [
-            { label: "POTENCIA NOMINAL", val: "2000 kVA (500 a 3000 kVA)" },
-            { label: "TENSIÓN ALTA / BAJA", val: "13.8 kV / 480Y-277 V" },
-            { label: "CLASE TÉRMICA", val: "Clase F (155°C) / Clase H (180°C)" },
-            { label: "APLICACIÓN", val: "Centros Comerciales, Salud y Minas" }
-        ]
-    },
-    {
-        id: 2,
-        badge: "MODELO 3 / 5 • DISTRIBUCIÓN HERMÉTICO",
-        capacity: "1000 kVA (100 a 1500 kVA)",
-        category: "DISTRIBUCIÓN INDUSTRIAL Y COMERCIAL",
-        standard: "ALETAS CORRUGADAS ELÁSTICAS",
-        title: "TRANSFORMADOR HERMÉTICO 1000 kVA",
-        sub: "13.8 kV / 220-127 V • TANQUE SELLADO SIN AIRE",
-        desc: "Transformador trifásico de distribución sellado integralmente. Las aletas corrugadas elásticas absorben la dilatación del aceite mineral dieléctrico sin contacto con el oxígeno ambiental, eliminando la degradación química y prolongando la vida útil por décadas.",
-        img: "img/10KV-500KVA-Three-Phase-Low-Loss-Distribution-Transformer.webp",
-        specs: [
-            { label: "POTENCIA NOMINAL", val: "1000 kVA (100 a 1500 kVA)" },
-            { label: "TENSIÓN ALTA / BAJA", val: "13.8 kV / 220Y-127 V" },
-            { label: "TIPO TANQUE", val: "Hermético Sellado con Aletas" },
-            { label: "APLICACIÓN", val: "Galpones, Fábricas y Urbanismos" }
-        ]
-    },
-    {
-        id: 3,
-        badge: "MODELO 4 / 5 • MONOFÁSICO TIPO POSTE",
-        capacity: "25 kVA (15 a 167 kVA)",
-        category: "REDES AÉREAS RESIDENCIALES Y RURALES",
-        standard: "NORMA CORPOELEC / CADAFE",
-        title: "TRANSFORMADOR MONOFÁSICO 25 kVA",
-        sub: "13.8 kV GrdY / 120-240 V • MONTAJE EN POSTE",
-        desc: "Transformador cilíndrico monofásico de distribución para montaje directo en cruceta o abrazadera de poste. Provisto de boquillas de porcelana de alta resistencia, cambiador de derivaciones externo y válvula de alivio de presión automática.",
-        img: "img/D_Q_NP_2X_777658-MLV109058920600_032026-T.webp",
-        specs: [
-            { label: "POTENCIA NOMINAL", val: "25 kVA (15, 37.5, 50, 75 kVA)" },
-            { label: "TENSIÓN ALTA / BAJA", val: "13.8 kV GrdY / 120-240 V" },
-            { label: "TIPO MONTAJE", val: "Aéreo en Poste Eléctrico" },
-            { label: "APLICACIÓN", val: "Redes Urbanas, Rurales y Bombas" }
-        ]
-    },
-    {
-        id: 4,
-        badge: "MODELO 5 / 5 • PADMOUNTED / PEDESTAL",
-        capacity: "500 kVA (150 a 2500 kVA)",
-        category: "DISTRIBUCIÓN SUBTERRÁNEA SEGURA",
-        standard: "FRENTE MUERTO NEMA 3R",
-        title: "TRANSFORMADOR PADMOUNTED 500 kVA",
-        sub: "13.2 kV / 220-127 V • GABINETE ANTIVANDÁLICO",
-        desc: "Transformador trifásico compacto en gabinete exterior verde oliva con doble puerta de acceso compartimentada y cerradura de seguridad. Diseñado para conexión subterránea con codos premoldeados de frente muerto (sin partes energizadas expuestas).",
-        img: "img/TR500KVA.jpg",
-        specs: [
-            { label: "POTENCIA NOMINAL", val: "500 kVA (150 a 2500 kVA)" },
-            { label: "TENSIÓN ALTA / BAJA", val: "13.2 kV / 220Y-127 V - 480V" },
-            { label: "SEGURIDAD", val: "Frente Muerto Radial o Anillo" },
-            { label: "APLICACIÓN", val: "Centros Empresariales y Parques" }
-        ]
-    }
-];
+        // Función para Copiar Dirección con Feedback Visual
+        function copyAddress(text, btnElement) {
+            navigator.clipboard.writeText(text).then(() => {
+                const label = btnElement.querySelector('.copy-text');
+                const origText = label ? label.textContent : '';
+                if (label) label.textContent = '¡Copiado!';
+                btnElement.classList.add('bg-max-yellow');
+                setTimeout(() => {
+                    if (label) label.textContent = origText;
+                    btnElement.classList.remove('bg-max-yellow');
+                }, 2000);
+            }).catch(err => {
+                console.error('Error al copiar: ', err);
+            });
+        }
 
-let currentIndex = 0;
+        // Filtrado Interactivo de Sucursales
+        function filterBranches(type) {
+            const card1 = document.getElementById('card-branch-1');
+            const card2 = document.getElementById('card-branch-2');
+            const buttons = document.querySelectorAll('.branch-tab');
 
-function updateCarousel(index, direction = 1) {
-    if (index < 0) index = transformerData.length - 1;
-    if (index >= transformerData.length) index = 0;
-    currentIndex = index;
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
 
-    const data = transformerData[currentIndex];
-    const card = document.getElementById('carouselCard');
+            if (type === 'all') {
+                if (card1) card1.style.display = 'flex';
+                if (card2) card2.style.display = 'flex';
+            } else if (type === 'sede1') {
+                if (card1) card1.style.display = 'flex';
+                if (card2) card2.style.display = 'none';
+            } else if (type === 'sede2') {
+                if (card1) card1.style.display = 'none';
+                if (card2) card2.style.display = 'flex';
+            }
+        }
 
-    // Animación suave de transición
-    if (card) {
-        card.style.opacity = '0.3';
-        card.style.transform = direction > 0 ? 'translateX(10px)' : 'translateX(-10px)';
-    }
+        // Datos de los 5 Tipos de Transformadores para el Carrusel 2D
+        const transformerData = [
+            {
+                id: 0,
+                badge: "MODELO 1 / 5 • SUBESTACIÓN",
+                capacity: "5000 kVA (2.5 a 50 MVA)",
+                category: "POTENCIA MEDIA / ALTA (2.5 a 50 MVA)",
+                standard: "NORMA COVENIN / IEEE / IEC",
+                title: "TRANSFORMADOR DE SUBESTACIÓN 5000 kVA",
+                sub: "34.5 kV • ONAN/ONAF • ACEITE CON CONSERVADOR",
+                desc: "Transformador trifásico para subestación de potencia con tanque conservador, relé Buchholz, radiadores desmontables y cambiador de tomas bajo carga (OLTC). Fabricado con devanados 100% cobre electrolítico de máxima pureza para plantas pesadas y distribución regional.",
+                img: "img/5000-KVA-Transformer-Specification.webp",
+                specs: [
+                    { label: "POTENCIA NOMINAL", val: "5000 kVA (hasta 50 MVA)" },
+                    { label: "TENSIÓN ALTA / BAJA", val: "34.5 kV / 13.8 kV" },
+                    { label: "TIPO REFRIGERACIÓN", val: "ONAN / ONAF (Con Forzadores)" },
+                    { label: "APLICACIÓN", val: "Subestaciones e Industria Pesada" }
+                ]
+            },
+            {
+                id: 1,
+                badge: "MODELO 2 / 5 • SECO CAST RESIN",
+                capacity: "2000 kVA (500 a 3000 kVA)",
+                category: "INTERIOR / HOSPITALES / MINERÍA",
+                standard: "CLASE F / H • AUTOEXTINGUIBLE",
+                title: "TRANSFORMADOR SECO CAST RESIN 2000 kVA",
+                sub: "13.8 kV / 480-277 V • RESINA EPÓXICA PURA",
+                desc: "Transformador sin líquido aislante, con devanados encapsulados en resina epóxica al vacío ignífuga y autoextinguible. Máxima seguridad ecológica y cero riesgo de inflamabilidad o derrame, ideal para interiores de edificios, túneles y centros comerciales.",
+                img: "img/500-kva-cast-resin-dry-type-transformer_491633.jpg",
+                specs: [
+                    { label: "POTENCIA NOMINAL", val: "2000 kVA (500 a 3000 kVA)" },
+                    { label: "TENSIÓN ALTA / BAJA", val: "13.8 kV / 480Y-277 V" },
+                    { label: "CLASE TÉRMICA", val: "Clase F (155°C) / Clase H (180°C)" },
+                    { label: "APLICACIÓN", val: "Centros Comerciales, Salud y Minas" }
+                ]
+            },
+            {
+                id: 2,
+                badge: "MODELO 3 / 5 • DISTRIBUCIÓN HERMÉTICO",
+                capacity: "1000 kVA (100 a 1500 kVA)",
+                category: "DISTRIBUCIÓN INDUSTRIAL Y COMERCIAL",
+                standard: "ALETAS CORRUGADAS ELÁSTICAS",
+                title: "TRANSFORMADOR HERMÉTICO 1000 kVA",
+                sub: "13.8 kV / 220-127 V • TANQUE SELLADO SIN AIRE",
+                desc: "Transformador trifásico de distribución sellado integralmente. Las aletas corrugadas elásticas absorben la dilatación del aceite mineral dieléctrico sin contacto con el oxígeno ambiental, eliminando la degradación química y prolongando la vida útil por décadas.",
+                img: "img/10KV-500KVA-Three-Phase-Low-Loss-Distribution-Transformer.webp",
+                specs: [
+                    { label: "POTENCIA NOMINAL", val: "1000 kVA (100 a 1500 kVA)" },
+                    { label: "TENSIÓN ALTA / BAJA", val: "13.8 kV / 220Y-127 V" },
+                    { label: "TIPO TANQUE", val: "Hermético Sellado con Aletas" },
+                    { label: "APLICACIÓN", val: "Galpones, Fábricas y Urbanismos" }
+                ]
+            },
+            {
+                id: 3,
+                badge: "MODELO 4 / 5 • MONOFÁSICO TIPO POSTE",
+                capacity: "25 kVA (15 a 167 kVA)",
+                category: "REDES AÉREAS RESIDENCIALES Y RURALES",
+                standard: "NORMA CORPOELEC / CADAFE",
+                title: "TRANSFORMADOR MONOFÁSICO 25 kVA",
+                sub: "13.8 kV GrdY / 120-240 V • MONTAJE EN POSTE",
+                desc: "Transformador cilíndrico monofásico de distribución para montaje directo en cruceta o abrazadera de poste. Provisto de boquillas de porcelana de alta resistencia, cambiador de derivaciones externo y válvula de alivio de presión automática.",
+                img: "img/D_Q_NP_2X_777658-MLV109058920600_032026-T.webp",
+                specs: [
+                    { label: "POTENCIA NOMINAL", val: "25 kVA (15, 37.5, 50, 75 kVA)" },
+                    { label: "TENSIÓN ALTA / BAJA", val: "13.8 kV GrdY / 120-240 V" },
+                    { label: "TIPO MONTAJE", val: "Aéreo en Poste Eléctrico" },
+                    { label: "APLICACIÓN", val: "Redes Urbanas, Rurales y Bombas" }
+                ]
+            },
+            {
+                id: 4,
+                badge: "MODELO 5 / 5 • PADMOUNTED / PEDESTAL",
+                capacity: "500 kVA (150 a 2500 kVA)",
+                category: "DISTRIBUCIÓN SUBTERRÁNEA SEGURA",
+                standard: "FRENTE MUERTO NEMA 3R",
+                title: "TRANSFORMADOR PADMOUNTED 500 kVA",
+                sub: "13.2 kV / 220-127 V • GABINETE ANTIVANDÁLICO",
+                desc: "Transformador trifásico compacto en gabinete exterior verde oliva con doble puerta de acceso compartimentada y cerradura de seguridad. Diseñado para conexión subterránea con codos premoldeados de frente muerto (sin partes energizadas expuestas).",
+                img: "img/TR500KVA.jpg",
+                specs: [
+                    { label: "POTENCIA NOMINAL", val: "500 kVA (150 a 2500 kVA)" },
+                    { label: "TENSIÓN ALTA / BAJA", val: "13.2 kV / 220Y-127 V - 480V" },
+                    { label: "SEGURIDAD", val: "Frente Muerto Radial o Anillo" },
+                    { label: "APLICACIÓN", val: "Centros Empresariales y Parques" }
+                ]
+            }
+        ];
 
-    setTimeout(() => {
-        // Actualizar Textos y Badges
-        document.getElementById('imgBadge').textContent = data.badge;
-        document.getElementById('capacityBadge').textContent = data.capacity;
-        document.getElementById('transCategory').textContent = data.category;
-        document.getElementById('transStandard').textContent = data.standard;
-        document.getElementById('transTitle').textContent = data.title;
-        document.getElementById('transSub').textContent = data.sub;
-        document.getElementById('transDesc').textContent = data.desc;
-        document.getElementById('currentSlideNum').textContent = String(currentIndex + 1).padStart(2, '0');
+        let currentIndex = 0;
 
-        // Actualizar Imagen con Fallback
-        const imgEl = document.getElementById('transformerImg');
-        imgEl.src = data.img;
-        imgEl.alt = data.title;
+        function updateCarousel(index, direction = 1) {
+            if (index < 0) index = transformerData.length - 1;
+            if (index >= transformerData.length) index = 0;
+            currentIndex = index;
 
-        // Actualizar Especificaciones Técnicas (4 cards)
-        const specsContainer = document.getElementById('transSpecs');
-        specsContainer.innerHTML = '';
-        data.specs.forEach(s => {
-            specsContainer.innerHTML += `
+            const data = transformerData[currentIndex];
+            const card = document.getElementById('carouselCard');
+
+            // Animación suave de transición
+            if (card) {
+                card.style.opacity = '0.3';
+                card.style.transform = direction > 0 ? 'translateX(10px)' : 'translateX(-10px)';
+            }
+
+            setTimeout(() => {
+                // Actualizar Textos y Badges
+                document.getElementById('imgBadge').textContent = data.badge;
+                document.getElementById('capacityBadge').textContent = data.capacity;
+                document.getElementById('transCategory').textContent = data.category;
+                document.getElementById('transStandard').textContent = data.standard;
+                document.getElementById('transTitle').textContent = data.title;
+                document.getElementById('transSub').textContent = data.sub;
+                document.getElementById('transDesc').textContent = data.desc;
+                document.getElementById('currentSlideNum').textContent = String(currentIndex + 1).padStart(2, '0');
+
+                // Actualizar Imagen con Fallback
+                const imgEl = document.getElementById('transformerImg');
+                imgEl.src = data.img;
+                imgEl.alt = data.title;
+
+                // Actualizar Especificaciones Técnicas (4 cards)
+                const specsContainer = document.getElementById('transSpecs');
+                specsContainer.innerHTML = '';
+                data.specs.forEach(s => {
+                    specsContainer.innerHTML += `
                 <div class="bg-slate-50 border-2 border-max-dark p-2 sm:p-2.5 rounded-lg shadow-sm">
                     <div class="text-[9px] sm:text-[10px] text-slate-500 font-bold uppercase">${s.label}</div>
                     <div class="text-max-dark font-black text-xs sm:text-sm">${s.val}</div>
                 </div>
             `;
-        });
+                });
 
-        // Actualizar Tabs Activas
-        document.querySelectorAll('.model-tab').forEach((tab, i) => {
-            tab.classList.toggle('active', i === currentIndex);
-            if (i === currentIndex) {
-                tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-            }
-        });
+                // Actualizar Tabs Activas
+                document.querySelectorAll('.model-tab').forEach((tab, i) => {
+                    tab.classList.toggle('active', i === currentIndex);
+                    if (i === currentIndex) {
+                        tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                    }
+                });
 
-        // Actualizar Dots
-        document.querySelectorAll('.carousel-dot').forEach((dot, i) => {
-            dot.classList.toggle('active', i === currentIndex);
-        });
+                // Actualizar Dots
+                document.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+                    dot.classList.toggle('active', i === currentIndex);
+                });
 
-        // Restaurar Opacidad y Posición
-        if (card) {
-            card.style.opacity = '1';
-            card.style.transform = 'translateX(0px)';
+                // Restaurar Opacidad y Posición
+                if (card) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateX(0px)';
+                }
+            }, 150);
         }
-    }, 150);
-}
 
-function quoteCurrentModel() {
-    const currentModel = transformerData[currentIndex];
-    openModal('Compra de Transformador', currentModel.title);
-}
-
-// Event Listeners de Navegación
-document.getElementById('btnPrev')?.addEventListener('click', () => {
-    updateCarousel(currentIndex - 1, -1);
-});
-
-document.getElementById('btnNext')?.addEventListener('click', () => {
-    updateCarousel(currentIndex + 1, 1);
-});
-
-// Pestañas
-document.querySelectorAll('.model-tab').forEach(tab => {
-    tab.addEventListener('click', (e) => {
-        const btn = e.target.closest('.model-tab');
-        if (!btn) return;
-        const targetIdx = parseInt(btn.getAttribute('data-index'));
-        const dir = targetIdx >= currentIndex ? 1 : -1;
-        updateCarousel(targetIdx, dir);
-    });
-});
-
-// Dots
-document.querySelectorAll('.carousel-dot').forEach(dot => {
-    dot.addEventListener('click', (e) => {
-        const btn = e.target.closest('.carousel-dot');
-        if (!btn) return;
-        const targetIdx = parseInt(btn.getAttribute('data-index'));
-        const dir = targetIdx >= currentIndex ? 1 : -1;
-        updateCarousel(targetIdx, dir);
-    });
-});
-
-// Soporte para Navegación con Flechas del Teclado
-window.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') updateCarousel(currentIndex - 1, -1);
-    if (e.key === 'ArrowRight') updateCarousel(currentIndex + 1, 1);
-});
-
-// Soporte de Gestos Táctiles (Swipe en Dispositivos Móviles)
-(function initTouchSwipe() {
-    const container = document.getElementById('carouselContainer');
-    if (!container) return;
-
-    let touchStartX = 0;
-    let touchStartY = 0;
-    let touchEndX = 0;
-    let touchEndY = 0;
-
-    container.addEventListener('touchstart', (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-        touchStartY = e.changedTouches[0].screenY;
-    }, { passive: true });
-
-    container.addEventListener('touchend', (e) => {
-        touchEndX = e.changedTouches[0].screenX;
-        touchEndY = e.changedTouches[0].screenY;
-        handleSwipeGesture();
-    }, { passive: true });
-
-    function handleSwipeGesture() {
-        const deltaX = touchEndX - touchStartX;
-        const deltaY = touchEndY - touchStartY;
-        // Solo actuar si el desplazamiento horizontal es dominante y suficiente (> 40px)
-        if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 40) {
-            if (deltaX < 0) {
-                // Deslizó hacia la izquierda -> Siguiente
-                updateCarousel(currentIndex + 1, 1);
-            } else {
-                // Deslizó hacia la derecha -> Anterior
-                updateCarousel(currentIndex - 1, -1);
-            }
+        function quoteCurrentModel() {
+            const currentModel = transformerData[currentIndex];
+            openModal('Compra de Transformador', currentModel.title);
         }
-    }
-})();
 
-// Inicializar Carrusel en el primer modelo
-updateCarousel(0);
-</script>
+        // Event Listeners de Navegación
+        document.getElementById('btnPrev')?.addEventListener('click', () => {
+            updateCarousel(currentIndex - 1, -1);
+        });
+
+        document.getElementById('btnNext')?.addEventListener('click', () => {
+            updateCarousel(currentIndex + 1, 1);
+        });
+
+        // Pestañas
+        document.querySelectorAll('.model-tab').forEach(tab => {
+            tab.addEventListener('click', (e) => {
+                const btn = e.target.closest('.model-tab');
+                if (!btn) return;
+                const targetIdx = parseInt(btn.getAttribute('data-index'));
+                const dir = targetIdx >= currentIndex ? 1 : -1;
+                updateCarousel(targetIdx, dir);
+            });
+        });
+
+        // Dots
+        document.querySelectorAll('.carousel-dot').forEach(dot => {
+            dot.addEventListener('click', (e) => {
+                const btn = e.target.closest('.carousel-dot');
+                if (!btn) return;
+                const targetIdx = parseInt(btn.getAttribute('data-index'));
+                const dir = targetIdx >= currentIndex ? 1 : -1;
+                updateCarousel(targetIdx, dir);
+            });
+        });
+
+        // Soporte para Navegación con Flechas del Teclado
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') updateCarousel(currentIndex - 1, -1);
+            if (e.key === 'ArrowRight') updateCarousel(currentIndex + 1, 1);
+        });
+
+        // Soporte de Gestos Táctiles (Swipe en Dispositivos Móviles)
+        (function initTouchSwipe() {
+            const container = document.getElementById('carouselContainer');
+            if (!container) return;
+
+            let touchStartX = 0;
+            let touchStartY = 0;
+            let touchEndX = 0;
+            let touchEndY = 0;
+
+            container.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+                touchStartY = e.changedTouches[0].screenY;
+            }, { passive: true });
+
+            container.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                touchEndY = e.changedTouches[0].screenY;
+                handleSwipeGesture();
+            }, { passive: true });
+
+            function handleSwipeGesture() {
+                const deltaX = touchEndX - touchStartX;
+                const deltaY = touchEndY - touchStartY;
+                // Solo actuar si el desplazamiento horizontal es dominante y suficiente (> 40px)
+                if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 40) {
+                    if (deltaX < 0) {
+                        // Deslizó hacia la izquierda -> Siguiente
+                        updateCarousel(currentIndex + 1, 1);
+                    } else {
+                        // Deslizó hacia la derecha -> Anterior
+                        updateCarousel(currentIndex - 1, -1);
+                    }
+                }
+            }
+        })();
+
+        // Inicializar Carrusel en el primer modelo
+        updateCarousel(0);
+    </script>
 
 </body>
+
 </html>
