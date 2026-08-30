@@ -1,21 +1,16 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html class="light" lang="es">
 <head>
     <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>Corporación C.R Metal C.A. — MAXIMALIST POWER</title>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+    <title>Corporación C.R Metal C.A. — Transformadores Eléctricos y Servicios Industriales</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Montserrat:wght@800;900&family=JetBrains+Mono:wght@600;800;900&display=swap" rel="stylesheet"/>
-    
-    <!-- Three.js + OrbitControls + Tween.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tween.js/18.6.4/tween.umd.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@800;900&family=JetBrains+Mono:wght@600;700;800;900&display=swap" rel="stylesheet"/>
 
     <script id="tailwind-config">
         tailwind.config = {
@@ -43,33 +38,63 @@
     <style>
         * { box-sizing: border-box; }
         
+        /* Brutalist Styles */
         .max-border-thick {
-            border: 3.5px solid #050811;
+            border: 3px solid #050811;
+        }
+        @media (min-width: 768px) {
+            .max-border-thick {
+                border-width: 3.5px;
+            }
+        }
+
+        .max-brutal-shadow-sm {
+            box-shadow: 3px 3px 0px #050811;
         }
 
         .max-brutal-shadow {
-            box-shadow: 6px 6px 0px #050811;
+            box-shadow: 4px 4px 0px #050811;
+        }
+        @media (min-width: 768px) {
+            .max-brutal-shadow {
+                box-shadow: 6px 6px 0px #050811;
+            }
         }
 
         .max-brutal-shadow-lg {
-            box-shadow: 10px 10px 0px #050811;
+            box-shadow: 6px 6px 0px #050811;
+        }
+        @media (min-width: 768px) {
+            .max-brutal-shadow-lg {
+                box-shadow: 10px 10px 0px #050811;
+            }
         }
 
         .max-brutal-shadow-orange {
-            box-shadow: 8px 8px 0px #ff5500;
+            box-shadow: 5px 5px 0px #ff5500;
+        }
+        @media (min-width: 768px) {
+            .max-brutal-shadow-orange {
+                box-shadow: 8px 8px 0px #ff5500;
+            }
         }
 
         .max-brutal-shadow-cyan {
-            box-shadow: 8px 8px 0px #00f0ff;
+            box-shadow: 5px 5px 0px #00f0ff;
+        }
+        @media (min-width: 768px) {
+            .max-brutal-shadow-cyan {
+                box-shadow: 8px 8px 0px #00f0ff;
+            }
         }
 
         .max-stripes {
             background: repeating-linear-gradient(
                 -45deg,
                 #ffe600,
-                #ffe600 15px,
-                #050811 15px,
-                #050811 30px
+                #ffe600 12px,
+                #050811 12px,
+                #050811 24px
             );
         }
 
@@ -82,330 +107,424 @@
             z-index: 45;
         }
 
-        /* 3D 75% Studio Viewport */
-        .studio-viewport-75 {
-            background: linear-gradient(180deg, #ffffff 0%, #e5e9f2 100%);
-            position: relative;
-            user-select: none;
-            width: 100%;
-            height: 660px;
-        }
-
-        /* Etiquetas 3D Semi-transparentes Progresivas */
-        .callout-label {
-            position: absolute;
-            transform: translate(-50%, -50%);
-            background: rgba(255, 255, 255, 0.4);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 2px solid #050811;
-            border-radius: 6px;
-            padding: 5px 12px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            font-weight: 900;
-            color: #050811;
-            pointer-events: auto;
-            cursor: pointer;
-            z-index: 20;
-            white-space: nowrap;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            opacity: 0.45;
-            box-shadow: 3px 3px 0px #050811;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .callout-label:hover, .callout-label.active {
-            opacity: 1 !important;
-            transform: translate(-50%, -50%) scale(1.15);
-            background: #ffffff;
-            border-color: #ff5500;
-            color: #000;
-            box-shadow: 6px 6px 0px #ff5500;
-        }
-
-        .tag-code {
-            font-size: 9.5px;
-            padding: 2px 6px;
-            border-radius: 3px;
-            font-weight: 900;
-            color: #ffffff;
-        }
-
-        /* Pestañas Maximalistas */
+        /* Pestañas Maximalistas 2D */
         .model-tab {
             background: #ffffff;
-            border: 2.5px solid #050811;
+            border: 2px solid #050811;
             color: #050811;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 11.5px;
-            font-weight: 900;
-            padding: 7px 16px;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 8px 14px;
             border-radius: 8px;
             cursor: pointer;
             transition: all 0.2s ease;
-            box-shadow: 4px 4px 0px #050811;
+            box-shadow: 3px 3px 0px #050811;
             white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        @media (min-width: 768px) {
+            .model-tab {
+                font-size: 12px;
+                padding: 10px 18px;
+                border-width: 2.5px;
+                box-shadow: 4px 4px 0px #050811;
+            }
         }
         .model-tab:hover {
-            transform: translate(-2px, -2px);
-            box-shadow: 6px 6px 0px #ff5500;
+            transform: translate(-1px, -1px);
+            box-shadow: 5px 5px 0px #ff5500;
             border-color: #ff5500;
         }
         .model-tab.active {
             background: #ff5500;
             color: #ffffff;
             border-color: #050811;
-            box-shadow: 5px 5px 0px #050811;
+            box-shadow: 4px 4px 0px #050811;
             transform: translate(-2px, -2px);
         }
 
         /* Botones de Navegación */
         .carousel-nav-btn {
             background: #ffffff;
-            border: 3px solid #050811;
+            border: 2.5px solid #050811;
             color: #050811;
-            width: 48px;
-            height: 48px;
+            width: 42px;
+            height: 42px;
             border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             transition: all 0.2s;
-            box-shadow: 4px 4px 0px #050811;
+            box-shadow: 3px 3px 0px #050811;
+        }
+        @media (min-width: 768px) {
+            .carousel-nav-btn {
+                width: 48px;
+                height: 48px;
+                border-width: 3px;
+                box-shadow: 4px 4px 0px #050811;
+            }
         }
         .carousel-nav-btn:hover {
             background: #ffe600;
             transform: translate(-2px, -2px);
-            box-shadow: 6px 6px 0px #050811;
+            box-shadow: 5px 5px 0px #050811;
+        }
+        .carousel-nav-btn:active {
+            transform: translate(0px, 0px);
+            box-shadow: 1px 1px 0px #050811;
         }
 
-        /* Slider */
-        input[type="range"].studio-slider {
-            -webkit-appearance: none;
-            height: 8px;
-            background: #cbd5e1;
+        /* Indicadores / Dots */
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 9999px;
             border: 2px solid #050811;
-            border-radius: 4px;
-            outline: none;
-        }
-        input[type="range"].studio-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 20px; height: 20px;
-            border-radius: 6px;
-            background: #ff5500;
-            border: 2px solid #050811;
+            background: #e2e8f0;
             cursor: pointer;
-            box-shadow: 2px 2px 0px #050811;
+            transition: all 0.25s ease;
+        }
+        .carousel-dot.active {
+            width: 32px;
+            background: #ff5500;
+            border-color: #050811;
+        }
+
+        /* Transiciones suaves de las tarjetas */
+        .carousel-slide-content {
+            transition: opacity 0.3s ease, transform 0.3s ease;
         }
 
         .modal-backdrop {
-            background: rgba(5, 8, 17, 0.85);
-            backdrop-filter: blur(12px);
+            background: rgba(5, 8, 17, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* Scrollbar personalizada para móvil */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
     </style>
 </head>
-<body class="bg-max-surface text-max-dark font-max-body overflow-x-hidden">
+<body class="bg-max-surface text-max-dark font-max-body overflow-x-hidden min-h-screen">
 
 <!-- Canvas de Arcos Eléctricos y Rayos -->
 <canvas id="lightning-canvas"></canvas>
 
 <!-- Franja de Advertencia Maximalista Top -->
-<div class="max-stripes h-2.5 w-full"></div>
+<div class="max-stripes h-2 md:h-2.5 w-full"></div>
 
-<!-- TopNavBar Maximalista -->
-<nav class="sticky top-0 w-full z-40 bg-white border-b-4 border-max-dark">
-    <div class="flex justify-between items-center h-20 px-4 md:px-12 max-w-[1500px] mx-auto">
-        <div class="flex items-center gap-3">
-            <img alt="Corporación C.R Metal C.A. Logo" class="h-12 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUgKtqkvk4kIQhmYA-Q-mk35d0acQLoaLROpvO3T1WssBnN-QzVAoR0vuxnVRwP4CXnvxS4Yp-t25OysaU4iHwDiHE98c7PmdapTuSeLOmZDWOxPDM3YQFA0-xDdgHgHl9GXvrWM0GClhHeM8t-piaWd5HHjKPcff34ugFvCGR3S4s1L4L2Pg9qCXtb8vdoHdGVe0nJFm9cU2XK_2UjC8iJj3we5PhGuPYE85qRQAp4npIrNkgOVshrJq_7sLg5f7Mow"/>
-            <div class="hidden sm:block font-max-mono text-[11px] font-black tracking-widest text-max-orange bg-black px-2 py-0.5 rounded">
-                HEAVY POWER DIVISION
+<!-- TopNavBar Maximalista Adaptable a Móvil -->
+<nav class="sticky top-0 w-full z-40 bg-white border-b-3 md:border-b-4 border-max-dark shadow-sm">
+    <div class="flex justify-between items-center h-16 md:h-20 px-3 sm:px-6 md:px-12 max-w-[1500px] mx-auto">
+        
+        <!-- Logo y División -->
+        <a href="#" class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <img alt="Corporación C.R Metal C.A. Logo" class="h-9 sm:h-12 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUgKtqkvk4kIQhmYA-Q-mk35d0acQLoaLROpvO3T1WssBnN-QzVAoR0vuxnVRwP4CXnvxS4Yp-t25OysaU4iHwDiHE98c7PmdapTuSeLOmZDWOxPDM3YQFA0-xDdgHgHl9GXvrWM0GClhHeM8t-piaWd5HHjKPcff34ugFvCGR3S4s1L4L2Pg9qCXtb8vdoHdGVe0nJFm9cU2XK_2UjC8iJj3we5PhGuPYE85qRQAp4npIrNkgOVshrJq_7sLg5f7Mow"/>
+            <div class="hidden sm:block font-max-mono text-[10px] md:text-[11px] font-black tracking-wider text-max-orange bg-black px-2 py-0.5 rounded">
+                HEAVY POWER
             </div>
-        </div>
-        <div class="hidden md:flex gap-6 items-center font-max-mono font-black text-xs uppercase tracking-wider">
-            <a class="hover:text-max-orange transition-colors arc-target" href="#carrusel-3d">01. Modelos 3D</a>
+        </a>
+
+        <!-- Enlaces Desktop -->
+        <div class="hidden lg:flex gap-6 items-center font-max-mono font-black text-xs uppercase tracking-wider">
+            <a class="hover:text-max-orange transition-colors arc-target" href="#transformadores">01. Catálogo 2D</a>
             <a class="hover:text-max-orange transition-colors arc-target" href="#trayectoria">02. Trayectoria</a>
             <a class="hover:text-max-orange transition-colors arc-target" href="#services">03. Servicios</a>
             <a class="hover:text-max-orange transition-colors arc-target" href="#reciclaje">04. Reciclaje</a>
         </div>
-        <button onclick="openModal()" class="arc-target inline-flex items-center gap-2 px-6 py-3 bg-max-orange hover:bg-black text-white font-max-title font-black text-xs uppercase max-border-thick max-brutal-shadow transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5">
-            <span class="material-symbols-outlined text-sm">bolt</span>
-            Contacto Directo
-        </button>
+
+        <!-- Botones de Acción / Menú Móvil -->
+        <div class="flex items-center gap-2">
+            <button onclick="openModal()" class="arc-target inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 bg-max-orange hover:bg-black text-white font-max-title font-black text-xs uppercase max-border-thick max-brutal-shadow-sm sm:max-brutal-shadow transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5">
+                <span class="material-symbols-outlined text-sm sm:text-base">bolt</span>
+                <span>Contacto</span>
+            </button>
+
+            <!-- Botón Menú Móvil (Hamburguesa) -->
+            <button id="mobileMenuBtn" class="lg:hidden p-2 bg-white max-border-thick rounded-md flex items-center justify-center text-max-dark hover:bg-max-yellow transition-colors" aria-label="Abrir Menú">
+                <span class="material-symbols-outlined text-2xl font-bold" id="menuIcon">menu</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t-2 border-max-dark px-4 py-4 space-y-3 font-max-mono font-black text-xs uppercase">
+        <a class="block py-2 px-3 bg-slate-50 hover:bg-max-yellow border border-max-dark rounded transition-colors" href="#transformadores" onclick="toggleMobileMenu()">01. Catálogo de Transformadores</a>
+        <a class="block py-2 px-3 bg-slate-50 hover:bg-max-yellow border border-max-dark rounded transition-colors" href="#trayectoria" onclick="toggleMobileMenu()">02. Trayectoria y Experiencia</a>
+        <a class="block py-2 px-3 bg-slate-50 hover:bg-max-yellow border border-max-dark rounded transition-colors" href="#services" onclick="toggleMobileMenu()">03. Servicios Industriales</a>
+        <a class="block py-2 px-3 bg-slate-50 hover:bg-max-yellow border border-max-dark rounded transition-colors" href="#reciclaje" onclick="toggleMobileMenu()">04. Reciclaje y Compra</a>
+        <a class="block py-2 px-3 bg-max-yellow text-max-dark border-2 border-max-dark rounded text-center transition-colors" href="https://wa.me/584244681453" target="_blank">
+            💬 WhatsApp Directo: 0424-468.14.53
+        </a>
     </div>
 </nav>
 
-<!-- Hero Section Maximalista -->
-<section class="relative py-16 px-4 md:px-12 bg-max-surface border-b-4 border-max-dark overflow-hidden">
+<!-- Hero Section Maximalista (Completamente Adaptado a Móvil) -->
+<section class="relative py-8 sm:py-12 md:py-16 px-4 md:px-12 bg-max-surface border-b-3 md:border-b-4 border-max-dark overflow-hidden">
     <div class="max-w-[1500px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- Texto Principal Hero -->
         <div class="lg:col-span-8">
-            <div class="inline-block bg-max-yellow text-max-dark font-max-mono text-xs font-black px-3 py-1 uppercase max-border-thick shadow-[4px_4px_0px_#050811] mb-6 arc-target">
-                ⚡ INGENIERÍA PESADA • CAPACIDADES DE 5 kVA A 50 MVA
+            <div class="inline-block bg-max-yellow text-max-dark font-max-mono text-[11px] sm:text-xs font-black px-3 py-1 uppercase max-border-thick shadow-[3px_3px_0px_#050811] mb-4 sm:mb-6 arc-target">
+                ⚡ INGENIERÍA PESADA • 5 kVA A 50 MVA
             </div>
-            <h1 class="font-max-title text-4xl sm:text-6xl lg:text-7xl font-black text-max-dark uppercase tracking-tight leading-none mb-6">
+            <h1 class="font-max-title text-3xl sm:text-5xl lg:text-7xl font-black text-max-dark uppercase tracking-tight leading-[1.05] mb-4 sm:mb-6">
                 <span id="arc-word-1" class="arc-target inline-block">POTENCIA TOTAL.</span><br/>
-                <span id="arc-word-2" class="arc-target bg-max-dark text-white px-2 py-1 inline-block mt-2">CERO FALLAS.</span>
+                <span id="arc-word-2" class="arc-target bg-max-dark text-white px-2 py-1 inline-block mt-1 sm:mt-2">CERO FALLAS.</span>
             </h1>
-            <p class="font-max-body text-lg md:text-xl font-bold text-slate-700 max-w-2xl mb-8 leading-relaxed">
+            <p class="font-max-body text-sm sm:text-base md:text-xl font-bold text-slate-700 max-w-2xl mb-6 sm:mb-8 leading-relaxed">
                 Especialistas líderes en Venezuela en <strong class="text-max-dark">fabricación, mantenimiento mayor, rectificación y reciclaje ecológico</strong> de transformadores de distribución y subestaciones eléctricas.
             </p>
-            <div class="flex flex-wrap gap-4">
-                <button onclick="openModal()" class="arc-target px-8 py-4 bg-max-dark text-white font-max-title font-black text-sm uppercase max-border-thick max-brutal-shadow-orange hover:-translate-y-1 transition-all flex items-center gap-3">
-                    <span class="material-symbols-outlined text-max-yellow text-xl">send</span>
-                    Contactar al Propietario (WhatsApp)
+            <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
+                <button onclick="openModal()" class="arc-target w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 bg-max-dark text-white font-max-title font-black text-xs sm:text-sm uppercase max-border-thick max-brutal-shadow-orange hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5">
+                    <span class="material-symbols-outlined text-max-yellow text-lg sm:text-xl">send</span>
+                    <span>Contactar por WhatsApp</span>
                 </button>
-                <a href="#carrusel-3d" class="arc-target px-6 py-4 bg-white text-max-dark font-max-mono font-black text-sm uppercase max-border-thick max-brutal-shadow hover:bg-max-yellow transition-all flex items-center gap-2">
-                    <span class="material-symbols-outlined">view_in_ar</span>
-                    Ver Modelos 3D (75%)
+                <a href="#transformadores" class="arc-target w-full sm:w-auto px-5 sm:px-6 py-3.5 sm:py-4 bg-white text-max-dark font-max-mono font-black text-xs sm:text-sm uppercase max-border-thick max-brutal-shadow hover:bg-max-yellow transition-all flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined text-lg">view_carousel</span>
+                    <span>Ver Catálogo de Equipos</span>
                 </a>
             </div>
         </div>
-        <div class="lg:col-span-4 grid grid-cols-2 gap-4">
-            <div class="bg-white p-6 max-border-thick max-brutal-shadow arc-target">
-                <div class="font-max-title text-4xl font-black text-max-orange mb-1">50MVA</div>
-                <div class="font-max-mono text-xs font-black uppercase text-slate-600">Capacidad Máxima</div>
+
+        <!-- Tarjetas de Métricas Rápidas -->
+        <div class="lg:col-span-4 grid grid-cols-2 gap-3 sm:gap-4">
+            <div class="bg-white p-4 sm:p-6 max-border-thick max-brutal-shadow arc-target">
+                <div class="font-max-title text-2xl sm:text-4xl font-black text-max-orange mb-0.5 sm:mb-1">50 MVA</div>
+                <div class="font-max-mono text-[10px] sm:text-xs font-black uppercase text-slate-600">Capacidad Máxima</div>
             </div>
-            <div class="bg-max-yellow p-6 max-border-thick max-brutal-shadow arc-target">
-                <div class="font-max-title text-4xl font-black text-max-dark mb-1">99.8%</div>
-                <div class="font-max-mono text-xs font-black uppercase text-slate-800">Eficiencia Operativa</div>
+            <div class="bg-max-yellow p-4 sm:p-6 max-border-thick max-brutal-shadow arc-target">
+                <div class="font-max-title text-2xl sm:text-4xl font-black text-max-dark mb-0.5 sm:mb-1">99.8%</div>
+                <div class="font-max-mono text-[10px] sm:text-xs font-black uppercase text-slate-800">Eficiencia Operativa</div>
             </div>
-            <div class="bg-max-dark text-white p-6 max-border-thick max-brutal-shadow col-span-2 arc-target">
+            <div class="bg-max-dark text-white p-4 sm:p-6 max-border-thick max-brutal-shadow col-span-2 arc-target">
                 <div class="flex items-center gap-2 mb-1">
-                    <span class="w-3 h-3 rounded-full bg-max-cyan animate-ping"></span>
-                    <span class="font-max-mono text-xs font-black text-max-cyan">EMERGENCIAS ELÉCTRICAS 24/7</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-max-cyan animate-ping"></span>
+                    <span class="font-max-mono text-[10px] sm:text-xs font-black text-max-cyan">EMERGENCIAS ELÉCTRICAS 24/7</span>
                 </div>
-                <div class="font-max-title text-2xl font-black text-white">0424-468.14.53</div>
+                <div class="font-max-title text-xl sm:text-2xl font-black text-white">0424-468.14.53</div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- SECCIÓN 3D ENCUADRADA AL 75% DE LA PANTALLA -->
-<section class="py-12 bg-white border-b-4 border-max-dark w-full" id="carrusel-3d">
-    
-    <div class="max-w-[1500px] mx-auto px-4 md:px-12 flex flex-col md:flex-row justify-between items-start md:items-end mb-6 gap-4">
-        <div>
-            <div class="inline-flex items-center gap-2 font-max-mono text-xs font-black uppercase text-max-orange bg-orange-100 px-3 py-1 border-2 border-max-orange rounded mb-2">
-                <span class="material-symbols-outlined text-sm">3d_rotation</span>
-                VISUALIZADOR REALISTA 3D • 75% FRAME
+<!-- SECCIÓN CARRUSEL 2D INTERACTIVO DE TIPOS DE TRANSFORMADORES -->
+<section class="py-10 sm:py-16 bg-white border-b-3 md:border-b-4 border-max-dark w-full" id="transformadores">
+    <div class="max-w-[1500px] mx-auto px-4 md:px-12">
+        
+        <!-- Encabezado de la Sección -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 md:mb-8 gap-3">
+            <div>
+                <div class="inline-flex items-center gap-2 font-max-mono text-[11px] sm:text-xs font-black uppercase text-max-orange bg-orange-50 px-3 py-1 border-2 border-max-orange rounded mb-2">
+                    <span class="material-symbols-outlined text-sm">tune</span>
+                    CATÁLOGO OFICIAL • EQUIPOS DE ALTA TENSIÓN
+                </div>
+                <h2 class="font-max-title text-2xl sm:text-4xl md:text-5xl font-black uppercase text-max-dark tracking-tight">
+                    TIPOS DE TRANSFORMADORES
+                </h2>
             </div>
-            <h2 class="font-max-title text-3xl md:text-5xl font-black uppercase text-max-dark">
-                CATÁLOGO 3D DE TRANSFORMADORES
-            </h2>
+            <div class="font-max-mono text-xs font-bold text-slate-500 hidden sm:block">
+                ⚡ Desliza o usa los botones para explorar los 5 tipos de transformadores.
+            </div>
         </div>
-        <div class="font-max-mono text-xs font-bold text-slate-500">
-            * Pasa el mouse sobre las etiquetas para ver el despiece con texturas reales.
+
+        <!-- Pestañas Horizontales Rápidas (Scrollable en Móvil) -->
+        <div class="flex items-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar pb-3 mb-6 -mx-4 px-4 sm:mx-0 sm:px-0" id="carouselTabs">
+            <button class="model-tab active" data-index="0">
+                <span class="material-symbols-outlined text-sm">domain</span>
+                <span>01. Subestación 5000 kVA</span>
+            </button>
+            <button class="model-tab" data-index="1">
+                <span class="material-symbols-outlined text-sm">local_fire_department</span>
+                <span>02. Seco Cast Resin 2000 kVA</span>
+            </button>
+            <button class="model-tab" data-index="2">
+                <span class="material-symbols-outlined text-sm">water_drop</span>
+                <span>03. Hermético 1000 kVA</span>
+            </button>
+            <button class="model-tab" data-index="3">
+                <span class="material-symbols-outlined text-sm">electric_bolt</span>
+                <span>04. Monofásico Poste 25 kVA</span>
+            </button>
+            <button class="model-tab" data-index="4">
+                <span class="material-symbols-outlined text-sm">shield</span>
+                <span>05. Padmounted 500 kVA</span>
+            </button>
         </div>
-    </div>
 
-    <!-- Pestañas Superiores Maximalistas -->
-    <div class="flex justify-start md:justify-center items-center gap-3 overflow-x-auto pb-4 mb-4 px-4 max-w-full" id="carouselTabs">
-        <button class="model-tab active" data-index="0">01. Subestación 5000 kVA</button>
-        <button class="model-tab" data-index="1">02. Seco Cast Resin 2000 kVA</button>
-        <button class="model-tab" data-index="2">03. Hermético 1000 kVA</button>
-        <button class="model-tab" data-index="3">04. Monofásico Poste 25 kVA</button>
-        <button class="model-tab" data-index="4">05. Padmounted 500 kVA</button>
-    </div>
-
-    <!-- CONTENEDOR 3D AL 75% DE ANCHO -->
-    <div class="w-full px-4 flex justify-center">
-        <div class="w-full lg:w-[75%] max-border-thick max-brutal-shadow-lg rounded-2xl overflow-hidden relative arc-target bg-white">
+        <!-- TARJETA PRINCIPAL DEL CARRUSEL 2D (Touch Swipe & Responsive) -->
+        <div class="relative w-full bg-white max-border-thick max-brutal-shadow-lg rounded-2xl overflow-hidden arc-target" id="carouselContainer">
             
-            <div id="tech-3d-wrapper" class="studio-viewport-75">
-                <!-- Canvas 3D -->
-                <div id="threejs-canvas" class="w-full h-full absolute top-0 left-0 cursor-grab active:cursor-grabbing"></div>
-                
-                <!-- SVG Overlay Flechas Dinámicas -->
-                <svg id="tech-svg-overlay" class="w-full h-full absolute top-0 left-0 pointer-events-none z-10"></svg>
+            <div id="carouselCard" class="p-4 sm:p-6 md:p-8 lg:p-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+                    
+                    <!-- Lado Izquierdo: Imagen del Transformador con Estilo Maximalista -->
+                    <div class="lg:col-span-6 flex flex-col items-center">
+                        <div class="relative w-full aspect-[4/3] sm:aspect-[16/11] bg-gradient-to-b from-slate-50 to-slate-200 border-2 sm:border-3 border-max-dark rounded-xl overflow-hidden flex items-center justify-center p-3 sm:p-5 shadow-inner">
+                            
+                            <!-- Badge Flotante en Imagen -->
+                            <div class="absolute top-3 left-3 z-10">
+                                <span id="imgBadge" class="bg-max-dark text-max-yellow font-max-mono text-[10px] sm:text-xs font-black px-2.5 py-1 rounded border border-max-dark shadow">
+                                    MODELO 1 / 5
+                                </span>
+                            </div>
 
-                <!-- Botones de Navegación Flotantes -->
-                <div class="absolute top-1/2 -translate-y-1/2 left-4 z-30">
-                    <button id="btnPrev" class="carousel-nav-btn" title="Anterior">
-                        <span class="material-symbols-outlined text-2xl font-black">chevron_left</span>
-                    </button>
-                </div>
-                <div class="absolute top-1/2 -translate-y-1/2 right-4 z-30">
-                    <button id="btnNext" class="carousel-nav-btn" title="Siguiente">
-                        <span class="material-symbols-outlined text-2xl font-black">chevron_right</span>
-                    </button>
-                </div>
+                            <!-- Badge de Capacidad en Imagen -->
+                            <div class="absolute top-3 right-3 z-10">
+                                <span id="capacityBadge" class="bg-max-orange text-white font-max-mono text-[10px] sm:text-xs font-black px-2.5 py-1 rounded border border-max-dark shadow">
+                                    5000 kVA
+                                </span>
+                            </div>
 
-                <!-- HUD Superior Izquierdo -->
-                <div class="absolute top-4 left-6 z-20 pointer-events-none font-max-mono">
-                    <div id="badgeModelType" class="inline-block bg-max-dark text-max-yellow text-[11px] font-black px-2.5 py-0.5 rounded border-2 border-max-dark shadow-[2px_2px_0px_#ff5500]">
-                        MODELO 1 / 5 • SUBESTACIÓN
-                    </div>
-                    <div id="titleModelName" class="text-max-dark text-lg md:text-2xl font-black tracking-tight mt-1 font-max-title drop-shadow">
-                        TRANSFORMADOR DE SUBESTACIÓN 5000 kVA
-                    </div>
-                    <div id="subModelInfo" class="text-[11px] font-black text-slate-600 bg-white/90 px-2 py-0.5 rounded border border-slate-300 inline-block mt-0.5">
-                        34.5 kV • ONAN/ONAF • ACEITE CON CONSERVADOR
-                    </div>
-                </div>
+                            <!-- Imagen del Producto -->
+                            <img id="transformerImg" 
+                                 src="img/5000-KVA-Transformer-Specification.webp" 
+                                 alt="Transformador de Subestación 5000 kVA" 
+                                 class="w-full h-full object-contain filter drop-shadow-lg transition-transform duration-300 hover:scale-105 select-none"
+                                 loading="eager" />
 
-                <!-- Ficha Técnica Flotante -->
-                <div class="hidden lg:block absolute top-4 right-6 w-80 bg-white border-2 border-max-dark rounded-xl p-4 z-20 max-brutal-shadow text-left font-sans">
-                    <div class="font-max-mono text-[9.5px] text-max-orange font-black uppercase mb-0.5">// ESPECIFICACIONES TÉCNICAS</div>
-                    <div id="pName" class="text-max-dark text-base font-black font-max-title mb-0.5">Transformador de Subestación</div>
-                    <div id="pCat" class="font-max-mono text-[10px] text-slate-600 font-bold mb-1.5">POTENCIA MEDIA / ALTA</div>
-                    <div id="pDesc" class="text-[11.5px] text-slate-700 font-semibold leading-relaxed mb-3">
-                        Transformador trifásico para subestación de potencia con tanque conservador, relé Buchholz, radiadores desmontables y cambiador de tomas bajo carga (OLTC).
-                    </div>
-                    <div id="pSpecs" class="grid grid-cols-2 gap-1.5 font-max-mono text-[10px]">
-                        <!-- Inyectado por JS -->
-                    </div>
-                </div>
+                            <!-- Overlay de Indicación Touch en Móvil -->
+                            <div class="absolute bottom-2 text-center text-slate-500 font-max-mono text-[10px] font-bold sm:hidden bg-white/80 px-2 py-0.5 rounded border border-slate-300">
+                                👈 Desliza para cambiar 👉
+                            </div>
+                        </div>
 
-                <!-- Controles Inferiores -->
-                <div class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white border-2 border-max-dark rounded-xl px-5 py-2.5 flex items-center gap-3.5 z-20 max-brutal-shadow">
-                    <div class="flex items-center gap-2.5 font-max-mono text-xs text-max-dark font-black">
-                        <span>DESPIECE</span>
-                        <input type="range" id="explodeSlider" class="studio-slider w-24 md:w-32" min="0" max="100" value="0">
-                        <span id="sliderVal" class="w-7 text-right font-black text-max-orange">0%</span>
+                        <!-- Mini Controles de Navegación Inferiores para Móvil / Desktop -->
+                        <div class="flex items-center justify-between w-full mt-4">
+                            <div class="flex items-center gap-2">
+                                <button id="btnPrev" class="carousel-nav-btn" aria-label="Transformador Anterior">
+                                    <span class="material-symbols-outlined text-xl sm:text-2xl font-black">chevron_left</span>
+                                </button>
+                                <button id="btnNext" class="carousel-nav-btn" aria-label="Transformador Siguiente">
+                                    <span class="material-symbols-outlined text-xl sm:text-2xl font-black">chevron_right</span>
+                                </button>
+                            </div>
+
+                            <!-- Dots Indicadores -->
+                            <div class="flex items-center gap-1.5" id="carouselDots">
+                                <button class="carousel-dot active" data-index="0" aria-label="Ir a diapositiva 1"></button>
+                                <button class="carousel-dot" data-index="1" aria-label="Ir a diapositiva 2"></button>
+                                <button class="carousel-dot" data-index="2" aria-label="Ir a diapositiva 3"></button>
+                                <button class="carousel-dot" data-index="3" aria-label="Ir a diapositiva 4"></button>
+                                <button class="carousel-dot" data-index="4" aria-label="Ir a diapositiva 5"></button>
+                            </div>
+
+                            <!-- Contador de Diapositiva -->
+                            <div class="font-max-mono text-xs font-black text-slate-600 bg-slate-100 border border-slate-300 px-2.5 py-1 rounded">
+                                <span id="currentSlideNum">01</span> / <span id="totalSlidesNum">05</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="h-5 w-0.5 bg-slate-300"></div>
-                    <button id="btnAuto" class="text-xs font-max-mono px-3.5 py-1.5 rounded-lg bg-max-yellow hover:bg-black hover:text-white border-2 border-max-dark font-black transition-all">
-                        ⚡ ANIMAR
-                    </button>
-                    <button id="btnRotate" class="text-xs font-max-mono px-3.5 py-1.5 rounded-lg bg-max-dark text-white border-2 border-max-dark font-black transition-all">
-                        🔄 360°
-                    </button>
+
+                    <!-- Lado Derecho: Ficha Técnica Detallada y Botón de Cotización -->
+                    <div class="lg:col-span-6 flex flex-col justify-between">
+                        <div>
+                            <!-- Categoría y Etiquetas -->
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span id="transCategory" class="font-max-mono text-[10px] sm:text-xs font-black uppercase text-max-orange bg-orange-100 px-2.5 py-0.5 rounded border border-orange-300">
+                                    POTENCIA MEDIA / ALTA (2.5 a 50 MVA)
+                                </span>
+                                <span id="transStandard" class="font-max-mono text-[10px] sm:text-xs font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded border border-slate-300">
+                                    NORMA COVENIN / IEEE
+                                </span>
+                            </div>
+
+                            <!-- Título del Modelo -->
+                            <h3 id="transTitle" class="font-max-title text-xl sm:text-2xl md:text-3xl font-black uppercase text-max-dark mb-2">
+                                TRANSFORMADOR DE SUBESTACIÓN 5000 kVA
+                            </h3>
+
+                            <!-- Subtítulo Técnico -->
+                            <div id="transSub" class="font-max-mono text-xs font-bold text-slate-600 bg-slate-50 p-2 rounded border border-slate-200 mb-3">
+                                34.5 kV • ONAN/ONAF • ACEITE CON CONSERVADOR
+                            </div>
+
+                            <!-- Descripción -->
+                            <p id="transDesc" class="font-max-body text-xs sm:text-sm font-semibold text-slate-700 leading-relaxed mb-4">
+                                Transformador trifásico para subestación de potencia con tanque conservador, relé Buchholz, radiadores desmontables y cambiador de tomas bajo carga (OLTC). Fabricado con devanados 100% cobre electrolítico.
+                            </p>
+
+                            <!-- Cuadrícula de Especificaciones Clave (4 Cards) -->
+                            <div id="transSpecs" class="grid grid-cols-2 gap-2 sm:gap-2.5 font-max-mono text-[11px] sm:text-xs mb-5">
+                                <div class="bg-slate-50 border-2 border-max-dark p-2 sm:p-2.5 rounded-lg shadow-sm">
+                                    <div class="text-[9px] sm:text-[10px] text-slate-500 font-bold uppercase">POTENCIA</div>
+                                    <div class="text-max-dark font-black text-xs sm:text-sm">5000 kVA</div>
+                                </div>
+                                <div class="bg-slate-50 border-2 border-max-dark p-2 sm:p-2.5 rounded-lg shadow-sm">
+                                    <div class="text-[9px] sm:text-[10px] text-slate-500 font-bold uppercase">TENSIÓN AT</div>
+                                    <div class="text-max-dark font-black text-xs sm:text-sm">34.5 kV / 13.8 kV</div>
+                                </div>
+                                <div class="bg-slate-50 border-2 border-max-dark p-2 sm:p-2.5 rounded-lg shadow-sm">
+                                    <div class="text-[9px] sm:text-[10px] text-slate-500 font-bold uppercase">REFRIGERACIÓN</div>
+                                    <div class="text-max-dark font-black text-xs sm:text-sm">ONAN / ONAF</div>
+                                </div>
+                                <div class="bg-slate-50 border-2 border-max-dark p-2 sm:p-2.5 rounded-lg shadow-sm">
+                                    <div class="text-[9px] sm:text-[10px] text-slate-500 font-bold uppercase">APLICACIÓN</div>
+                                    <div class="text-max-dark font-black text-xs sm:text-sm">Subestaciones / Minas</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botones de Acción Rápida para el Modelo Actual -->
+                        <div class="flex flex-col sm:flex-row gap-2.5 pt-2 border-t-2 border-slate-100">
+                            <button onclick="quoteCurrentModel()" class="w-full sm:flex-1 py-3 px-4 bg-max-orange hover:bg-black text-white font-max-title font-black text-xs uppercase max-border-thick max-brutal-shadow-sm transition-all flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined text-base">chat</span>
+                                <span>Cotizar Este Equipo</span>
+                            </button>
+                            <button onclick="openModal('Compra de Transformador')" class="w-full sm:w-auto py-3 px-4 bg-max-yellow hover:bg-black hover:text-white text-max-dark font-max-mono font-black text-xs uppercase max-border-thick max-brutal-shadow-sm transition-all flex items-center justify-center gap-1.5">
+                                <span class="material-symbols-outlined text-base">request_quote</span>
+                                <span>Ver Otro Modelo</span>
+                            </button>
+                        </div>
+
+                    </div>
+
                 </div>
             </div>
 
         </div>
+
     </div>
 </section>
 
-<!-- SECCIÓN TRAYECTORIA DE LA EMPRESA MAXIMALISTA -->
-<section class="py-20 px-4 md:px-12 bg-max-surface border-b-4 border-max-dark" id="trayectoria">
+<!-- SECCIÓN TRAYECTORIA DE LA EMPRESA MAXIMALISTA (Responsive) -->
+<section class="py-12 sm:py-20 px-4 md:px-12 bg-max-surface border-b-3 md:border-b-4 border-max-dark" id="trayectoria">
     <div class="max-w-[1500px] mx-auto">
         
-        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-16 gap-6">
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-10 sm:mb-16 gap-4 sm:gap-6">
             <div>
-                <div class="inline-block bg-max-dark text-max-cyan font-max-mono text-xs font-black px-3 py-1 uppercase max-border-thick mb-3 arc-target">
+                <div class="inline-block bg-max-dark text-max-cyan font-max-mono text-[11px] sm:text-xs font-black px-3 py-1 uppercase max-border-thick mb-3 arc-target">
                     🇻🇪 INGENIERÍA 100% VENEZOLANA DE ALTO IMPACTO
                 </div>
-                <h2 class="font-max-title text-4xl sm:text-6xl font-black uppercase text-max-dark leading-tight">
+                <h2 class="font-max-title text-3xl sm:text-5xl lg:text-6xl font-black uppercase text-max-dark leading-tight">
                     NUESTRA TRAYECTORIA &<br/>LEGADO INDUSTRIAL
                 </h2>
             </div>
-            <p class="font-max-body font-bold text-slate-700 text-base max-w-xl">
+            <p class="font-max-body font-bold text-slate-700 text-sm sm:text-base max-w-xl">
                 Desde nuestra planta principal en <strong class="text-max-dark">Los Guayos, Edo. Carabobo</strong>, Corporación C.R Metal C.A. ha impulsado la continuidad eléctrica de las principales industrias, petroleras, petroquímicas, acerías y complejos de salud en todo el territorio venezolano.
             </p>
         </div>
 
         <!-- Timeline / Hitos de Trayectoria -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             
-            <div class="bg-white p-6 max-border-thick max-brutal-shadow arc-target flex flex-col justify-between">
+            <div class="bg-white p-5 sm:p-6 max-border-thick max-brutal-shadow arc-target flex flex-col justify-between">
                 <div>
                     <div class="font-max-mono text-xs font-black text-max-orange mb-1">FASE 01 // ORIGEN</div>
-                    <div class="font-max-title text-3xl font-black text-max-dark mb-3">2009</div>
-                    <h3 class="font-max-title text-lg font-black uppercase text-max-dark mb-2">Fundación & Taller Especializado</h3>
+                    <div class="font-max-title text-2xl sm:text-3xl font-black text-max-dark mb-2 sm:mb-3">2009</div>
+                    <h3 class="font-max-title text-base sm:text-lg font-black uppercase text-max-dark mb-2">Fundación & Taller Especializado</h3>
                     <p class="font-max-body font-semibold text-slate-600 text-xs leading-relaxed">
                         Iniciamos operaciones en Carabobo con enfoque en metalmecánica de precisión, calderería de tanques y bobinado de transformadores de distribución para el sector industrial central.
                     </p>
@@ -415,25 +534,25 @@
                 </div>
             </div>
 
-            <div class="bg-white p-6 max-border-thick max-brutal-shadow arc-target flex flex-col justify-between">
+            <div class="bg-white p-5 sm:p-6 max-border-thick max-brutal-shadow arc-target flex flex-col justify-between">
                 <div>
                     <div class="font-max-mono text-xs font-black text-max-blue mb-1">FASE 02 // EXPANSIÓN</div>
-                    <div class="font-max-title text-3xl font-black text-max-dark mb-3">2015</div>
-                    <h3 class="font-max-title text-lg font-black uppercase text-max-dark mb-2">Laboratorio Propio de Pruebas</h3>
+                    <div class="font-max-title text-2xl sm:text-3xl font-black text-max-dark mb-2 sm:mb-3">2015</div>
+                    <h3 class="font-max-title text-base sm:text-lg font-black uppercase text-max-dark mb-2">Laboratorio Propio de Pruebas</h3>
                     <p class="font-max-body font-semibold text-slate-600 text-xs leading-relaxed">
                         Incorporamos hornos de secado al vacío de alta capacidad y laboratorio con banco de pruebas de rigidez dieléctrica de aceite hasta 100 kV y análisis cromatográfico DGA.
                     </p>
                 </div>
                 <div class="mt-4 pt-3 border-t-2 border-slate-200 font-max-mono text-[10px] font-black text-slate-500">
-                    LABORATORIO DIELECTRICO
+                    LABORATORIO DIELÉCTRICO
                 </div>
             </div>
 
-            <div class="bg-white p-6 max-border-thick max-brutal-shadow arc-target flex flex-col justify-between">
+            <div class="bg-white p-5 sm:p-6 max-border-thick max-brutal-shadow arc-target flex flex-col justify-between">
                 <div>
                     <div class="font-max-mono text-xs font-black text-max-orange mb-1">FASE 03 // ALTA POTENCIA</div>
-                    <div class="font-max-title text-3xl font-black text-max-dark mb-3">2020</div>
-                    <h3 class="font-max-title text-lg font-black uppercase text-max-dark mb-2">Capacidad hasta 50 MVA</h3>
+                    <div class="font-max-title text-2xl sm:text-3xl font-black text-max-dark mb-2 sm:mb-3">2020</div>
+                    <h3 class="font-max-title text-base sm:text-lg font-black uppercase text-max-dark mb-2">Capacidad hasta 50 MVA</h3>
                     <p class="font-max-body font-semibold text-slate-600 text-xs leading-relaxed">
                         Ampliación de capacidad para rectificación y repotenciación de transformadores de subestación de potencia y tipo seco para minería y plantas de generación eléctrica.
                     </p>
@@ -443,11 +562,11 @@
                 </div>
             </div>
 
-            <div class="bg-max-yellow p-6 max-border-thick max-brutal-shadow arc-target flex flex-col justify-between">
+            <div class="bg-max-yellow p-5 sm:p-6 max-border-thick max-brutal-shadow arc-target flex flex-col justify-between">
                 <div>
                     <div class="font-max-mono text-xs font-black text-max-dark mb-1">FASE 04 // PRESENTE</div>
-                    <div class="font-max-title text-3xl font-black text-max-dark mb-3">ACTUAL</div>
-                    <h3 class="font-max-title text-lg font-black uppercase text-max-dark mb-2">Liderazgo & Reciclaje Ecológico</h3>
+                    <div class="font-max-title text-2xl sm:text-3xl font-black text-max-dark mb-2 sm:mb-3">ACTUAL</div>
+                    <h3 class="font-max-title text-base sm:text-lg font-black uppercase text-max-dark mb-2">Liderazgo & Reciclaje Ecológico</h3>
                     <p class="font-max-body font-semibold text-slate-800 text-xs leading-relaxed">
                         Consolidados como el aliado estratégico más confiable del país, con más de 2,500 equipos en servicio activo y programa de disposición final 100% responsable.
                     </p>
@@ -463,47 +582,47 @@
 </section>
 
 <!-- Servicios Maximalistas -->
-<section class="py-20 px-4 md:px-12 bg-white border-b-4 border-max-dark" id="services">
+<section class="py-12 sm:py-20 px-4 md:px-12 bg-white border-b-3 md:border-b-4 border-max-dark" id="services">
     <div class="max-w-[1500px] mx-auto">
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-4">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 sm:mb-16 gap-4">
             <div>
                 <div class="font-max-mono text-xs font-black text-max-orange uppercase">SOLUCIONES INDUSTRIALES INTEGRALES</div>
-                <h2 class="font-max-title text-4xl md:text-6xl font-black uppercase text-max-dark">NUESTROS SERVICIOS</h2>
+                <h2 class="font-max-title text-3xl sm:text-5xl md:text-6xl font-black uppercase text-max-dark">NUESTROS SERVICIOS</h2>
             </div>
-            <div class="font-max-mono text-sm font-black bg-max-dark text-white px-4 py-2 max-brutal-shadow-orange arc-target">
+            <div class="font-max-mono text-xs sm:text-sm font-black bg-max-dark text-white px-3 sm:px-4 py-2 max-brutal-shadow-orange arc-target">
                 GARANTÍA DE FÁBRICA CERTIFICADA
             </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="bg-max-surface p-8 max-border-thick max-brutal-shadow hover:-translate-y-2 transition-all arc-target">
-                <div class="w-16 h-16 bg-max-yellow border-3 border-max-dark flex items-center justify-center mb-6 font-black text-2xl">
-                    <span class="material-symbols-outlined text-3xl">build_circle</span>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            <div class="bg-max-surface p-6 sm:p-8 max-border-thick max-brutal-shadow hover:-translate-y-1 sm:hover:-translate-y-2 transition-all arc-target">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 bg-max-yellow border-3 border-max-dark flex items-center justify-center mb-5 sm:mb-6 font-black text-2xl">
+                    <span class="material-symbols-outlined text-2xl sm:text-3xl">build_circle</span>
                 </div>
-                <h3 class="font-max-title text-2xl font-black text-max-dark mb-3 uppercase">Mantenimiento Preventivo</h3>
-                <p class="font-max-body font-semibold text-slate-700 text-sm leading-relaxed mb-6">
+                <h3 class="font-max-title text-xl sm:text-2xl font-black text-max-dark mb-2 sm:mb-3 uppercase">Mantenimiento Preventivo</h3>
+                <p class="font-max-body font-semibold text-slate-700 text-xs sm:text-sm leading-relaxed mb-5 sm:mb-6">
                     Análisis cromatográfico de gases (DGA), rigidez dieléctrica de aceite, termografía infrarroja de alta resolución y pruebas eléctricas normalizadas.
                 </p>
                 <div class="font-max-mono text-xs font-black text-max-orange">#PROTECCIÓN_CONTINUA</div>
             </div>
 
-            <div class="bg-max-surface p-8 max-border-thick max-brutal-shadow hover:-translate-y-2 transition-all arc-target">
-                <div class="w-16 h-16 bg-max-cyan border-3 border-max-dark flex items-center justify-center mb-6 font-black text-2xl">
-                    <span class="material-symbols-outlined text-3xl">engineering</span>
+            <div class="bg-max-surface p-6 sm:p-8 max-border-thick max-brutal-shadow hover:-translate-y-1 sm:hover:-translate-y-2 transition-all arc-target">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 bg-max-cyan border-3 border-max-dark flex items-center justify-center mb-5 sm:mb-6 font-black text-2xl">
+                    <span class="material-symbols-outlined text-2xl sm:text-3xl">engineering</span>
                 </div>
-                <h3 class="font-max-title text-2xl font-black text-max-dark mb-3 uppercase">Rebobinado & Rectificación</h3>
-                <p class="font-max-body font-semibold text-slate-700 text-sm leading-relaxed mb-6">
+                <h3 class="font-max-title text-xl sm:text-2xl font-black text-max-dark mb-2 sm:mb-3 uppercase">Rebobinado & Rectificación</h3>
+                <p class="font-max-body font-semibold text-slate-700 text-xs sm:text-sm leading-relaxed mb-5 sm:mb-6">
                     Reconstrucción total de devanados con cobre electrolítico 99.99%, secado en horno al vacío, sustitución de aisladores y pruebas de laboratorio.
                 </p>
                 <div class="font-max-mono text-xs font-black text-max-blue">#ALTO_RENDIMIENTO</div>
             </div>
 
-            <div class="bg-max-surface p-8 max-border-thick max-brutal-shadow hover:-translate-y-2 transition-all arc-target">
-                <div class="w-16 h-16 bg-max-orange text-white border-3 border-max-dark flex items-center justify-center mb-6 font-black text-2xl">
-                    <span class="material-symbols-outlined text-3xl">storefront</span>
+            <div class="bg-max-surface p-6 sm:p-8 max-border-thick max-brutal-shadow hover:-translate-y-1 sm:hover:-translate-y-2 transition-all arc-target">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 bg-max-orange text-white border-3 border-max-dark flex items-center justify-center mb-5 sm:mb-6 font-black text-2xl">
+                    <span class="material-symbols-outlined text-2xl sm:text-3xl">storefront</span>
                 </div>
-                <h3 class="font-max-title text-2xl font-black text-max-dark mb-3 uppercase">Compra, Venta y Alquiler</h3>
-                <p class="font-max-body font-semibold text-slate-700 text-sm leading-relaxed mb-6">
+                <h3 class="font-max-title text-xl sm:text-2xl font-black text-max-dark mb-2 sm:mb-3 uppercase">Compra, Venta y Alquiler</h3>
+                <p class="font-max-body font-semibold text-slate-700 text-xs sm:text-sm leading-relaxed mb-5 sm:mb-6">
                     Stock inmediato de transformadores desde 15 kVA hasta 50 MVA nuevos y repotenciados, listos para energizar con protocolo oficial.
                 </p>
                 <div class="font-max-mono text-xs font-black text-max-orange">#STOCK_INMEDIATO</div>
@@ -513,79 +632,81 @@
 </section>
 
 <!-- Reciclaje y Compromiso Ambiental Maximalista -->
-<section class="py-20 px-4 md:px-12 bg-max-dark text-white border-b-4 border-max-dark relative overflow-hidden" id="reciclaje">
-    <div class="max-w-[1500px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<section class="py-12 sm:py-20 px-4 md:px-12 bg-max-dark text-white border-b-3 md:border-b-4 border-max-dark relative overflow-hidden" id="reciclaje">
+    <div class="max-w-[1500px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
         <div class="lg:col-span-8">
-            <div class="inline-block bg-max-cyan text-max-dark font-max-mono text-xs font-black px-3 py-1 uppercase max-border-thick mb-4 arc-target">
+            <div class="inline-block bg-max-cyan text-max-dark font-max-mono text-[11px] sm:text-xs font-black px-3 py-1 uppercase max-border-thick mb-3 sm:mb-4 arc-target">
                 ♻️ GESTIÓN AMBIENTAL RESPONSABLE
             </div>
-            <h2 class="font-max-title text-4xl sm:text-6xl font-black uppercase text-white mb-6">
+            <h2 class="font-max-title text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black uppercase text-white mb-4 sm:mb-6">
                 COMPRAMOS TRANSFORMADORES EN DESUSO O DAÑADOS
             </h2>
-            <p class="font-max-body text-slate-300 text-lg font-semibold leading-relaxed mb-8 max-w-3xl">
+            <p class="font-max-body text-slate-300 text-sm sm:text-base md:text-lg font-semibold leading-relaxed mb-6 sm:mb-8 max-w-3xl">
                 Pagamos el mejor precio del mercado por transformadores fuera de servicio. Realizamos el desmantelamiento técnico seguro, recuperación ecológica de cobre y núcleos de silicio, y tratamiento certificado de aceites dieléctricos.
             </p>
-            <button onclick="openModal('Venta de Chatarra / Transformador Dañado')" class="arc-target px-8 py-4 bg-max-yellow text-max-dark font-max-title font-black text-sm uppercase max-border-thick max-brutal-shadow-orange hover:-translate-y-1 transition-all inline-flex items-center gap-3">
-                <span class="material-symbols-outlined font-black">monetization_on</span>
-                Vender Transformador Usado / Dañado
+            <button onclick="openModal('Venta de Chatarra / Transformador Dañado')" class="arc-target w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 bg-max-yellow text-max-dark font-max-title font-black text-xs sm:text-sm uppercase max-border-thick max-brutal-shadow-orange hover:-translate-y-1 transition-all inline-flex items-center justify-center gap-3">
+                <span class="material-symbols-outlined font-black text-lg">monetization_on</span>
+                <span>Vender Transformador Usado / Dañado</span>
             </button>
         </div>
         <div class="lg:col-span-4 flex justify-center">
-            <div class="w-64 h-64 border-4 border-max-cyan flex flex-col items-center justify-center p-6 text-center max-brutal-shadow-cyan bg-[#0a1226] arc-target">
-                <span class="material-symbols-outlined text-7xl text-max-cyan mb-2">recycling</span>
-                <span class="font-max-title font-black text-xl text-white uppercase">CUIDEMOS EL PLANETA</span>
-                <span class="font-max-mono text-xs text-max-yellow font-bold mt-1">100% Cero Residuos</span>
+            <div class="w-56 h-56 sm:w-64 sm:h-64 border-3 sm:border-4 border-max-cyan flex flex-col items-center justify-center p-5 sm:p-6 text-center max-brutal-shadow-cyan bg-[#0a1226] arc-target">
+                <span class="material-symbols-outlined text-5xl sm:text-7xl text-max-cyan mb-2">recycling</span>
+                <span class="font-max-title font-black text-lg sm:text-xl text-white uppercase">CUIDEMOS EL PLANETA</span>
+                <span class="font-max-mono text-[11px] sm:text-xs text-max-yellow font-bold mt-1">100% Cero Residuos</span>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Footer Maximalista -->
-<footer class="w-full py-12 bg-white px-4 md:px-12 border-t-4 border-max-dark">
-    <div class="max-w-[1500px] mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-        <div class="flex items-center gap-4">
-            <img alt="Corporación C.R Metal C.A. Logo" class="h-14 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhSTUhfj1Nq19RaCCvPfQ1o5o6t-PpJDy7bYZFChUpA_WX18XjnXyn1CdSGakHDM21aApBKyu7oM8IQ0TrcfTDT98LH8QsXzU8SAMNeZeV4J1DrFrwjVuTnHDUKiq32ZYRqiPsafS_eNbiDcDzHP6sH8igOaI96pKgaAoZgMwTCTSFd4-9Dvk2qMZbHDpxsy9MwsDYb3EX8E1mU_I1h1FEUTcpjFtVahRCcoHEI1LPc3FvZX1HeOouMIQPr9ezdppzzg"/>
+<!-- Footer Maximalista Adaptable -->
+<footer class="w-full py-8 sm:py-12 bg-white px-4 md:px-12 border-t-3 md:border-t-4 border-max-dark">
+    <div class="max-w-[1500px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6 sm:gap-8 text-center md:text-left">
+        <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
+            <img alt="Corporación C.R Metal C.A. Logo" class="h-12 sm:h-14 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhSTUhfj1Nq19RaCCvPfQ1o5o6t-PpJDy7bYZFChUpA_WX18XjnXyn1CdSGakHDM21aApBKyu7oM8IQ0TrcfTDT98LH8QsXzU8SAMNeZeV4J1DrFrwjVuTnHDUKiq32ZYRqiPsafS_eNbiDcDzHP6sH8igOaI96pKgaAoZgMwTCTSFd4-9Dvk2qMZbHDpxsy9MwsDYb3EX8E1mU_I1h1FEUTcpjFtVahRCcoHEI1LPc3FvZX1HeOouMIQPr9ezdppzzg"/>
             <div class="font-max-mono text-xs font-black">
                 <div>CORPORACIÓN C.R METAL C.A.</div>
-                <div class="text-slate-500">Los Guayos, Edo. Carabobo, Venezuela</div>
+                <div class="text-slate-500 font-bold">Los Guayos, Edo. Carabobo, Venezuela</div>
             </div>
         </div>
-        <div class="font-max-mono text-sm font-black flex gap-6">
-            <a href="https://wa.me/584244681453" class="hover:text-max-orange transition-colors">WhatsApp: 0424-468.14.53</a>
+        <div class="font-max-mono text-xs sm:text-sm font-black flex flex-wrap justify-center gap-4 sm:gap-6">
+            <a href="https://wa.me/584244681453" target="_blank" class="hover:text-max-orange transition-colors flex items-center gap-1">
+                <span>💬 WhatsApp: 0424-468.14.53</span>
+            </a>
         </div>
-        <div class="font-max-mono text-xs text-slate-500 font-bold">
+        <div class="font-max-mono text-[10px] sm:text-xs text-slate-500 font-bold">
             © 2024 Corporación C.R Metal C.A. Todos los derechos reservados.
         </div>
     </div>
 </footer>
 
-<!-- MODAL DE CONTACTO RÁPIDO DIRECTO A WHATSAPP -->
-<div id="contactModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop hidden">
-    <div class="bg-white max-border-thick max-brutal-shadow-lg rounded-2xl w-full max-w-lg p-6 md:p-8 relative">
-        <button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 bg-max-surface hover:bg-black hover:text-white max-border-thick rounded-lg flex items-center justify-center font-black transition-all">
+<!-- MODAL DE CONTACTO RÁPIDO DIRECTO A WHATSAPP (Totalmente Responsive) -->
+<div id="contactModal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 modal-backdrop hidden overflow-y-auto">
+    <div class="bg-white max-border-thick max-brutal-shadow-lg rounded-2xl w-full max-w-lg p-5 sm:p-7 md:p-8 relative my-auto max-h-[92vh] overflow-y-auto">
+        <button onclick="closeModal()" class="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 sm:w-10 sm:h-10 bg-max-surface hover:bg-black hover:text-white max-border-thick rounded-lg flex items-center justify-center font-black transition-all" aria-label="Cerrar modal">
             ✕
         </button>
 
-        <div class="inline-block bg-max-yellow text-max-dark font-max-mono text-xs font-black px-2.5 py-1 uppercase max-border-thick mb-3">
+        <div class="inline-block bg-max-yellow text-max-dark font-max-mono text-[10px] sm:text-xs font-black px-2.5 py-1 uppercase max-border-thick mb-2.5 sm:mb-3">
             ⚡ ATENCIÓN DIRECTA CON EL PROPIETARIO
         </div>
         
-        <h3 class="font-max-title text-2xl font-black uppercase text-max-dark mb-1">
+        <h3 class="font-max-title text-xl sm:text-2xl font-black uppercase text-max-dark mb-1">
             SOLICITUD INMEDIATA
         </h3>
-        <p class="font-max-body text-xs font-bold text-slate-600 mb-6">
+        <p class="font-max-body text-xs font-bold text-slate-600 mb-4 sm:mb-6">
             Completa los datos y se abrirá WhatsApp con el mensaje estructurado listo para enviar al <strong class="text-max-dark">0424-468.14.53</strong>.
         </p>
 
-        <form id="waForm" onsubmit="sendWhatsApp(event)" class="space-y-4 font-max-mono text-xs">
+        <form id="waForm" onsubmit="sendWhatsApp(event)" class="space-y-3 sm:space-y-4 font-max-mono text-xs">
             <div>
                 <label class="block font-black text-max-dark uppercase mb-1">Tu Nombre o Empresa *</label>
-                <input type="text" id="waName" required placeholder="Ej. Ing. Carlos Pérez / C.A. Central" class="w-full p-3 bg-slate-50 border-2 border-max-dark rounded font-bold text-sm focus:bg-white outline-none">
+                <input type="text" id="waName" required placeholder="Ej. Ing. Carlos Pérez / C.A. Central" class="w-full p-2.5 sm:p-3 bg-slate-50 border-2 border-max-dark rounded font-bold text-xs sm:text-sm focus:bg-white outline-none">
             </div>
 
             <div>
                 <label class="block font-black text-max-dark uppercase mb-1">Tipo de Servicio Requerido *</label>
-                <select id="waService" class="w-full p-3 bg-slate-50 border-2 border-max-dark rounded font-bold text-sm focus:bg-white outline-none">
+                <select id="waService" class="w-full p-2.5 sm:p-3 bg-slate-50 border-2 border-max-dark rounded font-bold text-xs sm:text-sm focus:bg-white outline-none">
                     <option value="Compra de Transformador">Compra de Transformador (Nuevo / Repotenciado)</option>
                     <option value="Mantenimiento Preventivo / Pruebas">Mantenimiento Preventivo / Pruebas de Aceite</option>
                     <option value="Rebobinado y Rectificación">Rebobinado y Rectificación</option>
@@ -596,23 +717,23 @@
 
             <div>
                 <label class="block font-black text-max-dark uppercase mb-1">Modelo de Transformador de Interés</label>
-                <input type="text" id="waModel" value="Transformador de Subestación 5000 kVA" class="w-full p-3 bg-slate-100 border-2 border-max-dark rounded font-bold text-sm text-max-orange outline-none">
+                <input type="text" id="waModel" value="Transformador de Subestación 5000 kVA" class="w-full p-2.5 sm:p-3 bg-slate-100 border-2 border-max-dark rounded font-bold text-xs sm:text-sm text-max-orange outline-none">
             </div>
 
             <div>
                 <label class="block font-black text-max-dark uppercase mb-1">Detalles o Capacidad (kVA)</label>
-                <textarea id="waDetails" rows="3" placeholder="Ej. Requerimos cotización de 1 unidad de 1500 kVA a 13.8kV..." class="w-full p-3 bg-slate-50 border-2 border-max-dark rounded font-bold text-sm focus:bg-white outline-none"></textarea>
+                <textarea id="waDetails" rows="2" placeholder="Ej. Requerimos cotización de 1 unidad de 1500 kVA a 13.8kV..." class="w-full p-2.5 sm:p-3 bg-slate-50 border-2 border-max-dark rounded font-bold text-xs sm:text-sm focus:bg-white outline-none"></textarea>
             </div>
 
-            <button type="submit" class="w-full py-4 bg-max-orange hover:bg-black text-white font-max-title font-black text-sm uppercase max-border-thick max-brutal-shadow transition-all flex items-center justify-center gap-2 mt-4">
-                <span class="material-symbols-outlined font-black">chat</span>
-                Enviar Mensaje a WhatsApp (0424-468.14.53)
+            <button type="submit" class="w-full py-3 sm:py-4 bg-max-orange hover:bg-black text-white font-max-title font-black text-xs sm:text-sm uppercase max-border-thick max-brutal-shadow transition-all flex items-center justify-center gap-2 mt-3 sm:mt-4">
+                <span class="material-symbols-outlined font-black text-base sm:text-lg">chat</span>
+                <span>Enviar a WhatsApp (0424-468.14.53)</span>
             </button>
         </form>
     </div>
 </div>
 
-<!-- MOTOR DE ARCOS ELÉCTRICOS PROCEDURALES (PLASMA LIGHTNING FX) -->
+<!-- MOTOR DE ARCOS ELÉCTRICOS PROCEDURALES (PLASMA FX LIGERO Y OPTIMIZADO) -->
 <script>
 (function() {
     const canvas = document.getElementById('lightning-canvas');
@@ -623,7 +744,7 @@
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
     }
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', resize, { passive: true });
     resize();
 
     const targets = Array.from(document.querySelectorAll('.arc-target'));
@@ -635,7 +756,7 @@
             this.x2 = x2; this.y2 = y2;
             this.color = color;
             this.life = 1.0;
-            this.decay = Math.random() * 0.08 + 0.05;
+            this.decay = Math.random() * 0.08 + 0.06;
             this.points = this.generateSegments(x1, y1, x2, y2);
         }
 
@@ -644,11 +765,11 @@
             const dx = x2 - x1;
             const dy = y2 - y1;
             const dist = Math.hypot(dx, dy);
-            const steps = Math.max(6, Math.floor(dist / 25));
+            const steps = Math.max(4, Math.min(12, Math.floor(dist / 30)));
 
             for (let i = 1; i < steps; i++) {
                 const progress = i / steps;
-                const offset = (Math.random() - 0.5) * Math.min(45, dist * 0.25);
+                const offset = (Math.random() - 0.5) * Math.min(35, dist * 0.2);
                 const normX = -dy / dist;
                 const normY = dx / dist;
                 points.push({
@@ -669,9 +790,9 @@
             ctx.save();
             ctx.globalAlpha = Math.max(0, this.life);
             ctx.strokeStyle = this.color;
-            ctx.lineWidth = Math.random() * 2 + 1.5;
+            ctx.lineWidth = 2;
             ctx.shadowColor = this.color;
-            ctx.shadowBlur = 12;
+            ctx.shadowBlur = 8;
 
             ctx.beginPath();
             ctx.moveTo(this.points[0].x, this.points[0].y);
@@ -680,7 +801,6 @@
             }
             ctx.stroke();
 
-            // Core blanco intenso del arco
             ctx.strokeStyle = '#ffffff';
             ctx.lineWidth = 1;
             ctx.stroke();
@@ -688,7 +808,6 @@
         }
     }
 
-    // Disparar Arcos Eléctricos Periódicos entre elementos visibles
     function spawnRandomArc() {
         if (targets.length < 2) return;
         const visibleTargets = targets.filter(el => {
@@ -716,27 +835,27 @@
         }
     }
 
-    // Interacción con el cursor del mouse
+    // Interacción suave con mouse y touch
     window.addEventListener('mousemove', (e) => {
-        if (Math.random() < 0.15 && targets.length > 0) {
+        if (Math.random() < 0.12 && targets.length > 0) {
             const nearest = targets.map(el => {
                 const r = el.getBoundingClientRect();
                 return { el, cx: r.left + r.width/2, cy: r.top + r.height/2 };
-            }).filter(item => Math.hypot(item.cx - e.clientX, item.cy - e.clientY) < 220);
+            }).filter(item => Math.hypot(item.cx - e.clientX, item.cy - e.clientY) < 200);
 
             if (nearest.length > 0) {
                 const pick = nearest[Math.floor(Math.random() * nearest.length)];
                 lightningArcs.push(new LightningArc(e.clientX, e.clientY, pick.cx, pick.cy, '#00f0ff'));
             }
         }
-    });
+    }, { passive: true });
 
     let lastTime = 0;
     function loopLightning(time) {
         requestAnimationFrame(loopLightning);
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        if (time - lastTime > 650) {
+        if (time - lastTime > 900) {
             spawnRandomArc();
             lastTime = time;
         }
@@ -751,15 +870,41 @@
 })();
 </script>
 
-<!-- SCRIPT DEL MOTOR 3D PROCEDURAL REALISTA Y CONTROLADORES -->
+<!-- MOTOR DEL CARRUSEL 2D INTERACTIVO, MODAL Y CONTROLADORES -->
 <script>
-function openModal(service = null) {
-    document.getElementById('contactModal').classList.remove('hidden');
+// Toggle de Menú Móvil
+function toggleMobileMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const icon = document.getElementById('menuIcon');
+    if (!menu) return;
+    const isHidden = menu.classList.contains('hidden');
+    if (isHidden) {
+        menu.classList.remove('hidden');
+        if (icon) icon.textContent = 'close';
+    } else {
+        menu.classList.add('hidden');
+        if (icon) icon.textContent = 'menu';
+    }
+}
+document.getElementById('mobileMenuBtn')?.addEventListener('click', toggleMobileMenu);
+
+// Control del Modal WhatsApp
+function openModal(service = null, modelName = null) {
+    const modal = document.getElementById('contactModal');
+    if (!modal) return;
+    modal.classList.remove('hidden');
     if (service) document.getElementById('waService').value = service;
+    if (modelName) document.getElementById('waModel').value = modelName;
 }
 function closeModal() {
-    document.getElementById('contactModal').classList.add('hidden');
+    const modal = document.getElementById('contactModal');
+    if (modal) modal.classList.add('hidden');
 }
+
+// Cerrar modal al hacer clic en el backdrop
+document.getElementById('contactModal')?.addEventListener('click', (e) => {
+    if (e.target.id === 'contactModal') closeModal();
+});
 
 function sendWhatsApp(e) {
     e.preventDefault();
@@ -773,489 +918,248 @@ function sendWhatsApp(e) {
                 `🛠️ *Servicio Requerido:* ${service}\n` +
                 `📦 *Modelo / Equipo:* ${model}\n` +
                 (details ? `📝 *Detalles / kVA:* ${details}\n\n` : `\n`) +
-                `_Enviado desde el visualizador 3D maximalista_`;
+                `_Enviado desde el catálogo web_`;
 
     const phone = "584244681453";
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
     closeModal();
 }
 
-(function() {
-    const container = document.getElementById('threejs-canvas');
-    const svgOverlay = document.getElementById('tech-svg-overlay');
-    const wrapper = document.getElementById('tech-3d-wrapper');
-    if (!container || !svgOverlay) return;
+// Datos de los 5 Tipos de Transformadores para el Carrusel 2D
+const transformerData = [
+    {
+        id: 0,
+        badge: "MODELO 1 / 5 • SUBESTACIÓN",
+        capacity: "5000 kVA (2.5 a 50 MVA)",
+        category: "POTENCIA MEDIA / ALTA (2.5 a 50 MVA)",
+        standard: "NORMA COVENIN / IEEE / IEC",
+        title: "TRANSFORMADOR DE SUBESTACIÓN 5000 kVA",
+        sub: "34.5 kV • ONAN/ONAF • ACEITE CON CONSERVADOR",
+        desc: "Transformador trifásico para subestación de potencia con tanque conservador, relé Buchholz, radiadores desmontables y cambiador de tomas bajo carga (OLTC). Fabricado con devanados 100% cobre electrolítico de máxima pureza para plantas pesadas y distribución regional.",
+        img: "img/5000-KVA-Transformer-Specification.webp",
+        specs: [
+            { label: "POTENCIA NOMINAL", val: "5000 kVA (hasta 50 MVA)" },
+            { label: "TENSIÓN ALTA / BAJA", val: "34.5 kV / 13.8 kV" },
+            { label: "TIPO REFRIGERACIÓN", val: "ONAN / ONAF (Con Forzadores)" },
+            { label: "APLICACIÓN", val: "Subestaciones e Industria Pesada" }
+        ]
+    },
+    {
+        id: 1,
+        badge: "MODELO 2 / 5 • SECO CAST RESIN",
+        capacity: "2000 kVA (500 a 3000 kVA)",
+        category: "INTERIOR / HOSPITALES / MINERÍA",
+        standard: "CLASE F / H • AUTOEXTINGUIBLE",
+        title: "TRANSFORMADOR SECO CAST RESIN 2000 kVA",
+        sub: "13.8 kV / 480-277 V • RESINA EPÓXICA PURA",
+        desc: "Transformador sin líquido aislante, con devanados encapsulados en resina epóxica al vacío ignífuga y autoextinguible. Máxima seguridad ecológica y cero riesgo de inflamabilidad o derrame, ideal para interiores de edificios, túneles y centros comerciales.",
+        img: "img/500-kva-cast-resin-dry-type-transformer_491633.jpg",
+        specs: [
+            { label: "POTENCIA NOMINAL", val: "2000 kVA (500 a 3000 kVA)" },
+            { label: "TENSIÓN ALTA / BAJA", val: "13.8 kV / 480Y-277 V" },
+            { label: "CLASE TÉRMICA", val: "Clase F (155°C) / Clase H (180°C)" },
+            { label: "APLICACIÓN", val: "Centros Comerciales, Salud y Minas" }
+        ]
+    },
+    {
+        id: 2,
+        badge: "MODELO 3 / 5 • DISTRIBUCIÓN HERMÉTICO",
+        capacity: "1000 kVA (100 a 1500 kVA)",
+        category: "DISTRIBUCIÓN INDUSTRIAL Y COMERCIAL",
+        standard: "ALETAS CORRUGADAS ELÁSTICAS",
+        title: "TRANSFORMADOR HERMÉTICO 1000 kVA",
+        sub: "13.8 kV / 220-127 V • TANQUE SELLADO SIN AIRE",
+        desc: "Transformador trifásico de distribución sellado integralmente. Las aletas corrugadas elásticas absorben la dilatación del aceite mineral dieléctrico sin contacto con el oxígeno ambiental, eliminando la degradación química y prolongando la vida útil por décadas.",
+        img: "img/10KV-500KVA-Three-Phase-Low-Loss-Distribution-Transformer.webp",
+        specs: [
+            { label: "POTENCIA NOMINAL", val: "1000 kVA (100 a 1500 kVA)" },
+            { label: "TENSIÓN ALTA / BAJA", val: "13.8 kV / 220Y-127 V" },
+            { label: "TIPO TANQUE", val: "Hermético Sellado con Aletas" },
+            { label: "APLICACIÓN", val: "Galpones, Fábricas y Urbanismos" }
+        ]
+    },
+    {
+        id: 3,
+        badge: "MODELO 4 / 5 • MONOFÁSICO TIPO POSTE",
+        capacity: "25 kVA (15 a 167 kVA)",
+        category: "REDES AÉREAS RESIDENCIALES Y RURALES",
+        standard: "NORMA CORPOELEC / CADAFE",
+        title: "TRANSFORMADOR MONOFÁSICO 25 kVA",
+        sub: "13.8 kV GrdY / 120-240 V • MONTAJE EN POSTE",
+        desc: "Transformador cilíndrico monofásico de distribución para montaje directo en cruceta o abrazadera de poste. Provisto de boquillas de porcelana de alta resistencia, cambiador de derivaciones externo y válvula de alivio de presión automática.",
+        img: "img/D_Q_NP_2X_777658-MLV109058920600_032026-T.webp",
+        specs: [
+            { label: "POTENCIA NOMINAL", val: "25 kVA (15, 37.5, 50, 75 kVA)" },
+            { label: "TENSIÓN ALTA / BAJA", val: "13.8 kV GrdY / 120-240 V" },
+            { label: "TIPO MONTAJE", val: "Aéreo en Poste Eléctrico" },
+            { label: "APLICACIÓN", val: "Redes Urbanas, Rurales y Bombas" }
+        ]
+    },
+    {
+        id: 4,
+        badge: "MODELO 5 / 5 • PADMOUNTED / PEDESTAL",
+        capacity: "500 kVA (150 a 2500 kVA)",
+        category: "DISTRIBUCIÓN SUBTERRÁNEA SEGURA",
+        standard: "FRENTE MUERTO NEMA 3R",
+        title: "TRANSFORMADOR PADMOUNTED 500 kVA",
+        sub: "13.2 kV / 220-127 V • GABINETE ANTIVANDÁLICO",
+        desc: "Transformador trifásico compacto en gabinete exterior verde oliva con doble puerta de acceso compartimentada y cerradura de seguridad. Diseñado para conexión subterránea con codos premoldeados de frente muerto (sin partes energizadas expuestas).",
+        img: "img/TR500KVA.jpg",
+        specs: [
+            { label: "POTENCIA NOMINAL", val: "500 kVA (150 a 2500 kVA)" },
+            { label: "TENSIÓN ALTA / BAJA", val: "13.2 kV / 220Y-127 V - 480V" },
+            { label: "SEGURIDAD", val: "Frente Muerto Radial o Anillo" },
+            { label: "APLICACIÓN", val: "Centros Empresariales y Parques" }
+        ]
+    }
+];
 
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xf1f5f9);
-    scene.fog = new THREE.FogExp2(0xf1f5f9, 0.012);
+let currentIndex = 0;
 
-    let w = wrapper.clientWidth, h = wrapper.clientHeight, aspect = w / h, d = 16;
-    const camera = new THREE.OrthographicCamera(-d * aspect, d * aspect, d, -d, 0.1, 1000);
-    const isoDist = 42;
-    camera.position.set(isoDist, isoDist * 0.816, isoDist);
-    camera.lookAt(0, 3, 0);
+function updateCarousel(index, direction = 1) {
+    if (index < 0) index = transformerData.length - 1;
+    if (index >= transformerData.length) index = 0;
+    currentIndex = index;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-    renderer.setSize(w, h);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.1;
-    container.appendChild(renderer.domElement);
+    const data = transformerData[currentIndex];
+    const card = document.getElementById('carouselCard');
 
-    const controls = new THREE.OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.target.set(0, 3, 0);
-    controls.autoRotate = true;
-    controls.autoRotateSpeed = 0.7;
-
-    scene.add(new THREE.AmbientLight(0xffffff, 0.7));
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.3);
-    keyLight.position.set(35, 50, 25);
-    keyLight.castShadow = true;
-    keyLight.shadow.mapSize.width = 2048;
-    keyLight.shadow.mapSize.height = 2048;
-    scene.add(keyLight);
-    const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.5);
-    fillLight.position.set(-30, 25, -25);
-    scene.add(fillLight);
-
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShadowMaterial({ opacity: 0.14 }));
-    floor.rotation.x = -Math.PI / 2;
-    floor.receiveShadow = true;
-    scene.add(floor);
-
-    const grid = new THREE.GridHelper(50, 50, 0x050811, 0xcfd8e3);
-    grid.position.y = -0.02;
-    scene.add(grid);
-
-    function createCopperWindingTexture() {
-        const canvas = document.createElement('canvas');
-        canvas.width = 256; canvas.height = 256;
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#b45309';
-        ctx.fillRect(0, 0, 256, 256);
-        for(let y = 0; y < 256; y += 8) {
-            ctx.fillStyle = '#d97706';
-            ctx.fillRect(0, y, 256, 4);
-            ctx.fillStyle = '#78350f';
-            ctx.fillRect(0, y + 4, 256, 4);
-        }
-        const tex = new THREE.CanvasTexture(canvas);
-        tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping;
-        tex.repeat.set(1, 12);
-        return tex;
+    // Animación suave de transición
+    if (card) {
+        card.style.opacity = '0.3';
+        card.style.transform = direction > 0 ? 'translateX(10px)' : 'translateX(-10px)';
     }
 
-    function createWarningSignTexture() {
-        const canvas = document.createElement('canvas');
-        canvas.width = 256; canvas.height = 256;
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#ffe600';
-        ctx.fillRect(0, 0, 256, 256);
-        ctx.fillStyle = '#050811';
-        ctx.beginPath();
-        ctx.moveTo(128, 20); ctx.lineTo(236, 230); ctx.lineTo(20, 230); ctx.closePath();
-        ctx.fill();
-        ctx.fillStyle = '#ffe600';
-        ctx.beginPath();
-        ctx.moveTo(128, 45); ctx.lineTo(220, 220); ctx.lineTo(36, 220); ctx.closePath();
-        ctx.fill();
-        ctx.fillStyle = '#050811';
-        ctx.font = 'bold 36px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('⚡', 128, 170);
-        return new THREE.CanvasTexture(canvas);
-    }
+    setTimeout(() => {
+        // Actualizar Textos y Badges
+        document.getElementById('imgBadge').textContent = data.badge;
+        document.getElementById('capacityBadge').textContent = data.capacity;
+        document.getElementById('transCategory').textContent = data.category;
+        document.getElementById('transStandard').textContent = data.standard;
+        document.getElementById('transTitle').textContent = data.title;
+        document.getElementById('transSub').textContent = data.sub;
+        document.getElementById('transDesc').textContent = data.desc;
+        document.getElementById('currentSlideNum').textContent = String(currentIndex + 1).padStart(2, '0');
 
-    const copperTexture = createCopperWindingTexture();
-    const warningTexture = createWarningSignTexture();
+        // Actualizar Imagen con Fallback
+        const imgEl = document.getElementById('transformerImg');
+        imgEl.src = data.img;
+        imgEl.alt = data.title;
 
-    const matSteelGray = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.35, metalness: 0.4 });
-    const matDarkSteel = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.3, metalness: 0.7 });
-    const matOilGreen = new THREE.MeshStandardMaterial({ color: 0x365314, roughness: 0.4, metalness: 0.3 });
-    const matRedResin = new THREE.MeshPhysicalMaterial({ color: 0xdc2626, roughness: 0.2, metalness: 0.1, clearcoat: 0.8 });
-    const matBlueFrame = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.3, metalness: 0.5 });
-    const matBrownPorcelain = new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.15, metalness: 0.1 });
-    const matWhitePorcelain = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.2, metalness: 0.1 });
-    const matCopperWire = new THREE.MeshStandardMaterial({ map: copperTexture, roughness: 0.3, metalness: 0.7 });
-    const matBrass = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.3, metalness: 0.8 });
-    const matSiliconCore = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6, metalness: 0.65 });
-    const matWhitePaint = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.3, metalness: 0.2 });
-
-    function addRealMesh(group, geom, mat, edgeColor = 0x050811, pos, rot) {
-        const mesh = new THREE.Mesh(geom, mat);
-        mesh.castShadow = true; mesh.receiveShadow = true;
-        if (pos) mesh.position.copy(pos);
-        if (rot) mesh.rotation.set(rot.x || 0, rot.y || 0, rot.z || 0);
-
-        const edges = new THREE.EdgesGeometry(geom, 24);
-        const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({
-            color: edgeColor,
-            linewidth: 1.5,
-            transparent: true,
-            opacity: 0.65
-        }));
-        mesh.add(line);
-        group.add(mesh);
-        return mesh;
-    }
-
-    const models = [];
-    let currentModelIndex = 0;
-    let explodeParts = [];
-    let calloutList = [];
-
-    const modelsData = [
-        {
-            badge: "MODELO 1 / 5 • SUBESTACIÓN",
-            title: "TRANSFORMADOR DE SUBESTACIÓN 5000 kVA",
-            sub: "34.5 kV • ONAN/ONAF • ACEITE CON CONSERVADOR",
-            cat: "POTENCIA MEDIA / ALTA (2.5 a 50 MVA)",
-            desc: "Transformador trifásico para subestación de potencia con tanque conservador, relé Buchholz, radiadores desmontables y cambiador de tomas bajo carga (OLTC).",
-            specs: [
-                { l: "POTENCIA", v: "5000 kVA" },
-                { l: "TENSIÓN AT", v: "34.5 kV" },
-                { l: "TENSIÓN BT", v: "13.8 kV" },
-                { l: "CLASE", v: "ONAN / ONAF" }
-            ],
-            build: function(parent) {
-                const base = new THREE.Group();
-                addRealMesh(base, new THREE.BoxGeometry(14, 0.6, 8), matDarkSteel, 0x050811, new THREE.Vector3(0, 0.3, 0));
-                registerPart(parent, base, new THREE.Vector3(0, 0, 0), "BASE-01", "Ruedas de Riel", "#050811", new THREE.Vector3(0, 0.3, 4));
-
-                const tank = new THREE.Group();
-                addRealMesh(tank, new THREE.BoxGeometry(10, 7.5, 6), matSteelGray, 0x050811, new THREE.Vector3(0, 4.2, 0));
-                registerPart(parent, tank, new THREE.Vector3(0, 0, -2.5), "TANK-02", "Tanque Reforzado", "#050811", new THREE.Vector3(0, 4.2, 3));
-
-                const rad = new THREE.Group();
-                for (let i = 0; i < 7; i++) {
-                    addRealMesh(rad, new THREE.BoxGeometry(0.12, 6, 4.5), matSteelGray, 0x050811, new THREE.Vector3(-5.3 - i * 0.32, 4.2, 0));
-                    addRealMesh(rad, new THREE.BoxGeometry(0.12, 6, 4.5), matSteelGray, 0x050811, new THREE.Vector3(5.3 + i * 0.32, 4.2, 0));
-                }
-                registerPart(parent, rad, new THREE.Vector3(0, 0, -6), "RAD-03", "Radiadores ONAF", "#050811", new THREE.Vector3(-7, 4.2, 0));
-
-                const cons = new THREE.Group();
-                addRealMesh(cons, new THREE.CylinderGeometry(1.2, 1.2, 8, 24), matSteelGray, 0x050811, new THREE.Vector3(0, 9.6, -2.5), {z: Math.PI/2});
-                addRealMesh(cons, new THREE.BoxGeometry(0.9, 1.2, 0.8), matBrass, 0x78350f, new THREE.Vector3(1.8, 8.6, -1.2));
-                registerPart(parent, cons, new THREE.Vector3(0, 7, -3), "CONS-04", "Conservador & Buchholz", "#b45309", new THREE.Vector3(0, 9.6, -2.5));
-
-                const hv = new THREE.Group();
-                [-2.5, 0, 2.5].forEach(x => {
-                    addRealMesh(hv, new THREE.CylinderGeometry(0.18, 0.18, 4.0, 16), matBrownPorcelain, 0x271004, new THREE.Vector3(x, 9.8, 1.5));
-                    for (let f = 0; f < 4; f++) addRealMesh(hv, new THREE.CylinderGeometry(0.55, 0.2, 0.2, 16), matBrownPorcelain, 0x271004, new THREE.Vector3(x, 8.6 + f * 0.5, 1.5));
-                });
-                registerPart(parent, hv, new THREE.Vector3(0, 6, 4), "HV-05", "Boquillas AT 34.5kV", "#ff5500", new THREE.Vector3(0, 11.0, 1.5));
-            }
-        },
-        {
-            badge: "MODELO 2 / 5 • TIPO SECO RESINA",
-            title: "TRANSFORMADOR SECO CAST RESIN 2000 kVA",
-            sub: "CLASE F/H • 13.8 kV / 480 V • AUTOEXTINGUIBLE",
-            cat: "INTERIOR / CENTROS COMERCIALES / MINERÍA",
-            desc: "Transformador sin líquido aislante, con bobinados encapsulados en resina epóxica pura ignífuga.",
-            specs: [
-                { l: "POTENCIA", v: "2000 kVA" },
-                { l: "TENSIÓN AT", v: "13.8 kV" },
-                { l: "TENSIÓN BT", v: "480Y / 277 V" },
-                { l: "CLASE TÉRMICA", v: "Clase F / H" }
-            ],
-            build: function(parent) {
-                const frame = new THREE.Group();
-                addRealMesh(frame, new THREE.BoxGeometry(10, 0.8, 4.5), matBlueFrame, 0x050811, new THREE.Vector3(0, 0.4, 0));
-                addRealMesh(frame, new THREE.BoxGeometry(10, 0.8, 4.5), matBlueFrame, 0x050811, new THREE.Vector3(0, 8.2, 0));
-                registerPart(parent, frame, new THREE.Vector3(0, 0, -3), "FRAME-01", "Bastidor Azul", "#1d4ed8", new THREE.Vector3(0, 8.2, 0));
-
-                const coils = new THREE.Group();
-                [-2.8, 0, 2.8].forEach(x => {
-                    addRealMesh(coils, new THREE.BoxGeometry(1.2, 7.2, 1.2), matSiliconCore, 0x000000, new THREE.Vector3(x, 4.3, 0));
-                    addRealMesh(coils, new THREE.CylinderGeometry(1.3, 1.3, 5.8, 24), matRedResin, 0x7f1d1d, new THREE.Vector3(x, 4.3, 0));
-                    if(x === 0) {
-                        const sign = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.8), new THREE.MeshBasicMaterial({ map: warningTexture }));
-                        sign.position.set(0, 4.5, 1.35);
-                        coils.add(sign);
-                    }
-                });
-                registerPart(parent, coils, new THREE.Vector3(0, 4, 0), "RESIN-02", "Bobinas Resina Epoxi", "#b91c1c", new THREE.Vector3(0, 4.3, 1.5));
-
-                const busbars = new THREE.Group();
-                addRealMesh(busbars, new THREE.BoxGeometry(9.0, 0.15, 0.6), matCopperWire, 0x78350f, new THREE.Vector3(0, 8.8, 1.5));
-                registerPart(parent, busbars, new THREE.Vector3(0, 6, 2), "BUS-03", "Barras Cobre BT/AT", "#ff5500", new THREE.Vector3(0, 8.8, 1.5));
-            }
-        },
-        {
-            badge: "MODELO 3 / 5 • DISTRIBUCIÓN HERMÉTICO",
-            title: "TRANSFORMADOR HERMÉTICO WELL DONE 1000 kVA",
-            sub: "13.8 kV / 220-127 V • ALETAS CORRUGADAS ELÁSTICAS",
-            cat: "DISTRIBUCIÓN INDUSTRIAL Y COMERCIAL",
-            desc: "Transformador trifásico sellado con aletas elásticas de compensación térmica por aceite.",
-            specs: [
-                { l: "POTENCIA", v: "1000 kVA" },
-                { l: "TENSIÓN AT", v: "13.8 kV / 13.2 kV" },
-                { l: "TENSIÓN BT", v: "220Y / 127 V" },
-                { l: "TIPO TANQUE", v: "Hermético Corrugado" }
-            ],
-            build: function(parent) {
-                const tank = new THREE.Group();
-                addRealMesh(tank, new THREE.BoxGeometry(8, 6.5, 5), matSteelGray, 0x050811, new THREE.Vector3(0, 3.8, 0));
-                for(let i=0; i<10; i++) {
-                    addRealMesh(tank, new THREE.BoxGeometry(0.08, 5.5, 4.2), matSteelGray, 0x050811, new THREE.Vector3(-4.1 - i*0.25, 3.8, 0));
-                    addRealMesh(tank, new THREE.BoxGeometry(0.08, 5.5, 4.2), matSteelGray, 0x050811, new THREE.Vector3(4.1 + i*0.25, 3.8, 0));
-                }
-                registerPart(parent, tank, new THREE.Vector3(0, 0, -2), "TANK-01", "Tanque Aletas Elásticas", "#050811", new THREE.Vector3(0, 3.8, 2.5));
-
-                const lid = new THREE.Group();
-                addRealMesh(lid, new THREE.BoxGeometry(8.4, 0.3, 5.4), matSteelGray, 0x050811, new THREE.Vector3(0, 7.2, 0));
-                [-2, 0, 2].forEach(x => addRealMesh(lid, new THREE.CylinderGeometry(0.18, 0.18, 2.2, 16), matBrownPorcelain, 0x271004, new THREE.Vector3(x, 8.4, 1.2)));
-                [-2.2, -0.7, 0.7, 2.2].forEach(x => addRealMesh(lid, new THREE.CylinderGeometry(0.18, 0.18, 1.6, 16), matWhitePorcelain, 0x050811, new THREE.Vector3(x, 8.1, -1.2)));
-                registerPart(parent, lid, new THREE.Vector3(0, 6, 0), "LID-02", "Tapa & Boquillas AT/BT", "#ff5500", new THREE.Vector3(0, 8.4, 1.2));
-            }
-        },
-        {
-            badge: "MODELO 4 / 5 • MONOFÁSICO TIPO POSTE",
-            title: "TRANSFORMADOR MONOFÁSICO 25 kVA (CAIVET)",
-            sub: "13.8 kV / 240-120 V • ELECTRIFICACIÓN AÉREA",
-            cat: "REDES AÉREAS RESIDENCIALES Y RURALES",
-            desc: "Transformador cilíndrico monofásico de distribución para montaje directo en poste.",
-            specs: [
-                { l: "POTENCIA", v: "25 kVA (15 a 100 kVA)" },
-                { l: "TENSIÓN AT", v: "13.8 kV GrdY" },
-                { l: "TENSIÓN BT", v: "120 / 240 V" },
-                { l: "MONTAJE", v: "Abrazaderas de Poste" }
-            ],
-            build: function(parent) {
-                const tank = new THREE.Group();
-                addRealMesh(tank, new THREE.CylinderGeometry(2.2, 2.2, 6.0, 24), matWhitePaint, 0x334155, new THREE.Vector3(0, 3.5, 0));
-                addRealMesh(tank, new THREE.CylinderGeometry(2.35, 2.35, 0.3, 24), matWhitePaint, 0x334155, new THREE.Vector3(0, 6.6, 0));
-                registerPart(parent, tank, new THREE.Vector3(0, 0, -2), "POLE-01", "Cuba Cilíndrica Blanca", "#050811", new THREE.Vector3(0, 3.5, 2.2));
-
-                const bushings = new THREE.Group();
-                [-0.9, 0.9].forEach(x => {
-                    addRealMesh(bushings, new THREE.CylinderGeometry(0.14, 0.14, 2.8, 16), matBrownPorcelain, 0x271004, new THREE.Vector3(x, 8.0, 0.4));
-                    for(let f=0; f<4; f++) addRealMesh(bushings, new THREE.CylinderGeometry(0.4, 0.15, 0.16, 16), matBrownPorcelain, 0x271004, new THREE.Vector3(x, 7.2 + f*0.4, 0.4));
-                });
-                [-0.8, 0, 0.8].forEach(x => {
-                    addRealMesh(bushings, new THREE.CylinderGeometry(0.12, 0.12, 0.8, 12), matWhitePorcelain, 0x334155, new THREE.Vector3(x, 4.8, 2.4), {x: Math.PI/2});
-                });
-                registerPart(parent, bushings, new THREE.Vector3(0, 5, 2), "BUSH-02", "Boquillas H1/H2 & Bornes BT", "#ff5500", new THREE.Vector3(0, 8.0, 0.4));
-            }
-        },
-        {
-            badge: "MODELO 5 / 5 • PADMOUNTED PEDESTAL",
-            title: "TRANSFORMADOR TIPO PEDESTAL 500 kVA",
-            sub: "13.2 kV / 220-127 V • FRENTE MUERTO NEMA 3R",
-            cat: "DISTRIBUCIÓN SUBTERRÁNEA SEGURA",
-            desc: "Transformador compacto antivandálico con gabinete frontal verde oliva de doble compartimento.",
-            specs: [
-                { l: "POTENCIA", v: "500 kVA" },
-                { l: "TENSIÓN AT", v: "13.2 kV GrdY" },
-                { l: "TENSIÓN BT", v: "220Y / 127 V" },
-                { l: "SEGURIDAD", v: "Frente Muerto" }
-            ],
-            build: function(parent) {
-                const tank = new THREE.Group();
-                addRealMesh(tank, new THREE.BoxGeometry(8, 7, 5.5), matOilGreen, 0x14532d, new THREE.Vector3(0, 3.5, -2));
-                registerPart(parent, tank, new THREE.Vector3(0, 0, -3), "TANK-01", "Tanque Verde Munsell", "#15803d", new THREE.Vector3(0, 3.5, -2));
-
-                const doors = new THREE.Group();
-                addRealMesh(doors, new THREE.BoxGeometry(4.0, 7.0, 0.15), matOilGreen, 0x14532d, new THREE.Vector3(-2.05, 3.5, 4.3));
-                addRealMesh(doors, new THREE.BoxGeometry(4.0, 7.0, 0.15), matOilGreen, 0x14532d, new THREE.Vector3(2.05, 3.5, 4.35));
-                addRealMesh(doors, new THREE.BoxGeometry(8.4, 0.25, 3.8), matOilGreen, 0x14532d, new THREE.Vector3(0, 7.1, 2.5));
-                registerPart(parent, doors, new THREE.Vector3(0, 0, 7), "DOORS-02", "Gabinete NEMA 3R", "#15803d", new THREE.Vector3(0, 3.5, 4.3));
-
-                const internal = new THREE.Group();
-                [-3.1, -2.0, -0.9].forEach(x => addRealMesh(internal, new THREE.CylinderGeometry(0.3, 0.4, 0.8, 16), matBrass, 0x78350f, new THREE.Vector3(x, 4.5, 0.9), {x: Math.PI/2}));
-                [0.9, 1.8, 2.7, 3.6].forEach(x => addRealMesh(internal, new THREE.BoxGeometry(0.28, 1.4, 0.1), matCopperWire, 0x78350f, new THREE.Vector3(x, 4.8, 1.35)));
-                registerPart(parent, internal, new THREE.Vector3(0, 4, 3), "CONN-03", "Pozos MT & Espadas BT", "#ff5500", new THREE.Vector3(0, 4.5, 1.0));
-            }
-        }
-    ];
-
-    function registerPart(parentModelGroup, subGroup, explodeDir, code, name, colorHex, anchorLocal) {
-        subGroup.userData = { orig: subGroup.position.clone(), dir: explodeDir };
-        explodeParts.push(subGroup);
-        parentModelGroup.add(subGroup);
-
-        const labelDiv = document.createElement('div');
-        labelDiv.className = 'callout-label';
-        labelDiv.innerHTML = `<span class="tag-code" style="background:${colorHex}">${code}</span><span>${name}</span>`;
-        wrapper.appendChild(labelDiv);
-
-        labelDiv.addEventListener('mouseenter', () => {
-            labelDiv.classList.add('active');
-            updateCallouts(labelDiv);
-        });
-        labelDiv.addEventListener('mouseleave', () => {
-            labelDiv.classList.remove('active');
-            updateCallouts();
-        });
-
-        calloutList.push({
-            element: labelDiv,
-            targetGroup: subGroup,
-            anchorLocal: anchorLocal || new THREE.Vector3(0, 0, 0),
-            color: colorHex
-        });
-    }
-
-    modelsData.forEach((mData, idx) => {
-        const modelGroup = new THREE.Group();
-        mData.build(modelGroup);
-        modelGroup.visible = (idx === 0);
-        scene.add(modelGroup);
-        models.push(modelGroup);
-    });
-
-    function switchModel(newIndex) {
-        if (newIndex < 0) newIndex = models.length - 1;
-        if (newIndex >= models.length) newIndex = 0;
-
-        document.getElementById('explodeSlider').value = 0;
-        document.getElementById('sliderVal').innerText = "0%";
-        applyExplode(0);
-
-        models[currentModelIndex].visible = false;
-        currentModelIndex = newIndex;
-        models[currentModelIndex].visible = true;
-
-        document.querySelectorAll('.model-tab').forEach((tab, i) => {
-            tab.classList.toggle('active', i === currentModelIndex);
-        });
-
-        const data = modelsData[currentModelIndex];
-        document.getElementById('badgeModelType').innerText = data.badge;
-        document.getElementById('titleModelName').innerText = data.title;
-        document.getElementById('subModelInfo').innerText = data.sub;
-
-        document.getElementById('pName').innerText = data.title;
-        document.getElementById('pCat').innerText = data.cat;
-        document.getElementById('pDesc').innerText = data.desc;
-        document.getElementById('waModel').value = data.title;
-
-        const specsEl = document.getElementById('pSpecs');
-        specsEl.innerHTML = '';
+        // Actualizar Especificaciones Técnicas (4 cards)
+        const specsContainer = document.getElementById('transSpecs');
+        specsContainer.innerHTML = '';
         data.specs.forEach(s => {
-            specsEl.innerHTML += `
-                <div class="bg-slate-50 border-2 border-max-dark p-1.5 rounded">
-                    <div class="text-[9px] text-slate-600 font-bold uppercase">${s.l}</div>
-                    <div class="text-max-dark font-black">${s.v}</div>
+            specsContainer.innerHTML += `
+                <div class="bg-slate-50 border-2 border-max-dark p-2 sm:p-2.5 rounded-lg shadow-sm">
+                    <div class="text-[9px] sm:text-[10px] text-slate-500 font-bold uppercase">${s.label}</div>
+                    <div class="text-max-dark font-black text-xs sm:text-sm">${s.val}</div>
                 </div>
             `;
         });
-    }
 
-    switchModel(0);
-
-    document.getElementById('btnPrev').addEventListener('click', () => switchModel(currentModelIndex - 1));
-    document.getElementById('btnNext').addEventListener('click', () => switchModel(currentModelIndex + 1));
-
-    document.querySelectorAll('.model-tab').forEach(tab => {
-        tab.addEventListener('click', (e) => {
-            switchModel(parseInt(e.target.getAttribute('data-index')));
-        });
-    });
-
-    const tempV = new THREE.Vector3();
-    function updateCallouts(hoveredElement = null) {
-        let svgHtml = '';
-        const rect = wrapper.getBoundingClientRect();
-
-        calloutList.forEach(item => {
-            if (!item.targetGroup.parent.visible) {
-                item.element.style.display = 'none';
-                return;
+        // Actualizar Tabs Activas
+        document.querySelectorAll('.model-tab').forEach((tab, i) => {
+            tab.classList.toggle('active', i === currentIndex);
+            if (i === currentIndex) {
+                tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
             }
+        });
 
-            item.targetGroup.getWorldPosition(tempV);
-            tempV.add(item.anchorLocal);
-            tempV.project(camera);
+        // Actualizar Dots
+        document.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+            dot.classList.toggle('active', i === currentIndex);
+        });
 
-            const screenX = (tempV.x * 0.5 + 0.5) * rect.width;
-            const screenY = (-tempV.y * 0.5 + 0.5) * rect.height;
+        // Restaurar Opacidad y Posición
+        if (card) {
+            card.style.opacity = '1';
+            card.style.transform = 'translateX(0px)';
+        }
+    }, 150);
+}
 
-            const isLeft = screenX < rect.width / 2;
-            const labelX = isLeft ? Math.max(90, screenX - 110) : Math.min(rect.width - 90, screenX + 110);
-            const labelY = Math.max(40, Math.min(rect.height - 70, screenY - 35));
+function quoteCurrentModel() {
+    const currentModel = transformerData[currentIndex];
+    openModal('Compra de Transformador', currentModel.title);
+}
 
-            item.element.style.left = `${labelX}px`;
-            item.element.style.top = `${labelY}px`;
+// Event Listeners de Navegación
+document.getElementById('btnPrev')?.addEventListener('click', () => {
+    updateCarousel(currentIndex - 1, -1);
+});
 
-            const isHovered = (hoveredElement === item.element);
-            const opacity = isHovered ? "1.0" : "0.35";
-            const strokeW = isHovered ? "3.0" : "1.8";
+document.getElementById('btnNext')?.addEventListener('click', () => {
+    updateCarousel(currentIndex + 1, 1);
+});
 
-            if (tempV.z < 1) {
-                item.element.style.display = 'flex';
-                svgHtml += `
-                    <g>
-                        <line x1="${labelX}" y1="${labelY}" x2="${screenX}" y2="${screenY}" stroke="#050811" stroke-width="${strokeW}" stroke-dasharray="${isHovered ? 'none' : '3,3'}" opacity="${opacity}" />
-                        <circle cx="${screenX}" cy="${screenY}" r="${isHovered ? 5.5 : 4}" fill="${isHovered ? '#ff5500' : '#050811'}" opacity="${opacity}" />
-                        <circle cx="${labelX}" cy="${labelY}" r="2.5" fill="#050811" opacity="${opacity}" />
-                    </g>
-                `;
+// Pestañas
+document.querySelectorAll('.model-tab').forEach(tab => {
+    tab.addEventListener('click', (e) => {
+        const btn = e.target.closest('.model-tab');
+        if (!btn) return;
+        const targetIdx = parseInt(btn.getAttribute('data-index'));
+        const dir = targetIdx >= currentIndex ? 1 : -1;
+        updateCarousel(targetIdx, dir);
+    });
+});
+
+// Dots
+document.querySelectorAll('.carousel-dot').forEach(dot => {
+    dot.addEventListener('click', (e) => {
+        const btn = e.target.closest('.carousel-dot');
+        if (!btn) return;
+        const targetIdx = parseInt(btn.getAttribute('data-index'));
+        const dir = targetIdx >= currentIndex ? 1 : -1;
+        updateCarousel(targetIdx, dir);
+    });
+});
+
+// Soporte para Navegación con Flechas del Teclado
+window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') updateCarousel(currentIndex - 1, -1);
+    if (e.key === 'ArrowRight') updateCarousel(currentIndex + 1, 1);
+});
+
+// Soporte de Gestos Táctiles (Swipe en Dispositivos Móviles)
+(function initTouchSwipe() {
+    const container = document.getElementById('carouselContainer');
+    if (!container) return;
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchEndX = 0;
+    let touchEndY = 0;
+
+    container.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    container.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        touchEndY = e.changedTouches[0].screenY;
+        handleSwipeGesture();
+    }, { passive: true });
+
+    function handleSwipeGesture() {
+        const deltaX = touchEndX - touchStartX;
+        const deltaY = touchEndY - touchStartY;
+        // Solo actuar si el desplazamiento horizontal es dominante y suficiente (> 40px)
+        if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 40) {
+            if (deltaX < 0) {
+                // Deslizó hacia la izquierda -> Siguiente
+                updateCarousel(currentIndex + 1, 1);
             } else {
-                item.element.style.display = 'none';
+                // Deslizó hacia la derecha -> Anterior
+                updateCarousel(currentIndex - 1, -1);
             }
-        });
-
-        svgOverlay.innerHTML = svgHtml;
+        }
     }
-
-    function applyExplode(f) {
-        explodeParts.forEach(p => {
-            p.position.x = p.userData.orig.x + p.userData.dir.x * f;
-            p.position.y = p.userData.orig.y + p.userData.dir.y * f;
-            p.position.z = p.userData.orig.z + p.userData.dir.z * f;
-        });
-    }
-
-    const slider = document.getElementById('explodeSlider');
-    slider.addEventListener('input', (e) => {
-        const val = parseFloat(e.target.value) / 100;
-        document.getElementById('sliderVal').innerText = `${Math.round(val * 100)}%`;
-        applyExplode(val);
-    });
-
-    document.getElementById('btnAuto').addEventListener('click', () => {
-        const t = slider.value > 50 ? 0 : 100;
-        const obj = { v: parseFloat(slider.value) };
-        new TWEEN.Tween(obj).to({ v: t }, 2200).easing(TWEEN.Easing.Cubic.InOut).onUpdate(() => {
-            slider.value = obj.v;
-            document.getElementById('sliderVal').innerText = `${Math.round(obj.v)}%`;
-            applyExplode(obj.v / 100);
-        }).start();
-    });
-
-    document.getElementById('btnRotate').addEventListener('click', (e) => {
-        controls.autoRotate = !controls.autoRotate;
-        e.target.classList.toggle('bg-max-dark', controls.autoRotate);
-        e.target.classList.toggle('text-white', controls.autoRotate);
-    });
-
-    window.addEventListener('resize', () => {
-        if (!container) return;
-        w = wrapper.clientWidth;
-        h = wrapper.clientHeight;
-        aspect = w / h;
-        camera.left = -d * aspect;
-        camera.right = d * aspect;
-        camera.top = d;
-        camera.bottom = -d;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, h);
-    });
-
-    function animate() {
-        requestAnimationFrame(animate);
-        TWEEN.update();
-        controls.update();
-        updateCallouts();
-        renderer.render(scene, camera);
-    }
-    animate();
 })();
+
+// Inicializar Carrusel en el primer modelo
+updateCarousel(0);
 </script>
 
 </body>
